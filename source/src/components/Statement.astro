@@ -6,7 +6,8 @@ import Label from './Label.astro';
   <div class="wrap statement-grid">
     <div class="statement-copy">
       <Label n="01" text="What we believe" />
-      <p id="statement" data-edit="statement">Great construction starts with <span class="hl">trust.</span> Quality craftsmanship, honest communication and attention to detail, from the first conversation to the final walkthrough.</p>
+      <h2 class="statement-h" data-edit="statement-h">Great construction starts with <span class="hl">trust.</span></h2>
+      <p id="statement" data-edit="statement">Quality craftsmanship, honest communication and attention to detail, from the first conversation to the final walkthrough.</p>
       <div class="statement-foot" data-reveal>
         <div class="sig"><Ph slot="sig" class="sig-ph" alt="" /><div><b data-edit="sig-name">Jason</b><span data-edit="sig-role">Owner and founder</span></div></div>
         <a class="link" href="about.html">Read our story <span class="arr" aria-hidden="true">→</span></a>
@@ -18,8 +19,8 @@ import Label from './Label.astro';
 <style is:global>
 .statement-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,96px);align-items:center}
 .statement-copy{display:flex;flex-direction:column;gap:28px}
-#statement{font-family:var(--display);font-weight:600;font-size:clamp(2.125rem,4.4vw,4.375rem);line-height:1.1;max-width:20ch;letter-spacing:-.005em}
-#statement .hl{color:var(--ember)}
+.statement-h .hl{color:var(--ember)}
+#statement{font-family:var(--body);font-weight:400;font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.5;max-width:34ch;color:var(--ink);text-wrap:pretty}
 #statement .w{display:inline-block}
 .statement-ph{aspect-ratio:4/5}
 .statement-foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:12px}
