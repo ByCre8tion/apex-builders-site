@@ -30,9 +30,6 @@ const { n = '08', heading = 'Start with a site walk' } = Astro.props as { n?: st
             <span class="ct-go" aria-hidden="true">→</span><span class="sr-only"> (opens Google Maps in a new tab)</span>
           </a></li>
         </ul>
-        <div class="contact-lines" data-reveal>
-          <small>Or comment BUILD on Instagram <a href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener">@{contact.instagram}<span class="sr-only"> (opens in a new tab)</span></a></small>
-        </div>
       </div>
     </div>
     <form class="form" id="quoteForm" novalidate data-validate data-endpoint={leadEndpoint} data-phone={contact.phone} data-tel={contact.tel}>

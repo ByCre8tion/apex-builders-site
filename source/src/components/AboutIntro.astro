@@ -11,7 +11,8 @@ import Label from './Label.astro';
       <Label n="03" text="About" />
       <h2 id="about-h" data-reveal data-edit="about-title">Built the way he was taught</h2>
       <p class="lead" data-reveal data-edit="about-lead">Jason learned the trade at eight years old on his father's and grandfather's jobs in Colorado, where neighbors hired them after seeing the work. Apex still builds so every client feels confident recommending us to their friends, family and neighbors.</p>
-      <blockquote data-reveal><span data-edit="about-quote">I was raised to always give 100% and go above and beyond.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote>
+      <!-- phones: the big portrait is replaced by a small square of Jason's face beside his quote -->
+      <div class="ai-quote" data-reveal><img class="ai-face" src="brand/jason.webp" alt="Jason, owner and founder of Apex Builders" width="104" height="104" loading="lazy" decoding="async" /><blockquote><span data-edit="about-quote">I was raised to always give 100% and go above and beyond.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote></div>
       <div class="ai-cta" data-reveal><a class="btn btn-dark" href="about.html">Read our story <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -21,4 +22,12 @@ import Label from './Label.astro';
 .about-intro .portrait{min-height:520px}
 @media (max-width:900px){ .about-intro .portrait{min-height:0} }
 @media (max-width:640px){ .ai-cta .btn{width:100%} }
+.ai-face{display:none}
+@media (max-width:640px){
+  .about-intro .portrait{display:none}
+  .ai-quote{display:flex;align-items:center;gap:16px}
+  .ai-face{display:block;flex:none;width:104px;height:104px;object-fit:cover;border-radius:var(--r-photo,4px);background:var(--stone)}
+  .ai-quote blockquote{padding-left:14px;font-size:1.25rem;line-height:1.2;max-width:none}
+  .ai-quote cite{margin-top:8px;font-size:0.75rem}
+}
 </style>
