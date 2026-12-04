@@ -208,7 +208,10 @@ export function initMotion() {
       whyBuild.style.setProperty('--k3', clamp01((b - 0.5) / 0.5).toFixed(3));
     };
     const g = houseGrow($('#whyHouse'), whyBuild, swap);
-    ScrollTrigger.create({ trigger: whyBuild, start: 'top 85%', end: 'bottom 60%', scrub: 0.6, onUpdate: (self) => g(self.progress) });
+    /* phones: the whole build plays inside about half a screen of scrolling, starting as the card comes up
+       and finished while it is still in full view */
+    const phone = matchMedia('(max-width: 640px)').matches;
+    ScrollTrigger.create({ trigger: whyBuild, start: phone ? 'top 80%' : 'top 85%', end: phone ? 'top 25%' : 'bottom 60%', scrub: phone ? 0.3 : 0.6, onUpdate: (self) => g(self.progress) });
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());

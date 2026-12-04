@@ -110,6 +110,18 @@ import Drawing from './Drawing.astro';
 /* with motion on, the three stages share one spot and swap as the house builds */
 .motion .wb-stages li{grid-area:1/1}
 .motion .wb-stages li:not(:first-child){opacity:0;visibility:hidden}
+/* phones: a compact card. The house runs the full width, under it the three bars and the stage it is on,
+   title only. The long explanations stay on desktop, where they sit beside the house */
+@media (max-width:640px){
+  .why-build{padding:16px 16px 20px;gap:14px}
+  .why-build .build{margin-inline:-8px}
+  .wb-side{gap:12px}
+  .wb-side>.label{display:none}
+  .wb-stages{margin:0}
+  .wb-stages li{grid-template-columns:32px minmax(0,1fr)}
+  .wb-stages h4{margin:0;font-size:1.375rem}
+  .wb-stages p{display:none}
+}
 @media (prefers-reduced-motion: reduce){ .motion .wb-stages li{grid-area:auto;opacity:1;transform:none} .wb-bar{display:none} }
 @media (max-width:1000px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:"a a" "b c" "d e" "m m"}
