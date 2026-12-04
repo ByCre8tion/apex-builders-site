@@ -30,6 +30,10 @@ const ic: Record<string, string> = { 'custom-homes': icons.customHome, renovatio
   </div>
 </section>
 <style is:global>
+/* a thin kitchen line drawing, like the sketch taped in the cabinet drawer, sits faintly behind the services heading */
+#services .head-row{position:relative;isolation:isolate}
+#services .head-row::before{content:"";position:absolute;z-index:-1;right:-1%;top:-150px;width:min(52vw,760px);aspect-ratio:1040/760;background:url(bg/kitchen-line.svg) center/contain no-repeat;opacity:.22;pointer-events:none}
+@media (max-width:640px){ #services .head-row::before{width:92vw;top:-70px;right:-24vw;opacity:.14} }
 [data-svc="renovations"] .ph img{object-position:50% 40%}
 .head-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .strips{display:flex;gap:12px;height:clamp(520px,64vh,680px);container-type:inline-size;--open-w:calc((100cqw - 36px) * .52)}

@@ -1,0 +1,26 @@
+---
+/* Page not found. GitHub Pages serves this for any missing address; build-pages adds a <base> so its links and
+   files load from the site root even when the bad address is several folders deep */
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Apex Builders" description="This page moved or never existed. Head back to the Apex Builders home page or see our projects.">
+  <section class="wrap nf" aria-labelledby="nf-h">
+    <div class="nf-copy">
+      <span class="label">Page not found</span>
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 id="nf-h">This room was never framed</h1>
+      <p class="lead">The page you are looking for moved or never existed. The rest of the house is still standing.</p>
+      <div class="nf-ctas"><a class="btn btn-primary" href="index.html">Back to the home page <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="projects.html">See our projects</a></div>
+    </div>
+    <img class="nf-seal" src="brand/logo.svg" alt="" width="520" height="512" />
+  </section>
+</Base>
+<style is:global>
+.nf{min-height:calc(100svh - 72px);padding-top:calc(72px + clamp(40px,6vw,96px));padding-bottom:var(--pad);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.nf-code{margin:20px 0 12px;font-family:'Saira Stencil One',var(--display);font-weight:400;font-size:clamp(128px,18vw,260px);line-height:.85;color:var(--ink)}
+.nf h1{font-size:clamp(1.75rem,3vw,2.75rem);line-height:1;margin:0 0 16px}
+.nf .lead{max-width:40ch}
+.nf-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.nf-seal{width:100%;max-width:520px;height:auto;justify-self:center;transform:rotate(-6deg)}
+@media (max-width:760px){ .nf{grid-template-columns:minmax(0,1fr);min-height:0} .nf-seal{max-width:220px;justify-self:start;order:-1} }
+</style>

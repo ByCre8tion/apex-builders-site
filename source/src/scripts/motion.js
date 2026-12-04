@@ -162,6 +162,13 @@ export function initMotion() {
     });
   }
 
+  /* Footer: DESIGN BUILD REMODEL rises word by word, like letters being bolted onto the sign */
+  const stencil = $$('.foot-stencil span');
+  if (stencil.length) {
+    gsap.set(stencil, { yPercent: 110, autoAlpha: 0 });
+    ScrollTrigger.create({ trigger: '.foot-stencil', start: 'top 98%', once: true, onEnter: () => gsap.to(stencil, { yPercent: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12 }) });
+  }
+
   /* Counters (18 cities, 100+ miles): count up from zero once the number scrolls into view, slow enough to watch */
   $$('[data-count]').forEach((el) => {
     const to = +el.dataset.count, from = +el.dataset.from || 0, o = { v: from };
