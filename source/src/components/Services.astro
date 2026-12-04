@@ -77,7 +77,7 @@ const ic: Record<string, string> = { 'custom-homes': icons.customHome, renovatio
    stuck one back and fades the shade in), the same way the project cards do */
 @media (max-width:640px){
   .strips{display:flex;flex-direction:column;gap:16px}
-  .strip,.strip.is-open{position:sticky;top:calc(84px + env(safe-area-inset-top,0px));min-height:min(102vw,400px);transform-origin:50% 0}
-  .strip::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#0C0D0E;opacity:var(--dim,0)}
+  /* phones: a plain stacked list, no scroll effects */
+  .strip,.strip.is-open{position:relative;min-height:min(102vw,400px)}
 }
 </style>
