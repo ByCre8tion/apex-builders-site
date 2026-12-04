@@ -37,8 +37,8 @@ export const services = [
 ];
 
 export const allProjects = [
-  { slug: 'patel', slot: 'proj-patel', title: 'Patel Residence', city: '[City]', scope: 'Kitchen, laundry, mudroom and closets', type: 'Residential', year: '[Year]', alt: 'Patel Residence: kitchen with a black island and stone hood', featured: true },
-  { slug: 'davis', slot: 'proj-davis', title: 'Davis Residence', city: '[City]', scope: 'Kitchen, baths and built ins', type: 'Residential', year: '[Year]', alt: 'Davis Residence: white oak kitchen with a marble island', featured: true },
+  { slug: 'patel', slot: 'proj-patel', title: 'Patel Residence', city: '[City]', scope: 'Kitchen, laundry, mudroom and closets', type: 'Residential', year: '[Year]', alt: 'Patel Residence: kitchen with a black island, plaster hood and stone backsplash', featured: true },
+  { slug: 'davis', slot: 'proj-davis', title: 'Davis Residence', city: '[City]', scope: 'Kitchen, baths and built ins', type: 'Residential', year: '[Year]', alt: 'Davis Residence: white grooved cabinet doors with brass pulls', featured: true },
   { slug: 'little-princess-spa', slot: 'proj-lps', title: 'Little Princess Spa', city: 'Tempe', scope: 'Commercial TI', type: 'Commercial', year: '[Year]', alt: 'Little Princess Spa finished interior', featured: true },
 ];
 export const projects = allProjects.filter((p) => p.featured);
