@@ -18,7 +18,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
       <p class="lead">{p.excerpt}</p>
       <span class="bl-meta">By Apex Builders <span aria-hidden="true">·</span> <time datetime={p.date}>{fmtDate(p.date)}</time></span>
     </header>
-    <div class="wrap"><Ph slot={p.cover} class="post-cover" eager alt={p.coverAlt} /></div>
+    <div class="wrap post-cover-wrap"><Ph slot={p.cover} class="post-cover" eager alt={p.coverAlt} /></div>
     <div class="wrap post-body">
       {p.body.map((b) => (
         <Fragment>
@@ -38,9 +38,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
 <style is:global>
 .post-head{padding-top:calc(72px + clamp(40px,6vw,96px));padding-bottom:clamp(28px,3vw,48px);display:flex;flex-direction:column;gap:20px;max-width:calc(900px + var(--gut) * 2)}
 .post-head h1{font-size:var(--fs-h2);line-height:.92;text-wrap:balance}
-.post-cover{aspect-ratio:21/9}
-.post-body{max-width:calc(720px + var(--gut) * 2);padding-block:clamp(40px,5vw,72px);font-size:1.0625rem;line-height:1.7;color:var(--ink-2)}
+/* the cover lines up with the headline column, so photo, title and text read as one block */
+.post-cover-wrap{max-width:calc(900px + var(--gut) * 2)}
+.post-cover{aspect-ratio:16/9}
+.post-body{max-width:calc(900px + var(--gut) * 2);padding-block:clamp(40px,5vw,72px);font-size:1.0625rem;line-height:1.7;color:var(--ink-2)}
 .post-body h2{margin:1.8em 0 .5em;font-size:var(--fs-h3);line-height:1.05;color:var(--ink)}
+.post-body>*{max-width:720px}
 .post-body p{margin:0 0 1em;text-wrap:pretty}
 .post-body ul{margin:0 0 1em;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .post-body li{display:flex;gap:12px}
@@ -49,5 +52,5 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
 .post-more h2{font-size:var(--fs-h2-sm);margin-bottom:clamp(24px,3vw,40px)}
 .pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .pm-grid h3{font-size:var(--fs-h3)}
-@media (max-width:760px){ .post-cover{aspect-ratio:4/3} .pm-grid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:760px){ .post-cover{aspect-ratio:3/2} .pm-grid{grid-template-columns:minmax(0,1fr)} }
 </style>
