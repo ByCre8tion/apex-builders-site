@@ -35,7 +35,7 @@ const { n = '08', heading = 'Start with a site walk' } = Astro.props as { n?: st
     </div>
     <form class="form" id="quoteForm" novalidate data-validate data-endpoint={leadEndpoint} data-phone={contact.phone} data-tel={contact.tel}>
       <div id="formFields" class="form-fields">
-        <h3>Get a quote</h3>
+        <h3>Tell us about your project</h3>
         <p class="req-note">Name and phone are all we need.</p>
         <div class="row2">
           <div class="field"><label for="f-name">Full name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" data-msg="Add your name so we know who to ask for." /><span class="err" id="e-name"></span></div>
@@ -54,7 +54,7 @@ const { n = '08', heading = 'Start with a site walk' } = Astro.props as { n?: st
         <!-- spam trap: people never see or fill this field, bots do; a filled form is dropped quietly instead of showing a captcha -->
         <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off" /></div>
         <input type="hidden" name="utm_source" /><input type="hidden" name="utm_campaign" /><input type="hidden" name="lead_source_tag" />
-        <div class="form-submit"><button class="btn btn-primary" type="submit">Get a quote <span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="form-submit"><button class="btn btn-primary" type="submit">Request my site walk <span class="arr" aria-hidden="true">→</span></button></div>
         <p class="form-fail" role="alert" hidden></p>
         <p class="form-note">We will call you to set up a site walk.</p>
       </div>

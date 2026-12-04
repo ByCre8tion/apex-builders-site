@@ -144,7 +144,7 @@ export function initInteractions() {
     const showDone = () => { $('.form-fields', form).hidden = true; const done = $('.form-done', form); done.hidden = false; $('h3', done).focus(); };
     const showFail = () => {
       fail.innerHTML = `That did not send. Please call or text <a href="tel:${form.dataset.tel}">${form.dataset.phone}</a> and we will take it from there.`;
-      fail.hidden = false; btn.disabled = false; btn.firstChild.textContent = 'Get a quote ';
+      fail.hidden = false; btn.disabled = false; btn.firstChild.textContent = 'Request my site walk ';
     };
     /* the hidden spam trap was filled: a bot, so nothing is sent but it looks done */
     const trap = form.querySelector('[name="website"]'); if (trap && trap.value) return showDone();

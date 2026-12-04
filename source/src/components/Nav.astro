@@ -17,7 +17,7 @@ const cur = (l: { page?: string }) => (l.page && (current === l.page || (l.page 
     </nav>
     <div class="nav-right">
       <a class="nav-phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
-      <a class="btn nav-cta" href="#contact" data-sec="contact"><span class="roll"><span data-t="Get a quote">Get a quote</span></span></a>
+      <a class="btn nav-cta" href="#contact" data-sec="contact"><span class="roll"><span data-t="Book a site walk">Book a site walk</span></span></a>
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet"><span class="mb-label">Menu</span><span class="mb-icon" aria-hidden="true"></span></button>
     </div>
   </div>
@@ -26,7 +26,7 @@ const cur = (l: { page?: string }) => (l.page && (current === l.page || (l.page 
   <a class="big" href={current === 'index.html' ? '#top' : 'index.html'} data-top={current === 'index.html' ? '' : undefined} style="--i:0"><span class="n">00</span>Home</a>
   {nav.map((l, i) => <a class="big" href={href(l)} data-sec={l.sec} aria-current={cur(l)} style={`--i:${i + 1}`}><span class="n">{String(i + 1).padStart(2, '0')}</span>{l.label}</a>)}
   <div class="sheet-foot">
-    <a class="btn btn-primary" href="#contact" data-sec="contact">Get a quote</a>
+    <a class="btn btn-primary" href="#contact" data-sec="contact">Book a site walk</a>
     <a href={`tel:${contact.tel}`}>{contact.phone}</a>
     <a href={`mailto:${contact.email}`}>{contact.email}</a>
   </div>

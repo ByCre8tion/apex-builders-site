@@ -18,7 +18,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'GeneralContractor', nam
 <Base title={`Custom Home Builder in ${city}, AZ | Apex Builders`} description={`Apex Builders designs and builds custom homes, remodels and commercial spaces in ${city}, AZ. Licensed, bonded and insured, ROC #${contact.roc}. Call ${contact.phone}.`} current={areaHref(city)}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <PageHead label={city} crumbs={[{ label: 'Service areas', href: 'service-areas.html' }]} title={`Custom home builder in ${city}`} lead={`Planning a custom home, a remodel or a commercial space in ${city}? Apex Builders takes it from plans to keys with one team, one written price and one person to call. Licensed, bonded and insured under ROC #${contact.roc}.`}>
-    <div class="ca-ctas"><a class="btn btn-primary" href="#contact" data-sec="contact">Get a quote <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
+    <div class="ca-ctas"><a class="btn btn-primary" href="#contact" data-sec="contact">Plan your project <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
   </PageHead>
   <div class="wrap"><Ph slot="contact" class="ca-hero" eager alt="Finished Apex kitchen" /></div>
   <section class="wrap ca-sec" aria-labelledby="ca-svc">
