@@ -167,7 +167,7 @@ export function initChat() {
     offerJason(lastBot());
   }
 
-  const fmtPhone = (d) => `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+  const fmtPhone = (d) => `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
   async function submitLead() {
     const t = typing();
     try {
@@ -210,7 +210,14 @@ export function initChat() {
 
   /* Compose */
   const grow = () => { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 120) + 'px'; };
-  q.addEventListener('input', () => { grow(); sendBtn.disabled = busy || !q.value.trim(); if (mode === 'phone') q.removeAttribute('aria-invalid'); });
+  q.addEventListener('input', (e) => {
+    /* in the phone step the number shapes itself into (480) 555-0199 as it is typed */
+    if (mode === 'phone' && !(e.inputType || '').startsWith('delete')) {
+      let d = q.value.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); d = d.slice(0, 10);
+      q.value = !d ? '' : d.length < 4 ? `(${d}` : d.length < 7 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : fmtPhone(d);
+    }
+    grow(); sendBtn.disabled = busy || !q.value.trim(); if (mode === 'phone') q.removeAttribute('aria-invalid');
+  });
   q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

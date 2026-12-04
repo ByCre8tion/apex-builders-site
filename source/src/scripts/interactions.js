@@ -182,6 +182,20 @@ export function initInteractions() {
       showDone();
     } catch (err) { showFail(); }
   }));
+  /* Phone fields: shown as (480) 555-0199 while typing and when the field is left. Deleting is left alone so the
+     cursor never jumps over a bracket; leaving the field tidies it up */
+  const phoneFmt = (v) => {
+    let d = v.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); d = d.slice(0, 10);
+    if (!d) return '';
+    if (d.length < 4) return `(${d}`;
+    if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+    return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+  };
+  $$('input[type="tel"]').forEach((f) => {
+    f.setAttribute('inputmode', 'tel');
+    f.addEventListener('input', (e) => { if (!e.inputType || !e.inputType.startsWith('delete')) { const atEnd = f.selectionStart === f.value.length; f.value = phoneFmt(f.value); if (atEnd) f.setSelectionRange(f.value.length, f.value.length); } });
+    f.addEventListener('blur', () => { f.value = phoneFmt(f.value); });
+  });
   const params = new URLSearchParams(location.search);
   ['utm_source', 'utm_campaign'].forEach((k) => { const v = params.get(k); $$(`form [name="${k}"]`).forEach((f) => { if (v) f.value = v; }); });
 
