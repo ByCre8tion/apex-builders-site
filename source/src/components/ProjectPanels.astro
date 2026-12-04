@@ -1,0 +1,115 @@
+---
+/* Each project opens as a full screen panel over the home page (the site is one page).
+   A panel is opened by any link to #project-<slug>; see initPanels in scripts/interactions.js */
+import Ph from './Ph.astro';
+import Label from './Label.astro';
+import { allProjects, contact } from '../data/site';
+const shots = ['Wide room shot', 'Detail close up', 'Kitchen or main space', 'Second space', 'Finish detail', 'Exterior or outdoor living'];
+---
+{allProjects.map((p, i) => {
+  const next = allProjects[(i + 1) % allProjects.length];
+  /* the arrow rides on the last word, so a title that wraps on a phone never leaves it on the first line or alone */
+  const nWords = next.title.split(' ');
+  const nLast = nWords.pop();
+  const k = `pr-${p.slug}`;
+  return (
+    <dialog class="panel proj-panel" id={`project-${p.slug}`} aria-labelledby={`${k}-h`} data-lenis-prevent>
+      <div class="panel-bar">
+        <span class="panel-crumb">Projects <span aria-hidden="true">/</span> {p.title}</span>
+        <button type="button" class="panel-close" data-close>Close <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="panel-body">
+        <header class="wrap pp-head">
+          <Label n={String(i + 1).padStart(2, '0')} text={p.type} />
+          <h2 id={`${k}-h`} data-edit={`${k}-title`}>{p.title}</h2>
+        </header>
+        <div class="wrap"><Ph slot={p.slot} class="pp-hero" alt={p.alt} label={`${p.title}: hero photo`} spec="21:9, wide" /></div>
+        <div class="wrap pr-grid pp-sec">
+          <dl class="facts">
+            <div><dt>Location</dt><dd data-edit={`${k}-city`}>{p.city}</dd></div>
+            <div><dt>Scope</dt><dd data-edit={`${k}-scope`}>{p.scope}</dd></div>
+            <div><dt>Completed</dt><dd data-edit={`${k}-year`}>{p.year}</dd></div>
+            <div><dt>Timeline</dt><dd data-edit={`${k}-time`}>[Length of build]</dd></div>
+          </dl>
+          <div class="pr-story">
+            <h3 data-edit={`${k}-st`}>The project</h3>
+            <p class="lead" data-edit={`${k}-p1`}>[What the client wanted and why they called Apex. Two or three sentences.]</p>
+            <p data-edit={`${k}-p2`}>[How the work was planned and built: the scope, the hard parts and the choices that made the difference.]</p>
+            <p data-edit={`${k}-p3`}>[How it turned out and what the client says about it now.]</p>
+          </div>
+        </div>
+        <div class="wrap pr-photos" aria-label="Project photos">
+          {shots.map((s, j) => <Ph slot={`${k}-g${j + 1}`} class={`pg pg-${j + 1}`} alt="" label={s} spec={j === 0 || j === 5 ? 'Landscape' : 'Any'} />)}
+        </div>
+        <div class="wrap pr-quote pp-sec">
+          <blockquote><span data-edit={`${k}-q`}>[A short quote from the client about working with Apex.]</span><cite data-edit={`${k}-qc`}>[Client first name], {p.city}</cite></blockquote>
+        </div>
+        <div class="wrap pp-end">
+          <a class="pp-next" href={`#project-${next.slug}`}><span class="label"><b>Next</b>Project</span><span class="np-t">{nWords.length > 0 && `${nWords.join(' ')} `}<span class="nowrap">{nLast}<span class="arr" aria-hidden="true">→</span></span></span></a>
+          <div class="pp-cta">
+            <p data-edit={`${k}-cta`}>Want something like this?</p>
+            <div class="pp-cta-btns"><a class="btn btn-primary" href="#contact" data-sec="contact">Get a quote <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+})}
+<style is:global>
+/* Panels: full screen sheets over the page. They rise in and scroll on their own */
+.panel{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--white);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+.panel::backdrop{background:rgba(17,19,20,.5)}
+.panel[open]{animation:panel-in .8s cubic-bezier(.16,1,.3,1)}
+.panel[open]::backdrop{animation:panel-fade .5s ease-out}
+.panel.closing{animation:panel-out .45s cubic-bezier(.7,0,.84,0) forwards}
+.panel.closing::backdrop{animation:panel-fade .45s ease-in reverse forwards}
+@keyframes panel-in{from{transform:translateY(8vh);opacity:0}}
+@keyframes panel-out{to{transform:translateY(6vh);opacity:0}}
+@keyframes panel-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){ .panel[open],.panel.closing,.panel[open]::backdrop{animation:none} }
+.panel-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--gut-r) 14px var(--gut);background:color-mix(in srgb,var(--white) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.panel-crumb{font-size:.8125rem;font-weight:500;color:var(--muted)}
+.panel-crumb span{margin:0 6px}
+.panel-close{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);font-size:.875rem;font-weight:600;transition:background .3s ease-out,color .3s ease-out,border-color .3s ease-out}
+@media (hover:hover){ .panel-close:hover{background:var(--ink);color:var(--white);border-color:var(--ink)} }
+.panel-body{padding-bottom:clamp(48px,6vw,96px)}
+/* the panel's content rises in after the sheet */
+.panel[open] .panel-body>*{animation:panel-rise .9s cubic-bezier(.16,1,.3,1) both}
+.panel[open] .panel-body>:nth-child(2){animation-delay:.08s}
+.panel[open] .panel-body>:nth-child(n+3){animation-delay:.16s}
+@keyframes panel-rise{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){ .panel[open] .panel-body>*{animation:none} }
+
+.pp-head{padding-block:clamp(40px,6vw,88px) clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.pp-head h2{font-size:var(--fs-h1, clamp(3rem,7vw,6rem));line-height:.9}
+.pp-hero{aspect-ratio:21/9}
+.pp-sec{padding-block:clamp(48px,6vw,96px)}
+.pr-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,6vw,112px)}
+.pr-story{display:flex;flex-direction:column;gap:20px;max-width:62ch}
+.pr-story h3{font-size:var(--fs-h2-sm)}
+.pr-story p:not(.lead){color:var(--ink-2)}
+.pr-photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pg{aspect-ratio:4/3}
+.pg-1{grid-column:span 4;grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.pg-2,.pg-3{grid-column:span 2}
+.pg-4,.pg-5{grid-column:span 3}
+.pg-6{grid-column:1/-1;aspect-ratio:21/9}
+.pr-quote blockquote{max-width:28ch;font-size:var(--fs-h2-sm)}
+.pp-end{display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
+.pp-next{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:32px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.np-t{display:block;text-align:right;text-wrap:balance;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,4vw,3.5rem);line-height:1;transition:color .3s ease-out,transform .6s var(--ease)}
+.np-t .arr{margin-left:.3em}
+@media (hover:hover){ .pp-next:hover .np-t{color:var(--ember);transform:translateX(12px)} }
+.pp-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.pp-cta p{margin:0;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:var(--fs-h2-sm);line-height:1}
+.pp-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){
+  .pr-grid{grid-template-columns:minmax(0,1fr)}
+  .pp-hero{aspect-ratio:4/3}
+  .pr-photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pg-1,.pg-6{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3;min-height:0}
+  .pg-2,.pg-3,.pg-4,.pg-5{grid-column:span 1}
+  .panel-crumb{display:none}
+}
+html.panel-open{overflow:hidden}
+</style>

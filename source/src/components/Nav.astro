@@ -1,25 +1,31 @@
 ---
 import { nav, contact } from '../data/site';
 const { current = '' } = Astro.props as { current?: string };
+/* every menu link lands on its home page section, from any page; the full pages are linked from inside each section */
+const to = (sec: string) => `#${sec}`;
 ---
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav" id="nav">
+<header class:list={['nav', { solid: current !== 'index.html' }]} id="nav">
   <div class="nav-bar">
     <a class="brand" href="index.html" aria-label="Apex Builders home"><img src="brand/logo.svg" alt="" width="38" height="38" />Apex Builders</a>
     <nav class="nav-links" aria-label="Main">
-      {nav.filter((l) => l.label !== 'Contact').map((l) => <a href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>)}
+      <a href="#top" data-top><span class="roll"><span data-t="Home">Home</span></span></a>
+      {nav.filter((l) => l.sec !== 'contact').map((l) => <a href={to(l.sec)} data-sec={l.sec}><span class="roll"><span data-t={l.label}>{l.label}</span></span></a>)}
+      <span class="nav-ind" aria-hidden="true"></span>
     </nav>
     <div class="nav-right">
+      <button type="button" class="theme-sw" id="themeSw" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span class="ts-knob" aria-hidden="true"></span><svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg><svg class="ts-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
       <a class="nav-phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
-      <a class="btn nav-cta" href="contact.html">Get a quote</a>
+      <a class="btn nav-cta" href={to('contact')} data-sec="contact"><span class="roll"><span data-t="Get a quote">Get a quote</span></span></a>
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet"><span class="mb-label">Menu</span><span class="mb-icon" aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
 <div class="sheet" id="sheet" aria-hidden="true">
-  {nav.map((l, i) => <a class="big" href={l.href}><span class="n">{String(i + 1).padStart(2, '0')}</span>{l.label}</a>)}
+  <a class="big" href="#top" data-top style="--i:0"><span class="n">00</span>Home</a>
+  {nav.map((l, i) => <a class="big" href={to(l.sec)} data-sec={l.sec} style={`--i:${i + 1}`}><span class="n">{String(i + 1).padStart(2, '0')}</span>{l.label}</a>)}
   <div class="sheet-foot">
-    <a class="btn btn-primary" href="contact.html">Get a quote</a>
+    <a class="btn btn-primary" href={to('contact')} data-sec="contact">Get a quote</a>
     <a href={`tel:${contact.tel}`}>{contact.phone}</a>
     <a href={`mailto:${contact.email}`}>{contact.email}</a>
   </div>
@@ -27,26 +33,36 @@ const { current = '' } = Astro.props as { current?: string };
 
 <style is:global>
 .nav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;color:var(--plaster);transition:transform .6s var(--ease),background-color .3s ease-out,color .3s ease-out,box-shadow .3s ease-out}
-.nav.is-hidden{transform:translateY(-110%)}
-.nav.is-hidden:focus-within{transform:none}
 .nav.solid,.menu-open .nav{background:var(--white);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+/* Over the hero photo: a soft blur and a light shade behind the bar, fading out below it so there is no hard edge */
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 32px);z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:linear-gradient(rgba(20,18,16,.42),rgba(20,18,16,.12) 70%,rgba(20,18,16,0));-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);transition:opacity .35s ease-out}
+.nav.solid::before,.menu-open .nav::before{opacity:0}
 .nav-bar{max-width:var(--max);margin:0 auto;height:72px;padding:0 var(--gut-r) 0 var(--gut);display:flex;align-items:center;gap:32px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:0.8125rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
 .brand img{width:38px;height:38px}
-.nav-links{display:flex;margin-inline:auto}
-.nav-links a{position:relative;padding:10px 14px;font-size:0.9375rem;font-weight:500;letter-spacing:.005em}
-.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
+.nav-links{position:relative;display:flex;margin-inline:auto}
+/* On the home page one underline slides to the section you are reading */
+.nav-ind{position:absolute;left:0;bottom:5px;width:1px;height:1px;background:currentColor;transform-origin:left;transform:translateX(var(--x,0px)) scaleX(var(--w,0));opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .25s ease-out}
+.nav-ind.on{opacity:1}
+.nav-links a.is-here::after{transform:none;opacity:0}
+.nav-links a{position:relative;white-space:nowrap;padding:10px 14px;font-size:0.9375rem;font-weight:500;letter-spacing:.005em}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav-links a:focus-visible::after,.nav-links a[aria-current]::after{transform:none}
 .nav-right{display:flex;align-items:center;gap:22px;margin-left:auto}
 .nav-links+.nav-right{margin-left:0}
-.nav-phone{font-size:0.875rem;font-weight:500;font-variant-numeric:tabular-nums}
-.nav-cta{height:42px;padding:0 18px;font-size:0.9375rem;font-weight:600;letter-spacing:.005em;border-color:currentColor;color:inherit}
+.nav-phone{font-size:0.875rem;font-weight:500}
+.nav.solid .nav-cta{--fill:var(--orange)}
+.nav-cta{--fill:var(--white);--fill-ink:var(--ink);height:42px;padding:0 18px;font-size:0.9375rem;font-weight:600;letter-spacing:.005em;border-color:currentColor;color:inherit}
 .nav.solid .nav-cta,.menu-open .nav-cta{background:var(--ink);border-color:var(--ink);color:var(--white)}
+/* the label rolls up on hover and the same words rise in from below */
+.roll{display:inline-block;overflow:hidden;vertical-align:top;line-height:1.3}
+.roll>span{position:relative;display:inline-block;transition:transform .5s var(--ease)}
+.roll>span::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:100%;white-space:nowrap}
 @media (hover:hover){
-  .nav-links a:hover::after{transform:none}
-  .nav-cta:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
-  .nav.solid .nav-cta:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+  .nav-links a:hover::after{transform:none;transform-origin:left}
+  .nav-links a:hover .roll>span,.nav-cta:hover .roll>span{transform:translateY(-100%)}
 }
+@media (prefers-reduced-motion:reduce){ .roll>span{transition:none} }
 .menu-btn{display:none;align-items:center;gap:12px;min-height:44px;font-size:0.9375rem;font-weight:600}
 .mb-icon{position:relative;display:block;width:22px;height:8px}
 .mb-icon::before,.mb-icon::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .3s ease-out}
@@ -54,13 +70,19 @@ const { current = '' } = Astro.props as { current?: string };
 .menu-open .mb-icon::before{transform:translateY(3.25px) rotate(45deg)}
 .menu-open .mb-icon::after{transform:translateY(-3.25px) rotate(-45deg)}
 .sheet{position:fixed;inset:0;z-index:45;background:var(--white);color:var(--ink);padding:calc(96px + env(safe-area-inset-top,0px)) var(--gut-r) 32px var(--gut);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s linear .45s}
-.menu-open .sheet{transform:none;visibility:visible;transition:transform .7s var(--ease),visibility 0s}
-.sheet .big{display:flex;align-items:baseline;gap:18px;padding-block:14px;border-bottom:1px solid var(--rule);font-family:var(--display);font-weight:700;font-size:clamp(2.5rem,11vw,3.5rem);line-height:1;text-transform:uppercase}
-.sheet .n{font-family:var(--body);font-size:0.8125rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+.menu-open .sheet{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+.sheet .big{display:flex;align-items:baseline;gap:18px;padding-block:10px;border-bottom:1px solid var(--rule);font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,7.5vw,2.5rem);line-height:1;text-transform:uppercase}
+.sheet .n{font-family:var(--body);font-size:0.8125rem;font-weight:500;color:var(--muted)}
 .sheet-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto;padding-top:32px;color:var(--ink-2)}
 .sheet-foot .btn{margin-bottom:8px}
-@media (max-width:1100px){
-  .nav-links,.nav-phone{display:none}
+/* Links rise in one after another as the sheet drops, and leave together, fast */
+.sheet .big,.sheet-foot{opacity:0;transform:translateY(28px);transition:opacity .2s ease-out,transform .2s ease-out}
+.menu-open .sheet .big,.menu-open .sheet-foot{opacity:1;transform:none;transition:opacity .45s var(--ease) calc(.12s + var(--i,6) * .04s),transform .6s var(--ease) calc(.12s + var(--i,6) * .04s)}
+/* the phone number gives way first, the menu links stay until there is no room for them */
+@media (max-width:1380px){ .nav-phone{display:none} }
+@media (max-width:1240px){ .nav-bar{gap:20px} .nav-links a{padding-inline:9px;font-size:.875rem} .nav-links a::after{left:9px;right:9px} }
+@media (max-width:1050px){
+  .nav-links{display:none}
   .nav-links+.nav-right{margin-left:auto}
   .menu-btn{display:inline-flex}
 }

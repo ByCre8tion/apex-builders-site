@@ -1,6 +1,6 @@
 export const contact = {
-  phone: '602.345.1071',
-  tel: '+16023451071',
+  phone: '480.392.1001',
+  tel: '+14803921001',
   email: 'info@apexbuildaz.com',
   address: '2225 W Pecos Rd, Suite 2, Chandler, AZ 85224',
   instagram: 'apexbuildersaz',
@@ -8,34 +8,36 @@ export const contact = {
 };
 
 export const nav = [
-  { label: 'Services', href: 'services.html' },
-  { label: 'Projects', href: 'projects.html' },
-  { label: 'Gallery', href: 'gallery.html' },
-  { label: 'About', href: 'about.html' },
-  { label: 'FAQ', href: 'faq.html' },
-  { label: 'Contact', href: 'contact.html' },
+  /* in page order; sec is the home page section each link scrolls to */
+  { label: 'Services', href: '#services', sec: 'services' },
+  { label: 'Projects', href: '#projects', sec: 'projects' },
+  { label: 'Gallery', href: '#gallery', sec: 'gallery' },
+  { label: 'About', href: '#about', sec: 'about' },
+  { label: 'Reviews', href: '#reviews', sec: 'reviews' },
+  { label: 'FAQ', href: '#faq', sec: 'faq' },
+  { label: 'Contact', href: '#contact', sec: 'contact' },
 ];
 export const footerCompany = [
-  { label: 'Projects', href: 'projects.html' },
-  { label: 'Gallery', href: 'gallery.html' },
-  { label: 'About', href: 'about.html' },
-  { label: 'FAQ', href: 'faq.html' },
-  { label: 'Careers', href: 'careers.html' },
-  { label: 'Contact', href: 'contact.html' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'About', href: '#about' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Careers', href: '#careers' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export const services = [
-  { slug: 'custom-homes', slot: 'svc-custom', title: 'Custom home building', includes: ['Lot review, plans and permits', 'Selections for every room', 'Full construction management', 'Updates the whole way and a final walkthrough'], text: 'One of a kind homes designed around how your family lives, built from the ground up with nothing cut that you cannot see.', link: 'Plan your custom home', href: '#contact', alt: 'Finished custom home exterior at golden hour' },
-  { slug: 'renovations', slot: 'svc-reno', title: 'Custom renovations', includes: ['Kitchens and bathrooms', 'Additions and whole home remodels', 'Structural, electrical and plumbing changes', 'A schedule you can plan around'], text: 'Kitchens, baths, additions and whole home remodels for homes that no longer fit the way you live.', link: 'Start a remodel', href: '#contact', alt: 'Remodeled kitchen with an island' },
-  { slug: 'design-build', slot: 'svc-design', title: 'Design build', includes: ['Design and construction under one contract', 'One point of contact from plans to keys', 'Budget checked against the design as it develops', 'Subs and crew walk the job before pricing is locked'], text: 'Design and construction under one roof. One point of contact, one schedule and no finger pointing between trades.', link: 'See how it works', href: '#process', alt: 'Construction plans for a custom home' },
-  { slug: 'commercial', slot: 'svc-commercial', title: 'Commercial and TI', includes: ['Tenant improvements and build outs', 'Retail, office and service spaces', 'Work scheduled around your business', 'Coordination with landlords and property managers'], text: 'Tenant improvements and commercial renovations for business owners, developers and property managers.', link: 'Discuss your space', href: '#contact', alt: 'Finished commercial interior' },
+  { slug: 'custom-homes', slot: 'svc-custom', title: 'Custom home building', includes: ['Lot review, plans and permits', 'Selections for every room', 'Full construction management', 'Updates the whole way and a final walkthrough'], text: 'Your vision, built from the ground up. What goes behind the walls gets the same care as the finishes you see, so the house performs as well as it looks.', link: 'Plan your custom home', href: '#contact', alt: 'Kitchen bar with a wine fridge in a custom home' },
+  { slug: 'renovations', slot: 'svc-reno', title: 'Custom renovations', includes: ['Kitchens and bathrooms', 'Additions and whole home remodels', 'Structural, electrical and plumbing changes', 'A schedule you can plan around'], text: 'Kitchens, baths, additions and whole home remodels for a home that no longer fits the way you live. Done once, done properly.', link: 'Start a remodel', href: '#contact', alt: 'Apex crew member on a ladder working on a ceiling in a home being remodeled' },
+  { slug: 'design-build', slot: 'svc-design', title: 'Design build', includes: ['Design and construction under one contract', 'One point of contact from plans to keys', 'Budget checked against the design as it develops', 'Subs and crew walk the job before pricing is locked'], text: 'One team from plans to keys. Design, budget and schedule are settled before work starts, and one person answers for all of it.', link: 'Talk through your plans', href: '#contact', alt: 'Kitchen design sketch taped inside a new plywood cabinet drawer' },
+  { slug: 'commercial', slot: 'svc-commercial', title: 'Commercial and TI', includes: ['Tenant improvements and build outs', 'Retail, office and service spaces', 'Work scheduled around your business', 'Coordination with landlords and property managers'], text: 'Tenant improvements and commercial renovations for business owners, developers and property managers. Functional, good looking spaces on a schedule you can plan around.', link: 'Discuss your space', href: '#contact', alt: 'Finished commercial interior' },
 ];
 
 export const allProjects = [
-  { slug: 'walling', slot: 'proj-walling', title: 'Walling Project', city: 'Phoenix', scope: 'Residential remodel', type: 'Residential', year: '[Year]', alt: 'Walling Project: home and pool at dusk', featured: true },
-  { slug: 'prester', slot: 'proj-prester', title: 'Prester Project', city: 'Phoenix', scope: 'Residential remodel', type: 'Residential', year: '[Year]', alt: 'Prester Project: patio overlooking the desert', featured: true },
+  { slug: 'patel', slot: 'proj-patel', title: 'Patel Residence', city: '[City]', scope: 'Kitchen, laundry, mudroom and closets', type: 'Residential', year: '[Year]', alt: 'Patel Residence: kitchen with a black island and stone hood', featured: true },
+  { slug: 'davis', slot: 'proj-davis', title: 'Davis Residence', city: '[City]', scope: 'Kitchen, baths and built ins', type: 'Residential', year: '[Year]', alt: 'Davis Residence: white oak kitchen with a marble island', featured: true },
   { slug: 'little-princess-spa', slot: 'proj-lps', title: 'Little Princess Spa', city: 'Tempe', scope: 'Commercial TI', type: 'Commercial', year: '[Year]', alt: 'Little Princess Spa finished interior', featured: true },
-  { slug: 'custom-home', slot: 'proj-custom', title: '[Custom home]', city: '[City]', scope: 'Custom home build', type: 'Custom home', year: '[Year]', alt: 'Custom home exterior at dusk', featured: false },
+  { slug: 'desert-view', slot: 'proj-desert-view', title: 'Desert View Residence', city: '[City]', scope: 'Kitchen, bedrooms, baths and gym', type: 'Custom home', year: '[Year]', alt: 'Desert View Residence: espresso kitchen with black paneled doors', featured: false },
 ];
 export const projects = allProjects.filter((p) => p.featured);
 
@@ -78,26 +80,58 @@ export const faqGroups = [
   { title: 'During the build', items: [
     { q: 'Will my project finish on time?', a: 'You get a schedule and a start date before work begins, and updates the whole way. Delays can happen, and when they do you hear it from us first, with a plan.' },
     { q: 'Who do I talk to during the project?', a: 'One point of contact from the first call to the final walkthrough, so you always know who to ask.' },
+    { q: 'Can I make changes once work starts?', a: 'You can, but late changes affect the schedule, material orders, labor and cost. Making the big decisions before construction begins keeps your project organized and on budget.' },
+    { q: 'When is the job finished?', a: 'Not when the crew leaves. We finish with a final walkthrough, complete the punch list, hand over the documentation and set clear expectations for warranty and follow up.' },
   ] },
   { title: 'Licensing', items: [
     { q: 'Are you licensed and insured?', a: 'Yes. Apex Builders is licensed, bonded and insured under ROC #350402.' },
   ] },
 ];
 
-export const galleryCats = ['Kitchens', 'Bathrooms', 'Living spaces', 'Exteriors', 'Commercial'];
+export const galleryCats = ['Kitchens', 'Bathrooms', 'Living spaces', 'Storage and laundry', 'Exteriors', 'Commercial'];
+/* the five tiles on the home page. Each opens the full gallery on its room */
+export const galleryCovers = [
+  { slot: 'cover-kitchens', cat: 'Kitchens', label: 'Kitchen and island' },
+  { slot: 'cover-exteriors', cat: 'Exteriors', label: 'Stucco exterior and folding doors' },
+  { slot: 'cover-bathrooms', cat: 'Bathrooms', label: 'Primary bathroom' },
+  { slot: 'cover-living', cat: 'Living spaces', label: 'Fireplace and built ins' },
+  { slot: 'cover-commercial', cat: 'Commercial', label: 'Spa salon interior' },
+];
+/* the full gallery: real project photos from Frame.io, sorted by room */
 export const gallery = [
-  { slot: 'gal-1', cat: 'Kitchens', label: 'Kitchen, wide shot', shape: 'tall' },
-  { slot: 'gal-2', cat: 'Exteriors', label: 'Front exterior at dusk', shape: 'wide' },
-  { slot: 'gal-3', cat: 'Bathrooms', label: 'Primary bathroom', shape: '' },
-  { slot: 'gal-4', cat: 'Living spaces', label: 'Great room', shape: '' },
-  { slot: 'gal-5', cat: 'Kitchens', label: 'Island and range detail', shape: '' },
-  { slot: 'gal-6', cat: 'Commercial', label: 'Commercial interior', shape: 'wide' },
-  { slot: 'gal-7', cat: 'Exteriors', label: 'Backyard and pool', shape: 'tall' },
-  { slot: 'gal-8', cat: 'Bathrooms', label: 'Shower and tile detail', shape: '' },
-  { slot: 'gal-9', cat: 'Living spaces', label: 'Built ins and shelving', shape: '' },
-  { slot: 'gal-10', cat: 'Kitchens', label: 'Pantry or bar', shape: '' },
-  { slot: 'gal-11', cat: 'Exteriors', label: 'Entry and front door', shape: '' },
-  { slot: 'gal-12', cat: 'Commercial', label: 'Reception or storefront', shape: '' },
+  { slot: 'gal-1', cat: 'Kitchens', label: 'Range wall and stone hood', shape: 'wide' },
+  { slot: 'gal-2', cat: 'Kitchens', label: 'Kitchen with waterfall island', shape: '' },
+  { slot: 'gal-3', cat: 'Kitchens', label: 'Navy kitchen with marble island', shape: 'tall' },
+  { slot: 'gal-4', cat: 'Kitchens', label: 'White oak kitchen and island', shape: '' },
+  { slot: 'gal-5', cat: 'Kitchens', label: 'Island and paneled fridge', shape: '' },
+  { slot: 'gal-6', cat: 'Kitchens', label: 'Island under glass pendants', shape: '' },
+  { slot: 'gal-7', cat: 'Kitchens', label: 'Dark kitchen with paneled fridge', shape: 'wide' },
+  { slot: 'gal-8', cat: 'Kitchens', label: 'Range and quartzite backsplash', shape: '' },
+  { slot: 'gal-9', cat: 'Kitchens', label: 'Wet bar and wine fridge', shape: '' },
+  { slot: 'gal-10', cat: 'Bathrooms', label: 'Primary bath with lit mirrors', shape: '' },
+  { slot: 'gal-12', cat: 'Bathrooms', label: 'Walk in shower', shape: '' },
+  { slot: 'gal-13', cat: 'Bathrooms', label: 'Terrazzo shower and vanity', shape: '' },
+  { slot: 'gal-14', cat: 'Bathrooms', label: 'Vanity and glass shower', shape: '' },
+  { slot: 'gal-15', cat: 'Bathrooms', label: 'White oak vanity', shape: '' },
+  { slot: 'gal-16', cat: 'Bathrooms', label: 'Green tile tub and shower', shape: '' },
+  { slot: 'gal-17', cat: 'Living spaces', label: 'Fireplace and built ins', shape: 'wide' },
+  { slot: 'gal-18', cat: 'Living spaces', label: 'Bedroom with a mountain view', shape: '' },
+  { slot: 'gal-19', cat: 'Living spaces', label: 'Media wall with slat panels', shape: '' },
+  { slot: 'gal-20', cat: 'Living spaces', label: 'Primary bedroom', shape: '' },
+  { slot: 'gal-21', cat: 'Living spaces', label: 'Home office built ins', shape: '' },
+  { slot: 'gal-22', cat: 'Storage and laundry', label: 'Mudroom lockers', shape: 'wide' },
+  { slot: 'gal-23', cat: 'Storage and laundry', label: 'Laundry room', shape: '' },
+  { slot: 'gal-24', cat: 'Storage and laundry', label: 'Walk in closet', shape: '' },
+  { slot: 'gal-25', cat: 'Storage and laundry', label: 'Laundry and linen storage', shape: '' },
+  { slot: 'gal-26', cat: 'Storage and laundry', label: 'Laundry with sink', shape: '' },
+  { slot: 'gal-27', cat: 'Exteriors', label: 'Stucco exterior and folding doors', shape: '' },
+  { slot: 'gal-28', cat: 'Exteriors', label: 'Garage opening to the yard', shape: 'wide' },
+  { slot: 'gal-29', cat: 'Commercial', label: 'Princess spa salon', shape: 'wide' },
+  { slot: 'gal-30', cat: 'Commercial', label: 'Spa mural and stage', shape: '' },
+  { slot: 'gal-31', cat: 'Commercial', label: 'Spa party room', shape: '' },
+  { slot: 'gal-32', cat: 'Commercial', label: 'Spa treatment room', shape: '' },
+  { slot: 'gal-33', cat: 'Commercial', label: 'Spa boutique', shape: '' },
+  { slot: 'gal-34', cat: 'Commercial', label: 'Spa lounge', shape: '' },
 ];
 
 export const values = [

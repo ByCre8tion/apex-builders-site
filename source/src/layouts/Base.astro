@@ -4,6 +4,7 @@ import '../styles/editor.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Concierge from '../components/Concierge.astro';
+import media from '../data/media.json';
 interface Props { title: string; description: string; current?: string; }
 const { title, description, current = '' } = Astro.props;
 const site = 'https://bycre8tion.github.io/apex-builders-site/';
@@ -17,6 +18,8 @@ const site = 'https://bycre8tion.github.io/apex-builders-site/';
   <meta name="description" content={description} />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#FFFFFF" />
+  <!-- light by default; the nav switch stores "dark" and this applies it before the first paint -->
+  <script is:inline>(function(d){var t=null;try{t=localStorage.getItem('apex-theme')}catch(e){}if(t==='dark'){d.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#111314'}})(document.documentElement)</script>
   <script is:inline>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion')},4000)})(document.documentElement)</script>
   <link rel="icon" type="image/png" href="brand/favicon-32.png" />
   <link rel="apple-touch-icon" href="brand/favicon-180.png" />
@@ -30,7 +33,7 @@ const site = 'https://bycre8tion.github.io/apex-builders-site/';
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={site + 'brand/og.jpg'} />
-  {process.env.APEX_TARGET !== 'artifact' && current === 'index.html' && <link rel="preload" as="image" href="media/60518a43f8ef053753318bda54163982-v2.webp" fetchpriority="high" />}
+  {process.env.APEX_TARGET !== 'artifact' && current === 'index.html' && <link rel="preload" as="image" href={(media as Record<string, { file: string }>).hero.file} fetchpriority="high" />}
 </head>
 <body>
   <Nav current={current} />

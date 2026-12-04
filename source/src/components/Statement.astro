@@ -10,7 +10,7 @@ import Label from './Label.astro';
       <p id="statement" data-edit="statement">Quality craftsmanship, honest communication and attention to detail, from the first conversation to the final walkthrough.</p>
       <div class="statement-foot" data-reveal>
         <div class="sig"><Ph slot="sig" class="sig-ph" alt="" /><div><b data-edit="sig-name">Jason</b><span data-edit="sig-role">Owner and founder</span></div></div>
-        <a class="link" href="about.html">Read our story <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link" href="#about" data-sec="about">Read our story <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
     <Ph slot="statement" class="statement-ph" parallax alt="Mudroom with beadboard lockers, brass pulls and a built in bench" label="Jason on site walking a client through the work" spec="4:5, vertical" />
@@ -21,7 +21,6 @@ import Label from './Label.astro';
 .statement-copy{display:flex;flex-direction:column;gap:28px}
 .statement-h .hl{color:var(--ember)}
 #statement{font-family:var(--body);font-weight:400;font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.5;max-width:34ch;color:var(--ink);text-wrap:pretty}
-#statement .w{display:inline-block}
 .statement-ph{aspect-ratio:4/5}
 .statement-foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:12px}
 .sig{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:0.9375rem}

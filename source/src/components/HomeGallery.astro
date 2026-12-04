@@ -1,0 +1,44 @@
+---
+import Ph from './Ph.astro';
+import Label from './Label.astro';
+import { galleryCovers as picks } from '../data/site';
+/* five rooms as one mosaic. The covers are their own photos; each tile opens the full gallery on that room */
+---
+<section class="hgal section" id="gallery" aria-labelledby="hgal-h">
+  <div class="wrap">
+    <div class="head-row" data-reveal>
+      <div class="head" style="margin:0"><Label n="04" text="Gallery" /><h2 id="hgal-h" data-edit="hgal-title">Room by room</h2></div>
+      <a class="link" href="#gallery-all">Full gallery <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="hgal-grid">
+      {picks.map((g, i) => (
+        <a class={`hgal-item hg-${i + 1}`} href="#gallery-all" data-cat={g.cat}>
+          <Ph slot={g.slot} alt={g.label} label={g.label} spec={g.cat} />
+          <span class="hgal-cap"><span class="hgal-t">{g.cat}<i aria-hidden="true">→</i></span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style is:global>
+.hgal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(200px,20vw,320px));grid-template-areas:"a b b c" "a d e e";gap:12px}
+.hg-1{grid-area:a}.hg-2{grid-area:b}.hg-3{grid-area:c}.hg-4{grid-area:d}.hg-5{grid-area:e}
+.hgal-item{position:relative;display:block;border-radius:var(--r-photo);overflow:hidden;isolation:isolate}
+.hgal-item .ph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.hgal-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;padding:72px 20px 18px;color:#FFFFFF;font-size:1.0625rem;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.35);background:linear-gradient(to top,rgba(17,15,13,.78),rgba(17,15,13,.38) 45%,transparent);pointer-events:none}
+.hgal-cap>*{display:block}
+.hgal-t{display:flex;align-items:center;gap:8px}
+.hgal-t i{font-style:normal;opacity:0;transform:translateX(-8px);transition:opacity .35s ease-out,transform .5s var(--ease)}
+/* before the tiles open (motion.js opens them in mosaic order) */
+.motion .hgal-item:not(.open){clip-path:inset(100% 0 0 0)}
+/* hover: the tile you are on comes forward, the rest step back, and an arrow joins its name */
+@media (hover:hover){
+  .hgal-item .ph-asset{transition:transform 1.2s var(--ease),filter .7s ease-out}
+  .hgal-grid:has(.hgal-item:hover) .hgal-item:not(:hover) .ph-asset{filter:brightness(.66) saturate(.8)}
+  .hgal-grid .hgal-item:hover .ph-asset{transform:scale(1.045);filter:none}
+  .hgal-item:hover .hgal-t i{opacity:1;transform:none}
+}
+@media (max-width:900px){
+  .hgal-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,clamp(150px,40vw,260px));grid-template-areas:"a b" "a c" "d e"}
+}
+</style>

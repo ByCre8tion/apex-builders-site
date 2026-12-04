@@ -1,15 +1,26 @@
 ---
 import Ph from './Ph.astro';
 import Label from './Label.astro';
+import Why from './Why.astro';
+import Areas from './Areas.astro';
 ---
+<!-- About: who Jason is, why people pick Apex, and where we build, as one section -->
 <section class="founder section" id="about" aria-labelledby="about-h">
   <div class="wrap founder-grid">
     <Ph slot="portrait" class="portrait" parallax alt="Jason, owner and founder of Apex Builders" label="Portrait of Jason on an active job site" spec="4:5" />
     <div class="founder-copy">
-      <Label n="06" text="About" />
-      <h2 id="about-h" data-reveal data-edit="about-title">Raised on the jobsite</h2>
-      <p class="lead" data-reveal data-edit="about-lead">Jason started at eight years old, handing tools to his father and grandfather in Colorado. He moved to Arizona in 2008, built and sold his first construction company, then started Apex to build the way he was taught: every detail counts.</p>
-      <blockquote data-reveal><span data-edit="about-quote">We aren’t perfect. How you handle a mistake and make it right is what defines a company.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote>
+      <Label n="05" text="About" />
+      <h2 id="about-h" data-reveal data-edit="about-title">Built the way he was taught</h2>
+      <p class="lead" data-reveal data-edit="about-lead">Jason learned the trade at eight years old on his father's and grandfather's jobs in Colorado, where neighbors hired them after seeing the work. Apex still builds so every client feels confident recommending us to their friends, family and neighbors.</p>
+      <blockquote data-reveal><span data-edit="about-quote">I was raised to always give 100% and go above and beyond.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote>
+      <details class="story-more" data-reveal>
+        <summary class="link">Read Jason's story <span class="arr" aria-hidden="true">→</span></summary>
+        <div class="story-more-in">
+          <p data-edit="ab-lead">Jason started at eight years old, handing tools to his father and grandfather in Colorado. He moved to Arizona in 2008, built and sold his first construction company, then started Apex to build the way he was taught: every detail counts.</p>
+          <p data-edit="ab-p2">In his second year in business, Jason was running every job himself and staying up all hours to keep up. He realized he was hurting the business more than helping it. Now he trains good people, backs them and gives them the tools they need, so the focus stays on your experience. For Apex, a job is not finished when the construction is done. It is finished when you are proud of the result and confident in the company you hired.</p>
+          <blockquote><span data-edit="ab-quote">We aren’t perfect. How you handle a mistake and make it right is what defines a company.</span><cite data-edit="ab-cite">Jason, owner and founder</cite></blockquote>
+        </div>
+      </details>
       <div class="mosaic" data-reveal>
         <Ph slot="mosaic-crew" alt="The Apex crew" label="Apex crew group photo" />
         <Ph slot="mosaic-detail" alt="" label="Finish carpentry close up" />
@@ -17,4 +28,16 @@ import Label from './Label.astro';
       </div>
     </div>
   </div>
+  <Why />
+  <Areas />
 </section>
+<style is:global>
+.story-more summary{list-style:none;cursor:pointer;width:max-content}
+.story-more summary::-webkit-details-marker{display:none}
+.story-more summary .arr{display:inline-block;transition:transform .45s var(--ease)}
+.story-more[open] summary .arr{transform:rotate(90deg)}
+.story-more-in{display:flex;flex-direction:column;gap:16px;padding-top:18px;color:var(--ink-2);max-width:60ch}
+.story-more[open] .story-more-in{animation:story-in .7s cubic-bezier(.16,1,.3,1)}
+@keyframes story-in{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){ .story-more[open] .story-more-in{animation:none} .story-more summary .arr{transition:none} }
+</style>

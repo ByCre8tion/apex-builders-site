@@ -1,6 +1,6 @@
 {
  "hero": {
-  "file": "media/60518a43f8ef053753318bda54163982-v2.webp",
+  "file": "media/369f24bbbc461ebc7550aa7778852e75-v2.webp",
   "kind": "image"
  },
  "sig": {
@@ -8,39 +8,35 @@
   "kind": "image"
  },
  "svc-custom": {
-  "file": "media/ea57264089236f38acaed36598539216-v2.webp",
+  "file": "media/3f5909fceef19e79556586b28a2b43d5-v2.webp",
   "kind": "image"
  },
  "svc-reno": {
-  "file": "media/e84e26ba19408943402e21372da3215f-v2.webp",
+  "file": "media/6b3278b6beb643bd4d9aac49ba309631-v2.webp",
   "kind": "image"
  },
  "svc-design": {
-  "file": "media/15b01b67fe09ec27059fb8d6f67a7bb5-v2.webp",
+  "file": "media/ff58204d38624a3dc52214148cd122dd-v2.webp",
   "kind": "image"
  },
  "svc-commercial": {
-  "file": "media/da95e24df8e50f5d673a725f6389c035-v2.webp",
+  "file": "media/7f07eadad6ef3ecb61e236ba13b97c2a-v2.webp",
   "kind": "image"
- },
- "why-video": {
-  "file": "media/9dd42dcfa808ebd4e4548ffa2230da05.mp4",
-  "kind": "video"
  },
  "step1": {
   "file": "media/b58a45bdedeb128728d84c0b0f343110-v2.webp",
   "kind": "image"
  },
  "step2": {
-  "file": "media/019c551a376e47e3e6e5cca11eda1733-v2.webp",
+  "file": "media/141303943864f7a157c6bb16ad9e69ac-v2.webp",
   "kind": "image"
  },
  "step3": {
-  "file": "media/832d54db205c1d60b6883176182d5bf6-v2.webp",
+  "file": "media/0a61786e68dec86bfd695e0ed884d8a1-v2.webp",
   "kind": "image"
  },
  "step4": {
-  "file": "media/3e33c4b0ab7404684f6b8cef08ba36bb-v2.webp",
+  "file": "media/1752123669025d72dcfd2fb15ea4f00f-v2.webp",
   "kind": "image"
  },
  "step5": {
@@ -48,15 +44,15 @@
   "kind": "image"
  },
  "step6": {
-  "file": "media/2d3185a01caa20e07c5dc9941857aada-v2.webp",
+  "file": "media/a0a06eebe979e6bab7178ab347f8fd62-v2.webp",
   "kind": "image"
  },
  "mosaic-detail": {
-  "file": "media/888a859ae0786285a13ab811cb26a6d2-v2.webp",
+  "file": "media/aacf8eb6faba19fd8d34c061b7ac62ab-v2.webp",
   "kind": "image"
  },
  "mosaic-crew": {
-  "file": "media/7b36a56120b7356d690b59a0f675d4ef-v2.webp",
+  "file": "media/c3d083858fbf3629e7773c1c7636fcb4-v2.webp",
   "kind": "image"
  },
  "portrait": {
@@ -64,15 +60,15 @@
   "kind": "image"
  },
  "mosaic-team": {
-  "file": "media/069312cd8200fbaf6ce1c7f320c41522-v2.webp",
+  "file": "media/8e359b154adbc405340bc0bbb469f9b0-v2.webp",
   "kind": "image"
  },
  "contact": {
-  "file": "media/1de5ee6ff9056e1d9bcd7e03fc2218e8-v2.webp",
+  "file": "media/e2e9bfad270bd6c16b67d42f9c92e3f7-v2.webp",
   "kind": "image"
  },
  "faq": {
-  "file": "media/93ee2549ff04582d4e3cf99e7af8f7fc-v2.webp",
+  "file": "media/65181d10750f0138ef1e8842b459a08b-v2.webp",
   "kind": "image"
  },
  "proj-walling": {
@@ -84,19 +80,315 @@
   "kind": "image"
  },
  "proj-lps": {
-  "file": "media/feaba7f9557e5584240d11ce7d4ed08c-v2.webp",
+  "file": "media/d12b85bc857e027bceadfe1689186493-v2.webp",
   "kind": "image"
  },
  "proj-custom": {
-  "file": "media/4f37334c0a089615a86cd865fc34bba0-v2.webp",
+  "file": "media/e8eca7f8821176f411d5edc49e042ab9-v2.webp",
   "kind": "image"
  },
  "statement": {
-  "file": "media/4e069a5fbddde3b36d47fdf8c254539a-v2.webp",
+  "file": "media/4716bf8b9a6f4f87f07a7564e23a6539-v2.webp",
   "kind": "image"
  },
  "why-detail": {
-  "file": "media/888a859ae0786285a13ab811cb26a6d2-v2.webp",
+  "file": "media/faf22ca2a850e5173c0aa8964efbdd65-v2.webp",
+  "kind": "image"
+ },
+ "careers-2": {
+  "file": "media/0f6c4ea20f4fcd6043688a1504a63951-v2.webp",
+  "kind": "image"
+ },
+ "careers-hero": {
+  "file": "media/9780766a72a8aed94c734570c6923eb6-v2.webp",
+  "kind": "image"
+ },
+ "team-4": {
+  "file": "media/8b0bc83e896f15b6e98c2aa289841193-v2.webp",
+  "kind": "image"
+ },
+ "svcp-commercial": {
+  "file": "media/bdd926efff105347eea336cfa4604b40-v2.webp",
+  "kind": "image"
+ },
+ "svcp-custom-homes": {
+  "file": "media/998f5e7e143c78600bc7753b91422b95-v2.webp",
+  "kind": "image"
+ },
+ "svcp-design-build": {
+  "file": "media/f4006ca9901a6b9141a3ddda73267a5b-v2.webp",
+  "kind": "image"
+ },
+ "svcp-renovations": {
+  "file": "media/692fcc0e88b169c6f4b95ee596a3b786-v2.webp",
+  "kind": "image"
+ },
+ "pr-little-princess-spa-g1": {
+  "file": "media/6e8b2b7e26a26d0e21a2dcb1aa9bdac3-v2.webp",
+  "kind": "image"
+ },
+ "pr-little-princess-spa-g2": {
+  "file": "media/bdd926efff105347eea336cfa4604b40-v2.webp",
+  "kind": "image"
+ },
+ "pr-little-princess-spa-g3": {
+  "file": "media/b43c9a9f3fbf3273f1e0fe328c258261-v2.webp",
+  "kind": "image"
+ },
+ "pr-little-princess-spa-g4": {
+  "file": "media/38be004c3990c05262110cd1dc5a9ee2-v2.webp",
+  "kind": "image"
+ },
+ "pr-little-princess-spa-g5": {
+  "file": "media/118c0fd6c7c5d9315b5a9cfcb0b02449-v2.webp",
+  "kind": "image"
+ },
+ "pr-little-princess-spa-g6": {
+  "file": "media/1e7704d42aa0a3a12b574bc57d6363ab-v2.webp",
+  "kind": "image"
+ },
+ "pr-davis-g1": {
+  "file": "media/7d9136d99ec78ba29a7b2836e35d687e-v2.webp",
+  "kind": "image"
+ },
+ "pr-davis-g2": {
+  "file": "media/225c852d4e64f6e372d473884324be29-v2.webp",
+  "kind": "image"
+ },
+ "pr-davis-g3": {
+  "file": "media/da35f58428f3cf5c442759e457940d6f-v2.webp",
+  "kind": "image"
+ },
+ "pr-davis-g4": {
+  "file": "media/ba197594c7e99a26b8744ca32e8c72df-v2.webp",
+  "kind": "image"
+ },
+ "pr-davis-g5": {
+  "file": "media/5eb84bf200f0be943aa735d5455a926e-v2.webp",
+  "kind": "image"
+ },
+ "pr-davis-g6": {
+  "file": "media/600382a1324025e2d0a089b36a1ab7a8-v2.webp",
+  "kind": "image"
+ },
+ "pr-patel-g1": {
+  "file": "media/b5c007f8f49a30ad151f539475a62767-v2.webp",
+  "kind": "image"
+ },
+ "pr-patel-g2": {
+  "file": "media/fedbe6c9338021da2407ab9425788799-v2.webp",
+  "kind": "image"
+ },
+ "pr-patel-g3": {
+  "file": "media/3cfa560302a5d121c93a2db251cd4fce-v2.webp",
+  "kind": "image"
+ },
+ "pr-patel-g4": {
+  "file": "media/7402a4c7681e9298912d889d2df0d753-v2.webp",
+  "kind": "image"
+ },
+ "pr-patel-g5": {
+  "file": "media/c475f8eebb785b31f65dec03b3236c02-v2.webp",
+  "kind": "image"
+ },
+ "pr-patel-g6": {
+  "file": "media/a9b4dd5adc75ed1087fc658dbeae3215-v2.webp",
+  "kind": "image"
+ },
+ "proj-davis": {
+  "file": "media/2c34d43f9ceaa922af8be4f1d42f174b-v2.webp",
+  "kind": "image"
+ },
+ "proj-patel": {
+  "file": "media/c8e00e4511c9917cb7a77c2bafc57703-v2.webp",
+  "kind": "image"
+ },
+ "pr-desert-view-g1": {
+  "file": "media/1c6c9b7dcb7252ca936261c039ccb335-v2.webp",
+  "kind": "image"
+ },
+ "pr-desert-view-g2": {
+  "file": "media/729ddbac3422d62e65e37409ffc50f87-v2.webp",
+  "kind": "image"
+ },
+ "pr-desert-view-g3": {
+  "file": "media/f6dccb2c854fa393943381d7e7958c81-v2.webp",
+  "kind": "image"
+ },
+ "pr-desert-view-g4": {
+  "file": "media/2d18e7fe968841fd86793e8fbad205a6-v2.webp",
+  "kind": "image"
+ },
+ "pr-desert-view-g5": {
+  "file": "media/bc0d4a636fb06884385b290f9826561a-v2.webp",
+  "kind": "image"
+ },
+ "pr-desert-view-g6": {
+  "file": "media/998f5e7e143c78600bc7753b91422b95-v2.webp",
+  "kind": "image"
+ },
+ "proj-desert-view": {
+  "file": "media/57609d1f9f6db35e1d51ced496fe04b4-v2.webp",
+  "kind": "image"
+ },
+ "why-open": {
+  "file": "media/d738230b48b707a3a61e6ccf635d182e-v2.webp",
+  "kind": "image"
+ },
+ "cover-kitchens": {
+  "file": "media/5a697de46cb717649749e5aeda328d55-v2.webp",
+  "kind": "image"
+ },
+ "cover-exteriors": {
+  "file": "media/dd411c295b9329448fb1650f3b5d2355-v2.webp",
+  "kind": "image"
+ },
+ "cover-bathrooms": {
+  "file": "media/0f32c567d3394d5cf6acffe47a54dc8a-v2.webp",
+  "kind": "image"
+ },
+ "cover-living": {
+  "file": "media/d0e0481c931db1d8d17daa84bdc5da30-v2.webp",
+  "kind": "image"
+ },
+ "cover-commercial": {
+  "file": "media/6189ab1942fc5e70574648feddf62084-v2.webp",
+  "kind": "image"
+ },
+ "gal-1": {
+  "file": "media/af0e1af9140947a78b82e4968c359563-v2.webp",
+  "kind": "image"
+ },
+ "gal-2": {
+  "file": "media/8324c09f76ccc71abb52a20042fc66b9-v2.webp",
+  "kind": "image"
+ },
+ "gal-3": {
+  "file": "media/de923b0d4cb9cfcac9b9d6769ebb9d0d-v2.webp",
+  "kind": "image"
+ },
+ "gal-4": {
+  "file": "media/c0011906aea7ebdb41b83096716838b3-v2.webp",
+  "kind": "image"
+ },
+ "gal-5": {
+  "file": "media/e062844f0453e994567df92647ff15bb-v2.webp",
+  "kind": "image"
+ },
+ "gal-6": {
+  "file": "media/ed3b085f511979f3e9cebc59e880c797-v2.webp",
+  "kind": "image"
+ },
+ "gal-7": {
+  "file": "media/17694760d675eed3c93249ad805ebb70-v2.webp",
+  "kind": "image"
+ },
+ "gal-8": {
+  "file": "media/8982e2d12f5b3091ff10a528d573707f-v2.webp",
+  "kind": "image"
+ },
+ "gal-9": {
+  "file": "media/06560855976d839876995831ed63c266-v2.webp",
+  "kind": "image"
+ },
+ "gal-10": {
+  "file": "media/eadc5f4d1f3926087a2bf770f63021e0-v2.webp",
+  "kind": "image"
+ },
+ "gal-12": {
+  "file": "media/1ec7fe2f92cac80ff68e7514b08f4e66-v2.webp",
+  "kind": "image"
+ },
+ "gal-13": {
+  "file": "media/8f0507c22a45476f1b2638c1673b9c9f-v2.webp",
+  "kind": "image"
+ },
+ "gal-14": {
+  "file": "media/4304fbf74084e1b28dfe5df192f05a46-v2.webp",
+  "kind": "image"
+ },
+ "gal-15": {
+  "file": "media/82f840c1c6ce1da437098d858ea581f7-v2.webp",
+  "kind": "image"
+ },
+ "gal-16": {
+  "file": "media/bd9b009d341f0147bd1d2cee1a2ee36e-v2.webp",
+  "kind": "image"
+ },
+ "gal-17": {
+  "file": "media/1803cc5b16f657fe7559890b28603948-v2.webp",
+  "kind": "image"
+ },
+ "gal-18": {
+  "file": "media/db0683419f995accf46a6c839fa17a5e-v2.webp",
+  "kind": "image"
+ },
+ "gal-19": {
+  "file": "media/3364332ce7eddd6078e065788c32301f-v2.webp",
+  "kind": "image"
+ },
+ "gal-20": {
+  "file": "media/cd20d6a19c951e6c091418982ba26b8a-v2.webp",
+  "kind": "image"
+ },
+ "gal-21": {
+  "file": "media/af0f219230af4d926c6880fd98a7a7e4-v2.webp",
+  "kind": "image"
+ },
+ "gal-22": {
+  "file": "media/7cb666de606fad7d2b86ff5c3a65b197-v2.webp",
+  "kind": "image"
+ },
+ "gal-23": {
+  "file": "media/4a7166703b741fe418522c80dbe91b2b-v2.webp",
+  "kind": "image"
+ },
+ "gal-24": {
+  "file": "media/5d7ae55194c1c093c7d2dfa1c4fb60dc-v2.webp",
+  "kind": "image"
+ },
+ "gal-25": {
+  "file": "media/c22002ffc4e804d17de5c65b2357f30a-v2.webp",
+  "kind": "image"
+ },
+ "gal-26": {
+  "file": "media/de8df3c207bb4c6885b7bd15aac7b696-v2.webp",
+  "kind": "image"
+ },
+ "gal-27": {
+  "file": "media/ced05fa2b19b4bb99f6f41ef458f1935-v2.webp",
+  "kind": "image"
+ },
+ "gal-28": {
+  "file": "media/729cacf90faa0dd4a092e8058bc6fee3-v2.webp",
+  "kind": "image"
+ },
+ "gal-29": {
+  "file": "media/7926034c8857e6c49a01cc4ea7dc80cb-v2.webp",
+  "kind": "image"
+ },
+ "gal-30": {
+  "file": "media/be36975fca8556cb5665b8e048640257-v2.webp",
+  "kind": "image"
+ },
+ "gal-31": {
+  "file": "media/9bf97ba1496e8f037d0c719c17580aea-v2.webp",
+  "kind": "image"
+ },
+ "gal-32": {
+  "file": "media/7a9ff28196ef56c860a5e0c9b70904f1-v2.webp",
+  "kind": "image"
+ },
+ "gal-33": {
+  "file": "media/7744d7bf906d99f622188e5d2cd25a62-v2.webp",
+  "kind": "image"
+ },
+ "gal-34": {
+  "file": "media/f251779fcfbf241c2f56e4764bfc0b89-v2.webp",
+  "kind": "image"
+ },
+ "why-photo": {
+  "file": "media/9780766a72a8aed94c734570c6923eb6-v2.webp",
   "kind": "image"
  }
 }

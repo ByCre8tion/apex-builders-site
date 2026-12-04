@@ -1,97 +1,124 @@
 ---
 import Ph from './Ph.astro';
-import Label from './Label.astro';
 import Drawing from './Drawing.astro';
-const rows = [{ c: '01', n: 'Scope and plans' }, { c: '06', n: 'Framing and structure' }, { c: '09', n: 'Finishes and fixtures' }, { c: 'AL', n: 'Allowances' }, { c: 'CO', n: 'Possible changes' }];
-const phases = [{ n: 'Site walk', s: 0, e: 1 }, { n: 'Design', s: 1, e: 3 }, { n: 'Pricing', s: 3, e: 4 }, { n: 'Permits', s: 4, e: 6 }, { n: 'Build', s: 6, e: 11 }, { n: 'Walkthrough', s: 11, e: 12 }];
+/* Why Apex as a bento: the first promise on the dark card, the year on a grey card, the other two promises on grey cards,
+   the site walk on the orange card and a photo of the crew on site running the full height. Under it, the house that builds as you scroll */
 ---
-<section class="why section has-draw" aria-labelledby="why-h">
+<div class="why about-part has-draw" id="why" role="group" aria-labelledby="why-h">
   <Drawing n={1} class="draw-why" />
   <div class="wrap">
-    <div class="head" data-reveal><Label n="04" text="Why Apex" /><h2 id="why-h" data-edit="why-title">Doing it once.<br />Properly.</h2></div>
+    <div class="why-head head" data-reveal><span class="label">Why Apex</span><h3 class="part-h" id="why-h" data-edit="why-title">Doing it once. Properly.</h3></div>
     <div class="bento">
-      <div class="cell media" data-reveal><Ph slot="why-video" kind="video" parallax alt="Behind the scenes on an Apex job" label="Behind the scenes: crew framing, Jason walking the site" spec="4:5, muted loop" /></div>
-      <div class="cell orange" data-reveal>
-        <div class="num" data-count="2016" data-from="2000">2016</div>
-        <p data-edit="why-year">Building and renovating homes in Arizona since 2016, and in the trade here since 2008.</p>
-      </div>
-      <div class="cell soft" data-reveal>
-        <div class="doc sched" id="tracker" aria-hidden="true">
-          <div class="doc-top"><b>Schedule</b><span>Sheet A3</span></div>
-          <div class="sched-body">
-            <div class="sched-wk">{Array.from({ length: 12 }, (_, i) => <span>{i + 1}</span>)}</div>
-            {phases.map((p) => <div class="sched-row" data-s={p.s} data-e={p.e}><span class="sched-name">{p.n}</span><span class="sched-lane"><i style={`--s:${p.s / 12};--e:${p.e / 12}`}></i></span></div>)}
-            <span class="sched-now"><em>Today</em></span>
-          </div>
-        </div>
-        <h3 data-edit="why-a-t">You always know what is next</h3>
+      <div class="bt bt-a" data-reveal>
+        <span class="bt-n">01</span>
+        <h4 data-edit="why-a-t">You always know what is next</h4>
         <p data-edit="why-a-p">One point of contact, regular updates and answers before you have to chase them.</p>
       </div>
-      <div class="cell photo on-dark" data-reveal>
-        <Ph slot="why-detail" parallax alt="" label="Close up of finish work or framing detail" spec="Landscape" />
-        <h3 data-edit="why-b-t">Raw materials. Clean finish.</h3>
+      <div class="bt bt-b card-g" data-reveal>
+        <span class="bt-k">In the trade since</span>
+        <div class="bt-num">2008</div>
+        <p data-edit="why-year">Building and renovating homes in Arizona since 2016.</p>
+      </div>
+      <div class="bt bt-m" data-reveal><Ph slot="why-photo" parallax alt="The Apex crew framing a home addition" label="On site: the crew framing a home addition" spec="4:5 or square" /></div>
+      <div class="bt bt-c card-g" data-reveal>
+        <span class="bt-n">02</span>
+        <h4 data-edit="why-c-t">Clear, detailed estimates</h4>
+        <p data-edit="why-c-p">Every job is quoted in writing. Allowances and possible changes are explained before work starts.</p>
+      </div>
+      <div class="bt bt-d card-g" data-reveal>
+        <span class="bt-n">03</span>
+        <h4 data-edit="why-b-t">Raw materials. Clean finish.</h4>
         <p data-edit="why-b-p">What is behind the walls matters as much as what you see. We build it right, not just make it look right.</p>
       </div>
-      <div class="cell soft" data-reveal>
-        <div class="doc est" id="estimate" aria-hidden="true">
-          <div class="doc-top"><b>Estimate</b><span>Itemized</span></div>
-          <ul>{rows.map((r) => <li><span class="code">{r.c}</span><span>{r.n}</span><i class="ld"></i><span class="inc">Included</span></li>)}</ul>
-          <span class="stamp">In writing</span>
-        </div>
-        <h3 data-edit="why-c-t">Clear, detailed estimates</h3>
-        <p data-edit="why-c-p">Every job is quoted in writing. Allowances and possible changes are explained before work starts.</p>
+      <a class="bt bt-e" href="#contact" data-sec="contact" data-reveal>
+        <h4 data-edit="why-cta-t">Every job starts with a site walk</h4>
+        <span class="bt-foot bt-go">Get a quote <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+
+    <!-- The build: as it scrolls through, the drawing becomes the frame, then the finished home -->
+    <div class="why-build card-g" id="whyBuild" data-stage="0" data-reveal>
+      <div class="build" id="whyHouse" aria-hidden="true">
+        <img class="b-frame" src="bg/house-3-frame.webp" alt="" loading="lazy" decoding="async" width="2000" height="1059" />
+        <img class="b-built" src="bg/house-3-built.webp" alt="" loading="lazy" decoding="async" width="2000" height="1059" />
+        <img class="b-line" src="bg/house-3.webp" alt="" loading="lazy" decoding="async" width="2000" height="1059" />
+      </div>
+      <div class="wb-side">
+        <span class="label">How a build goes</span>
+        <div class="wb-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ol class="wb-stages" aria-label="How a build goes">
+          <li><span class="wb-n">01</span><div><h4 data-edit="wb-1-t">Plans and pricing</h4><p data-edit="wb-1-p">We walk the site and listen first, then go over budget, plans and design with you. You get a detailed written proposal, and our subs walk the job before the final quote, so the number holds.</p></div></li>
+          <li><span class="wb-n">02</span><div><h4 data-edit="wb-2-t">Framing and rough in</h4><p data-edit="wb-2-p">You get a schedule and a start date before we break ground. Permits and inspections are done by the book, and framing, plumbing, wiring and waterproofing are built right before a single wall is closed.</p></div></li>
+          <li><span class="wb-n">03</span><div><h4 data-edit="wb-3-t">Finish and walkthrough</h4><p data-edit="wb-3-p">Updates come without you chasing them. At the end we walk it together and close out every punch list item. The job is done when you are proud of it, not when the crew leaves.</p></div></li>
+        </ol>
       </div>
     </div>
   </div>
-</section>
+</div>
 <style is:global>
-.draw-why{top:clamp(0px,4vw,60px)}
+/* parts inside the About section */
+.about-part{position:relative;margin-top:clamp(88px,10vw,160px)}
+.part-h{font-size:var(--fs-h2);line-height:.92;letter-spacing:-.01em}
+.draw-why{top:clamp(0px,4vw,60px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 12%,transparent 30%);mask-image:linear-gradient(180deg,#000 0,#000 12%,transparent 30%)}
 .draw-why img{margin-inline:auto -6%}
-.bento{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
-.cell{border-radius:var(--r-photo);overflow:hidden;position:relative;padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:320px}
-.cell p{max-width:36ch}
-.cell.media{grid-row:span 2;padding:0;min-height:640px}
-.cell.media .ph{position:absolute;inset:0}
-.cell.orange{background:var(--orange);color:var(--ink);--focus:var(--ink)}
-.cell.orange .num{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(5.5rem,9vw,9.375rem);line-height:.82}
-.cell.orange p{font-weight:500;max-width:28ch}
-.cell.soft{background:var(--chalk);justify-content:flex-start}
-.cell.soft h3{margin-top:auto}
-.cell.soft p{color:var(--ink-2)}
-.cell.photo>.ph{position:absolute;inset:0;z-index:0}
-.cell.photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(17,19,20,.2) 0%,rgba(17,19,20,.7) 40%,rgba(17,19,20,.94))}
-.cell.photo h3,.cell.photo p{position:relative;z-index:2}
-.cell.photo p{color:var(--plaster-2)}
-/* Widgets read like printed job documents: graph paper, a title block, a stamp */
-.doc{position:relative;background-color:var(--white);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px;background-position:-1px -1px;border:1px solid var(--rule);border-radius:var(--r-btn);padding:0 0 14px;margin-bottom:28px;--grid:rgba(25,28,29,.045)}
-.doc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--ink);background:var(--white);font-size:0.75rem;font-variant-numeric:tabular-nums;color:var(--muted)}
-.doc-top b{font-size:0.8125rem;font-weight:600;color:var(--ink)}
-.sched-body{position:relative;padding:26px 14px 0}
-.sched-wk,.sched-row{display:grid;grid-template-columns:86px 1fr;align-items:center}
-.sched-wk{grid-template-columns:86px repeat(12,1fr);font-size:0.625rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;padding-bottom:6px;border-bottom:1px dashed var(--rule)}
-.sched-wk span:first-child{grid-column:2}
-.sched-row{height:24px;font-size:0.75rem;font-weight:500;color:var(--muted);transition:color .3s ease-out}
-.sched-lane{position:relative;height:100%}
-.sched-lane i{position:absolute;top:8px;bottom:8px;left:calc(var(--s)*100%);width:calc((var(--e) - var(--s))*100%);background:var(--stone);border-radius:1px;overflow:hidden}
-.sched-lane i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left}
-.sched-row.on{color:var(--ink)}
-.sched-row.now .sched-lane i::after{background:var(--orange)}
-.sched-now{position:absolute;top:22px;bottom:0;left:calc(14px + 86px + (100% - 28px - 86px)*var(--t,0));width:0;border-left:1.5px solid var(--orange);pointer-events:none}
-.sched-now em{position:absolute;top:-18px;left:-1px;transform:translateX(-50%);font-style:normal;font-size:0.6875rem;font-weight:600;color:var(--ember);background:var(--white);padding:0 3px}
-.est{padding-bottom:34px}
-.est ul{list-style:none;margin:0;padding:6px 14px 0}
-.est li{display:flex;align-items:baseline;gap:10px;padding:6px 0;font-size:0.875rem;font-weight:500;border-bottom:1px dashed var(--rule)}
-.est .code{width:22px;font-family:var(--display);font-weight:700;font-size:0.8125rem;letter-spacing:.04em;color:var(--ember);font-variant-numeric:tabular-nums}
-.est .ld{flex:1}
-.est .inc{font-size:0.8125rem;font-weight:500;color:var(--muted);opacity:0;transform:translateX(-6px);transition:opacity .35s ease-out,transform .35s ease-out}
-.est.play .inc{opacity:1;transform:none}
-.est li:nth-child(2) .inc{transition-delay:.15s}.est li:nth-child(3) .inc{transition-delay:.3s}.est li:nth-child(4) .inc{transition-delay:.45s}.est li:nth-child(5) .inc{transition-delay:.6s}
-.stamp{position:absolute;right:14px;bottom:-16px;padding:6px 12px;border:2px solid var(--ember);border-radius:var(--r-btn);background:var(--white);color:var(--ember);font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-7deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1) .9s,opacity .2s ease-out .9s}
-.est.play .stamp{transform:rotate(-7deg);opacity:1}
-@media (prefers-reduced-motion:reduce){.est .inc,.stamp{transition:none}}
-@media (max-width:1100px){
-  .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .cell.media{grid-column:1/-1;grid-row:auto;min-height:440px}
+.why-head{margin-bottom:clamp(36px,4vw,56px)}
+.card-g{background:var(--chalk)}
+
+/* the bento: every card reads the same way, a small marker on top, the heading, and the detail pinned to the bottom */
+.bento{--r-card:var(--r-photo);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);grid-template-rows:repeat(2,minmax(260px,auto));grid-template-areas:"a a b m" "c d e m";gap:16px}
+.bt{position:relative;border-radius:var(--r-card);padding:clamp(24px,2.2vw,32px);display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden}
+.bt-a{grid-area:a;background:var(--night);color:var(--plaster)}
+.bt-b{grid-area:b}.bt-c{grid-area:c}.bt-d{grid-area:d}
+.bt-e{grid-area:e;background:var(--orange);color:var(--night)}
+.bt-m{grid-area:m;padding:0;min-height:420px}
+.bt-m .ph{position:absolute;inset:0;border-radius:var(--r-card)}
+/* keep the framing and the carpenter at the right of the photo in the tall crop */
+.bt-m .ph-asset{object-position:94% 50%}
+.bt-n{font-size:.8125rem;font-weight:600;color:var(--ember)}
+.bt-a .bt-n{color:var(--orange)}
+.bt-k{font-size:.8125rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bt-num{font-family:var(--display);font-weight:700;font-size:clamp(4rem,6vw,6rem);line-height:.8;letter-spacing:-.01em}
+.bt h4{margin:0;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.375rem,1.7vw,1.625rem);line-height:1;letter-spacing:.01em;max-width:16ch}
+.bt-a h4{font-size:clamp(2rem,3.2vw,3rem);line-height:.95;max-width:20ch}
+.bt-e h4{font-size:clamp(1.625rem,2.2vw,2.125rem)}
+.bt p{margin:auto 0 0;color:var(--ink-2);font-size:.9375rem;line-height:1.6;max-width:38ch}
+.bt-a p{padding-top:16px;border-top:1px solid rgba(245,238,233,.14);color:var(--plaster-2);font-size:1rem;max-width:none}
+.bt-foot{margin-top:auto;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-weight:600;font-size:1rem}
+.bt-go{display:flex;justify-content:space-between;align-items:center}
+.bt-go .arr{transition:transform .4s var(--ease)}
+@media (hover:hover){
+  .bt-e{transition:background-color .3s ease-out}
+  .bt-e:hover{background:var(--orange-hi)}
+  .bt-e:hover .arr{transform:translateX(4px)}
 }
-@media (max-width:640px){ .bento{grid-template-columns:minmax(0,1fr)} .cell{min-height:260px} }
+.bt-e:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-theme="dark"] .bt-a{box-shadow:inset 0 0 0 1px var(--rule)} [data-theme="dark"] .bt-n,[data-theme="dark"] .wb-n{color:var(--orange)}
+
+/* the house card: the drawing becomes the frame, then the finished home. Beside it, the stage it is on */
+.why-build{margin-top:16px;border-radius:var(--r-photo);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,3vw,48px)}
+.wb-side{display:flex;flex-direction:column;gap:18px}
+.wb-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wb-bar i{position:relative;height:2px;background:var(--rule);overflow:hidden}
+.wb-bar i::after{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:0 50%;transform:scaleX(var(--k,1))}
+/* the bars fill with the scroll itself (set from motion.js), so they move as smoothly as the house */
+.motion .wb-bar i:nth-child(1)::after{--k:var(--k1,0)}.motion .wb-bar i:nth-child(2)::after{--k:var(--k2,0)}.motion .wb-bar i:nth-child(3)::after{--k:var(--k3,0)}
+.wb-stages{list-style:none;display:grid;gap:20px;margin:6px 0 0;padding:0}
+.wb-stages li{display:grid;grid-template-columns:clamp(44px,4vw,56px) minmax(0,1fr);gap:0 8px}
+.wb-n{font-size:.8125rem;font-weight:600;color:var(--ember);padding-top:.3em}
+.wb-stages h4{margin:0 0 8px;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.375rem,1.8vw,1.75rem);line-height:1;letter-spacing:.01em}
+.wb-stages p{margin:0;max-width:46ch;color:var(--ink-2);text-wrap:pretty}
+/* with motion on, the three stages share one spot and swap as the house builds */
+.motion .wb-stages li{grid-area:1/1}
+.motion .wb-stages li:not(:first-child){opacity:0;visibility:hidden}
+@media (prefers-reduced-motion: reduce){ .motion .wb-stages li{grid-area:auto;opacity:1;transform:none} .wb-bar{display:none} }
+@media (max-width:1000px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:"a a" "b c" "d e" "m m"}
+  .bt-m{min-height:0;aspect-ratio:4/3}
+  .why-build{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e" "m"}
+  .bt{min-height:200px}
+  .bt-m{aspect-ratio:4/5}
+}
 </style>

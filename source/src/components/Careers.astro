@@ -1,0 +1,83 @@
+---
+/* Careers: a short block near the end of the page. Applying is a call, a text or an email to Jason.
+   Header with the way to apply, then what working here is like, then the open roles. */
+import Label from './Label.astro';
+import { roles, perks, contact } from '../data/site';
+const mail = `mailto:${contact.email}?subject=${encodeURIComponent('Job application')}`;
+---
+<section class="careers section chalk" id="careers" aria-labelledby="careers-h">
+  <div class="wrap">
+    <div class="careers-head">
+      <div class="careers-copy" data-reveal>
+        <Label n="09" text="Careers" />
+        <h2 id="careers-h" data-edit="careers-title">Build with us</h2>
+        <p class="lead" data-edit="careers-lead">We are always looking for skilled people who take pride in their work and like doing it once, properly.</p>
+      </div>
+      <div class="careers-apply" data-reveal>
+        <p data-edit="careers-apply">To apply, send your name, your trade and how long you have been at it.</p>
+        <div class="careers-btns"><a class="btn btn-primary" href={mail}>Email your details <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
+      </div>
+    </div>
+
+    <ul class="careers-perks" data-reveal>
+      {perks.map((v, i) => (
+        <li><span class="careers-n">{String(i + 1).padStart(2, '0')}</span><b data-edit={`perk-${i}-t`}>{v.title}</b><span data-edit={`perk-${i}-p`}>{v.text}</span></li>
+      ))}
+    </ul>
+
+    <div class="careers-open">
+      <h3 class="careers-sub">Open roles</h3>
+      <ul class="careers-roles">
+        {roles.map((r, i) => (
+          <li data-reveal>
+            <b data-edit={`role-${i}-t`}>{r.title}</b>
+            <p data-edit={`role-${i}-p`}>{r.text}</p>
+            <span class="careers-meta"><span data-edit={`role-${i}-type`}>{r.type}</span><span data-edit={`role-${i}-where`}>{r.where}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style is:global>
+.careers-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(32px,6vw,112px);align-items:end}
+.careers-copy{display:flex;flex-direction:column;gap:18px}
+.careers-copy h2{font-size:var(--fs-h2)}
+.careers-copy .lead{max-width:44ch;margin:0}
+.careers-apply{display:flex;flex-direction:column;gap:16px;justify-self:end;max-width:460px}
+.careers-apply p{margin:0;color:var(--ink-2)}
+.careers-btns{display:flex;flex-wrap:wrap;gap:12px}
+.careers-perks{list-style:none;margin:clamp(48px,5vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-strong)}
+.careers-perks li{display:flex;flex-direction:column;gap:6px;padding:24px clamp(20px,2.4vw,36px) 0}
+.careers-perks li:first-child{padding-left:0}
+.careers-perks li+li{border-left:1px solid var(--rule)}
+.careers-n{font-size:.8125rem;font-weight:600;color:var(--ember);margin-bottom:8px}
+.careers-perks b{font-size:1.125rem;font-weight:600}
+.careers-perks li>span:last-child{color:var(--ink-2);max-width:36ch}
+.careers-open{margin-top:clamp(56px,6vw,96px)}
+.careers-sub{font-family:var(--body);font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.careers-roles{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)}
+.careers-roles li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;align-items:baseline;gap:12px clamp(24px,4vw,64px);padding:24px 0;border-bottom:1px solid var(--rule)}
+.careers-roles b{font-size:1.125rem;font-weight:600}
+.careers-roles p{margin:0;color:var(--ink-2);max-width:52ch}
+.careers-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.careers-meta span{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:999px;font-size:.8125rem;font-weight:500;color:var(--ink-2);white-space:nowrap}
+@media (max-width:1000px){
+  .careers-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .careers-apply{justify-self:start}
+  .careers-roles li{grid-template-columns:minmax(0,1fr) auto}
+  .careers-roles p{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:760px){
+  .careers-perks{grid-template-columns:minmax(0,1fr)}
+  .careers-perks li,.careers-perks li:first-child{padding:20px 0}
+  .careers-perks li+li{border-left:0;border-top:1px solid var(--rule)}
+  .careers-roles li{grid-template-columns:minmax(0,1fr)}
+  .careers-meta{justify-content:flex-start}
+}
+/* phones: the two ways to apply stack full width instead of wrapping unevenly */
+@media (max-width:640px){
+  .careers-apply{max-width:none;width:100%}
+  .careers-btns{flex-direction:column;align-items:stretch}
+}
+</style>

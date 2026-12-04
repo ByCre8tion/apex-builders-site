@@ -1,11 +1,10 @@
 ---
-import Ph from './Ph.astro';
 import Socials from './Socials.astro';
 import BbbSeal from './BbbSeal.astro';
 import Label from './Label.astro';
 import Drawing from './Drawing.astro';
 import { contact, projectTypes, budgets, sources } from '../data/site';
-const { n = '09', heading = 'Let’s talk about your project' } = Astro.props as { n?: string; heading?: string };
+const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as { n?: string; heading?: string };
 ---
 <section class="contact section has-draw" id="contact" aria-labelledby="contact-h">
   <Drawing n={2} class="draw-contact" />
@@ -14,15 +13,28 @@ const { n = '09', heading = 'Let’s talk about your project' } = Astro.props as
       <div class="contact-copy">
         <Label n={n} text="Contact" />
         <h2 id="contact-h" data-reveal data-edit="contact-title">{heading}</h2>
-        <a class="phone" href={`tel:${contact.tel}`} data-reveal>{contact.phone}</a>
+        <ul class="ct-list" data-reveal>
+          <li><a class="ct-row ct-main" href={`tel:${contact.tel}`}>
+            <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span class="ct-txt"><small data-edit="ct-phone-k">Call or text Jason, 24/7</small><b>{contact.phone}</b></span>
+            <span class="ct-go" aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="ct-row" href={`mailto:${contact.email}`}>
+            <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <span class="ct-txt"><small>Email</small><b>{contact.email}</b></span>
+            <span class="ct-go" aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="ct-row" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`} target="_blank" rel="noopener">
+            <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="ct-txt"><small data-edit="ct-office-k">Office, Monday to Friday, <span class="nowrap">7:00 AM to 5:00 PM</span></small><b>{contact.address}</b></span>
+            <span class="ct-go" aria-hidden="true">→</span><span class="sr-only"> (opens Google Maps in a new tab)</span>
+          </a></li>
+        </ul>
         <div class="contact-lines" data-reveal>
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <span>{contact.address}</span>
           <Socials />
           <small>Or comment BUILD on Instagram <a href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener">@{contact.instagram}<span class="sr-only"> (opens in a new tab)</span></a></small>
         </div>
       </div>
-      <Ph slot="contact" class="contact-ph" parallax alt="A finished Apex interior" label="Finished home exterior or interior, wide" spec="4:3 or wider" />
     </div>
     <form class="form" id="quoteForm" novalidate data-validate>
       <div id="formFields" class="form-fields">
@@ -32,12 +44,14 @@ const { n = '09', heading = 'Let’s talk about your project' } = Astro.props as
           <div class="field"><label for="f-name">Full name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" data-msg="Add your name so we know who to ask for." /><span class="err" id="e-name"></span></div>
           <div class="field"><label for="f-phone">Phone <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone" data-msg="Add a 10 digit phone number so we can call you back." /><span class="err" id="e-phone"></span></div>
         </div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" /></div>
         <div class="row2">
           <div class="field"><label for="f-type">Project type</label><select id="f-type" name="type">{projectTypes.map((t) => <option>{t}</option>)}</select></div>
           <div class="field"><label for="f-budget">Budget</label><select id="f-budget" name="budget">{budgets.map((t) => <option>{t}</option>)}</select></div>
         </div>
-        <div class="field"><label for="f-source">How did you hear about us?</label><select id="f-source" name="source"><option value="">Choose one</option>{sources.map((t) => <option>{t}</option>)}</select></div>
+        <div class="row2">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" /></div>
+          <div class="field"><label for="f-source">How did you hear about us?</label><select id="f-source" name="source"><option value="">Choose one</option>{sources.map((t) => <option>{t}</option>)}</select></div>
+        </div>
         <div class="field"><label for="f-msg">Tell us about it</label><textarea id="f-msg" name="msg" rows="3" placeholder="Rooms, goals, timing"></textarea></div>
         <input type="hidden" name="utm_source" /><input type="hidden" name="utm_campaign" /><input type="hidden" name="lead_source_tag" />
         <div class="form-submit"><button class="btn btn-primary" type="submit">Get a quote <span class="arr" aria-hidden="true">→</span></button><BbbSeal /></div>

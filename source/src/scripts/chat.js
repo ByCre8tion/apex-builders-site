@@ -2,7 +2,7 @@
    collects their name and number in the thread so Jason can text them back.
    Answers come from, in order: the site's AI endpoint (data-ai-endpoint, Phase 3), Claude in the artifact preview,
    or the built in answer set. Leads go to data-sms-endpoint once it is connected. */
-import { brief, local, pages } from '../data/kb';
+import { assistantRules, local, pages } from '../data/kb';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -10,15 +10,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phoneSize = () => matchMedia('(max-width: 640px)').matches;
 const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
 
-const RULES = `You are the assistant on the Apex Builders website, answering for Jason, the owner. Answer the visitor using ONLY the facts below.
-Be warm, plain and brief: one to three short sentences, no headings, no lists.
-When a page on this site helps, link it as [Page name](file.html), using only the page files listed below.
-Never invent prices, dates, availability, warranties or anything not in the facts. If you do not know, say so and offer to have Jason text them (they can tap Get a quote) or call 602.345.1071.
-If the question is not about Apex Builders, building or this website, politely steer back.
-Do not use em dashes, and do not use hyphens as punctuation.
-
-FACTS:
-${brief}`;
+/* The assistant's instructions live in kb.ts, so the site and the server function send the same ones */
+const RULES = assistantRules;
 
 /* What the assistant says first depends on the page */
 const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
@@ -33,7 +26,7 @@ const GREET = {
 const greet = GREET[PAGE.startsWith('project-') ? 'project' : PAGE] || GREET.default;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const okHref = (h) => /^[a-z0-9-]+\.html(#[\w-]+)?$/i.test(h) || /^tel:\+?\d+$/.test(h) || /^mailto:[^\s"]+$/.test(h);
+const okHref = (h) => /^#[\w-]+$/.test(h) || /^tel:\+?\d+$/.test(h) || /^mailto:[^\s"]+$/.test(h);
 function render(text) {
   return esc(text.trim()).split(/\n{2,}/).map((para) => '<p>' + para
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => okHref(href) ? `<a href="${href}">${label}</a>` : label)
@@ -49,12 +42,15 @@ const words = (s) => (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => w
 function localAnswer(q) {
   const qw = new Set(words(q));
   let best = null, score = 0;
-  local.forEach((e) => { const k = new Set(words(e.k + ' ' + e.q)); let n = 0; qw.forEach((w) => { if (k.has(w)) n++; }); if (n > score) { score = n; best = e; } });
+  /* topic words (e.s) count three times, so 'how much does a kitchen remodel cost' lands on pricing, not services */
+  local.forEach((e) => { const k = new Set(words(e.k + ' ' + e.q)), st = new Set(words(e.s || '')); let n = 0; qw.forEach((w) => { if (st.has(w)) n += 3; else if (k.has(w)) n++; }); if (n > score) { score = n; best = e; } });
   const page = pages.find((p) => qw.has(p.label.toLowerCase().replace(/s$/, '')));
   if (best && score > 0) return best.a;
   if (page) return `That is on the [${page.label}](${page.href}) page.`;
-  return 'I do not have that answer yet. Tap Get a quote and Jason will text you, or call 602.345.1071.';
+  return 'I do not have that answer, but Jason does. Tap Text Jason below and he will text you back, or call 480.392.1001.';
 }
+/* asking for a person goes straight to Jason */
+const WANTS_JASON = /\b(text jason|message jason|talk to (jason|someone|a person|a human|a real person)|speak (to|with) (jason|someone|a person)|real person|human|not helpful|that did not help|didn'?t help)\b/i;
 const WANTS_LEAD = /\b(quote|estimate|bid|call me|text me|contact me|reach me|get started|start (a|my) project|consult|set up a (call|meeting)|site walk)\b/i;
 
 export function initChat() {
@@ -100,7 +96,7 @@ export function initChat() {
       ask: ['Ask a question', 'Message', 'off', 'text'],
       name: ['Your name', 'Your name', 'name', 'text'],
       phone: ['Mobile number', 'Mobile number', 'tel', 'tel'],
-      details: ['A few words about the project', 'Project details', 'off', 'text'],
+      details: lead.kind === 'text' ? ['Your message to Jason', 'Message to Jason', 'off', 'text'] : ['A few words about the project', 'Project details', 'off', 'text'],
     }[m];
     q.placeholder = cfg[0]; qLabel.textContent = cfg[1]; q.setAttribute('autocomplete', cfg[2]); q.setAttribute('inputmode', cfg[3]);
     legal.hidden = m !== 'phone';
@@ -109,13 +105,40 @@ export function initChat() {
   }
 
   async function startLead() {
-    actions.hidden = true;
+    actions.hidden = true; offerJason(null); lead.kind = 'quote';
+    if (lead.phone) { await botSays('Happy to help. What are you thinking of building or remodeling?'); setMode('details'); return; }
     await botSays('Happy to help. Jason handles every quote himself. What is your name?');
     setMode('name');
   }
 
+  /* Text Jason: the visitor's message goes to his phone and he texts them back */
+  async function startText() {
+    actions.hidden = true; offerJason(null); lead.kind = 'text';
+    if (lead.phone) { await askMessage(); return; }
+    await botSays('Sure. I will send your message straight to Jason and he will text you back. What is your name?');
+    setMode('name');
+  }
+  async function askMessage() {
+    const chips = lastQ ? [['Send my last question', () => { lead.details = lastQ; mine(lastQ); submitLead(); }]] : null;
+    await botSays('What would you like to ask Jason?', chips);
+    setMode('details');
+  }
+
+  /* Under the latest answer: a way to take it to Jason himself */
+  let lastQ = '';
+  function offerJason(msg) {
+    $$('.cg-chips.jason', log).forEach((c) => c.remove());
+    if (!msg) return;
+    const c = document.createElement('div'); c.className = 'cg-chips jason';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Not what you needed? Text Jason';
+    b.addEventListener('click', () => { c.remove(); mine('Text Jason'); startText(); });
+    c.appendChild(b); msg.appendChild(c); scrollDown();
+  }
+  const lastBot = () => { const all = $$('.cg-msg.bot', log); return all[all.length - 1]; };
+
   async function ask(text) {
     history.push({ role: 'user', content: text });
+    lastQ = text;
     let reply;
     try {
       const ep = root.dataset.aiEndpoint;
@@ -140,7 +163,7 @@ export function initChat() {
       reply = localAnswer(text); await botSays(reply);
     }
     history.push({ role: 'assistant', content: reply });
-    scrollDown();
+    offerJason(lastBot());
   }
 
   const fmtPhone = (d) => `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
@@ -151,7 +174,9 @@ export function initChat() {
       const data = { ...lead, page: PAGE, transcript: history.slice(-10) };
       if (ep) { const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error('sms'); }
       else await wait(700); /* Not connected yet: Phase 3 sends this to Jason's phone */
-      $('.cg-bub', t).innerHTML = render(`Sent. Jason will text you at ${fmtPhone(lead.phone)} soon. Anything else I can help with while you wait?`);
+      $('.cg-bub', t).innerHTML = render(lead.kind === 'text'
+        ? `Sent to Jason. He will text you back at ${fmtPhone(lead.phone)}. Anything else I can help with meanwhile?`
+        : `Sent. Jason will text you at ${fmtPhone(lead.phone)} soon. Anything else I can help with while you wait?`);
     } catch (e) {
       $('.cg-bub', t).innerHTML = render(`That did not go through. Please call Jason at ${root.dataset.phone}.`);
     }
@@ -169,11 +194,13 @@ export function initChat() {
       if (d.length !== 10) { q.setAttribute('aria-invalid', 'true'); await botSays('That number looks incomplete. Could you send all 10 digits?'); q.focus(); return; }
       lead.phone = d;
       legal.hidden = true;
+      if (lead.kind === 'text') { await askMessage(); return; }
       await botSays('Got it. What are you thinking of building or remodeling?', [['Skip', () => { lead.details = ''; mine('Skip'); submitLead(); }]]);
       setMode('details'); return;
     }
     if (mode === 'details') { lead.details = text; $$('.cg-chips', log).forEach((c) => c.remove()); return submitLead(); }
-    if (WANTS_LEAD.test(text) && !lead.phone) { history.push({ role: 'user', content: text }); return startLead(); }
+    if (WANTS_JASON.test(text)) { history.push({ role: 'user', content: text }); return startText(); }
+    if (WANTS_LEAD.test(text)) { history.push({ role: 'user', content: text }); return startLead(); }
     actions.hidden = true;
     return ask(text);
   }
@@ -191,6 +218,7 @@ export function initChat() {
     busy = false; sendBtn.disabled = !q.value.trim();
   });
   $('[data-act="quote"]', actions).addEventListener('click', () => { mine('I would like a quote'); history.push({ role: 'user', content: 'I would like a quote' }); startLead(); });
+  $('[data-act="text"]', actions).addEventListener('click', () => { mine('Text Jason'); startText(); });
 
   /* Open and close */
   const isOpen = () => !panel.hidden;
@@ -235,7 +263,15 @@ export function initChat() {
   /* Greeting bubble with a badge, once per visit */
   function hideHello() { hello.hidden = true; badge.hidden = true; store.set('cg-hello', '1'); }
   $('#cgHelloText').textContent = greet[1];
-  if (!store.get('cg-hello')) setTimeout(() => { if (!isOpen()) { hello.hidden = false; badge.hidden = false; } }, 6000);
+  /* the greeting waits six seconds; on phones it also waits until the hero is scrolled past, so it never sits on the hero buttons */
+  const showHello = () => { if (!isOpen() && !store.get('cg-hello')) { hello.hidden = false; badge.hidden = false; } };
+  if (!store.get('cg-hello')) setTimeout(() => {
+    const hero = document.querySelector('.hero');
+    const past = () => !hero || scrollY > hero.offsetHeight * 0.75;
+    if (!phoneSize() || past()) return showHello();
+    const onScroll = () => { if (past()) { removeEventListener('scroll', onScroll); showHello(); } };
+    addEventListener('scroll', onScroll, { passive: true });
+  }, 6000);
   $('#cgHelloX').addEventListener('click', hideHello);
   $('#cgHelloOpen').addEventListener('click', open);
 }

@@ -11,12 +11,17 @@ const { tone = 'light', label = 'Apex Builders on social media' } = Astro.props 
 </ul>
 <style is:global>
 .socials{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.socials a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-strong);color:var(--ink);transition:background-color .2s ease-out,border-color .2s ease-out,color .2s ease-out}
+.socials a{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-strong);color:var(--ink);--fill:var(--ink);--fill-ink:var(--white);transition:border-color .35s var(--ease),color .35s var(--ease)}
+/* the icon disc fills from its centre */
+.socials a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--fill);transform:scale(0);transition:transform .45s var(--ease)}
+.socials a svg{transition:transform .45s var(--ease)}
+.socials.dark a{--fill:var(--orange);--fill-ink:var(--ink)}
 .socials svg{width:18px;height:18px}
 .socials.dark a{border-color:rgba(245,238,233,.18);color:var(--plaster)}
 @media (hover:hover){
-  .socials a:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
-  .socials.dark a:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+  .socials a:hover{border-color:var(--fill);color:var(--fill-ink)}
+  .socials a:hover::before{transform:none}
+  .socials a:hover svg{transform:scale(1.1)}
 }
 .socials a:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 </style>

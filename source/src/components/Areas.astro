@@ -1,26 +1,31 @@
 ---
 import { cities } from '../data/site';
-const row = [...cities];
 ---
-<section class="areas" aria-labelledby="areas-h">
-  <div class="wrap areas-head">
-    <h2 id="areas-h" data-edit="areas-title">Building across the Valley</h2>
-    <div class="areas-meta"><p data-edit="areas-p">18 cities, and 100+ miles for the right project.</p><button type="button" class="mq-toggle" id="mqToggle" aria-pressed="false" hidden>Pause</button></div>
-    <p class="sr-only">{cities.join(', ')}.</p>
+<div class="wrap areas about-part" id="areas" role="group" aria-labelledby="areas-h">
+  <div class="areas-head">
+    <div class="areas-title" data-reveal><span class="label">Where we build</span><h3 id="areas-h" data-edit="areas-title">Building across the Valley</h3></div>
+    <div class="areas-stats" data-reveal>
+      <p><b><span data-count="18" data-from="0">18</span></b><span data-edit="areas-s1">cities across the Valley</span></p>
+      <p><b><span data-count="100" data-from="40">100</span><i>+</i></b><span data-edit="areas-s2">miles we travel for the right project</span></p>
+    </div>
   </div>
-  <div class="marquee" id="marquee" aria-hidden="true">
-    <ul>{row.map((c) => <><li>{c}</li><li class="mk"><img src="brand/logo.svg" alt="" width="40" height="40" /></li></>)}</ul>
-  </div>
-</section>
+  <ul class="city-list" data-reveal>{cities.map((c) => <li>{c}</li>)}</ul>
+</div>
 <style is:global>
-.areas{padding-block:clamp(64px,7vw,104px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden}
-.areas-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:clamp(26px,3vw,40px)}
-.areas-head h2{font-size:clamp(1.875rem,3vw,2.875rem)}
-.areas-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;color:var(--muted)}
-.mq-toggle{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule-strong);font-size:0.8125rem;font-weight:600;color:var(--ink)}
-.marquee{display:flex;width:max-content}
-.marquee ul{display:flex;align-items:center;gap:clamp(22px,2.6vw,40px);padding:0 clamp(11px,1.3vw,20px) 0 0;margin:0;list-style:none}
-.marquee li{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(3.375rem,7vw,7rem);line-height:1;color:transparent;-webkit-text-stroke:1.2px rgba(25,28,29,.66);white-space:nowrap;transition:color .4s var(--ease)}
-.marquee li.mk img{width:clamp(30px,3.4vw,52px);height:auto}
-@media (hover:hover){ .marquee li:hover{color:var(--ink);-webkit-text-stroke-color:var(--ink)} }
+/* the rule above the cities runs the content width, like the rest of the section */
+.areas::before{content:"";display:block;border-top:1px solid var(--rule);margin-bottom:clamp(36px,4vw,56px)}
+.areas.about-part{margin-top:clamp(64px,7vw,112px)}
+.areas-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:clamp(28px,3vw,44px)}
+.areas-title{display:flex;flex-direction:column;gap:20px}
+.areas-head h3{font-size:var(--fs-h2-sm);max-width:16ch}
+/* the two numbers are the point of this block: big, in the display face, with a short line under each */
+.areas-stats{display:flex;gap:clamp(28px,4vw,64px)}
+.areas-stats p{margin:0;display:flex;flex-direction:column;gap:10px}
+.areas-stats b{font-family:var(--display);font-weight:700;font-size:clamp(3.5rem,6.5vw,6rem);line-height:.82;letter-spacing:-.01em;color:var(--ink)}
+.areas-stats i{font-style:normal;color:var(--orange)}
+.areas-stats p>span{max-width:17ch;font-size:.9375rem;line-height:1.4;color:var(--muted)}
+.city-list{display:flex;flex-wrap:wrap;gap:6px 0;margin:0 0 0 -28px;padding:0;clip-path:inset(0 0 0 28px);list-style:none;max-width:calc(70rem + 28px);font-size:1rem;line-height:1.7;color:var(--ink-2)}
+.city-list li{white-space:nowrap}
+/* every name carries its dot in front; the dot that would start a line sits in the clipped margin */
+.city-list li::before{content:"";display:inline-block;width:4px;height:4px;margin:0 12px;border-radius:50%;background:var(--orange);vertical-align:middle}
 </style>
