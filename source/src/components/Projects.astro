@@ -10,7 +10,7 @@ import { allProjects as projects } from '../data/site';
       {projects.map((p, i) => (
         <article class="card">
           <div class="card-inner">
-            <a class="card-photo" href={`project-${p.slug}.html`} tabindex="-1" aria-hidden="true"><Ph slot={p.slot} parallax alt={p.alt} label={p.alt} spec="16:9 or wider" /></a>
+            <a class="card-photo" href={`project-${p.slug}.html`} tabindex="-1" aria-hidden="true"><Ph slot={p.slot} alt={p.alt} label={p.alt} spec="16:9 or wider" /></a>
             <div class="card-info">
               <h3 data-edit={`proj-${i}-t`}>{p.title}</h3>
               <dl><dt>Location</dt><dd data-edit={`proj-${i}-c`}>{p.city}</dd></dl>

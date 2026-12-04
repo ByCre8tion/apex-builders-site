@@ -112,8 +112,10 @@ h3{font-size:var(--fs-h3);line-height:1.05}
 
 /* Media slots */
 .ph{position:relative;overflow:hidden;background:var(--stone);border-radius:var(--r-photo);isolation:isolate}
-.ph-media{position:absolute;inset:-8% 0;background:var(--stone)}
-.ph-asset{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.ph-media{position:absolute;inset:0;background:var(--stone)}
+/* only frames that drift on scroll get extra height, so every other photo shows its full frame, centered */
+[data-parallax] .ph-media{inset:-6% 0}
+.ph-asset{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;max-width:none}
 .ph-label{position:absolute;left:14px;top:14px;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 28px);padding:10px 12px;border-radius:var(--r-photo);background:var(--white);border:1px solid var(--rule);font-size:0.75rem;line-height:1.4;color:var(--ink-2)}
 .ph-label b{font-size:0.75rem;letter-spacing:.16em;color:var(--ember)}
 .ph.has-media .ph-label{display:none}

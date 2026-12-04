@@ -142,7 +142,6 @@ export function initMotion() {
   if (!small) {
     /* Photos drift a little slower than the page */
     $$('[data-parallax]').forEach((f) => { const m = $('.ph-media', f); if (m) gsap.fromTo(m, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-    if ($('#heroFrame')) gsap.to('#heroFrame .ph-media', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     /* House drawings drift with the page */
     $$('.bg-draw').forEach((d) => {
