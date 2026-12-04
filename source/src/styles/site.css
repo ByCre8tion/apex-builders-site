@@ -179,15 +179,16 @@ h3{font-size:var(--fs-h3);line-height:1.05}
 /* Contact details read as contact details: a labelled row each, with an icon, the phone first and strongest */
 .ct-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);max-width:560px}
 .ct-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--rule);transition:background-color .2s ease-out}
-.ct-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule-strong);color:var(--ink)}
+.ct-ic{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.ct-ic .ai{width:28px;height:28px}
 .ct-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ct-txt small{font-size:0.8125rem;color:var(--muted)}
 .ct-txt b{font-weight:600;font-size:1.0625rem;color:var(--ink);overflow-wrap:anywhere}
-.ct-main .ct-ic{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.ct-main .ct-ic{color:var(--ink)}
 .ct-main .ct-txt b{font-size:clamp(1.5rem,2.2vw,1.875rem);letter-spacing:-.01em}
 .ct-go{display:inline-block;color:var(--muted);transition:color .3s ease-out}
 .ct-ic{transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease),transform .5s var(--ease)}
-@media (hover:hover){ .ct-row{transition:background-color .35s ease-out} .ct-row:hover{background:var(--chalk)} .ct-row:hover .ct-go{color:var(--ink)} .ct-row:hover .ct-ic{transform:scale(1.08)} .ct-row:not(.ct-main):hover .ct-ic{background:var(--ink);border-color:var(--ink);color:var(--white)} }
+@media (hover:hover){ .ct-row{transition:background-color .35s ease-out} .ct-row:hover{background:var(--chalk)} .ct-row:hover .ct-go{color:var(--ink)} }
 .contact-lines{display:flex;flex-direction:column;gap:4px;color:var(--ink-2)}
 .contact-lines a{box-shadow:inset 0 -1px var(--rule-strong)}
 .contact-lines small{color:var(--muted);font-size:0.875rem;margin-top:8px}
@@ -306,3 +307,7 @@ html{background:var(--night)}
 .theme-sw:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .theme-sw::after{content:"";position:absolute;inset:-8px}
 @media (prefers-reduced-motion:reduce){ .theme-sw .ts-knob{transition:none} }
+
+/* Apex icon set (src/data/icons.ts): construction lines in the text color, one orange square for the meaning */
+.ai{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;overflow:visible}
+.ai .a{fill:var(--orange);stroke:none}

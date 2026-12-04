@@ -1,3 +1,4 @@
+import { icons } from '../data/icons';
 /* Concierge: one conversation. It answers questions about Apex and, when someone wants a quote,
    collects their name and number in the thread so Jason can text them back.
    Answers come from, in order: the site's AI endpoint (data-ai-endpoint, Phase 3), Claude in the artifact preview,
@@ -34,7 +35,7 @@ function render(text) {
     .replace(/\n/g, '<br>') + '</p>').join('');
 }
 const clock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const tick = icons.check;
 
 /* Built in answers: keyword overlap, good enough until the AI endpoint is live */
 const STOP = new Set('the and for you your are can how what does with that this have from about our any get much will who when where why which into just like need want'.split(' '));
