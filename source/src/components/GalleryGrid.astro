@@ -1,22 +1,9 @@
 ---
-/* The full gallery: a panel over the home page with every photo, filters by room, and the photo viewer.
-   Opened by any link to #gallery-all; a link with data-photo="<slot>" also opens that photo full screen */
+/* The full gallery: every photo, filters by room, and the photo viewer. Opening with ?room=<name> shows that room */
 import Ph from './Ph.astro';
-import Label from './Label.astro';
 import { gallery, galleryCats } from '../data/site';
 ---
-<dialog class="panel gal-panel" id="gallery-all" aria-labelledby="galp-h" data-lenis-prevent>
-  <div class="panel-bar">
-    <span class="panel-crumb">Gallery</span>
-    <button type="button" class="panel-close" data-close>Close <span aria-hidden="true">✕</span></button>
-  </div>
-  <div class="panel-body">
-    <header class="wrap pp-head">
-      <Label n="04" text="Gallery" />
-      <h2 id="galp-h" data-edit="gallery-title">Every room we have touched</h2>
-      <p class="lead" data-edit="gallery-lead">Browse by room. Select a photo to see it full screen.</p>
-    </header>
-    <div class="wrap">
+<div class="wrap gal-page">
       <div class="filters" data-filters="#galGrid" role="group" aria-label="Filter photos">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         {galleryCats.map((c) => <button type="button" data-filter={c} aria-pressed="false">{c}</button>)}
@@ -32,8 +19,6 @@ import { gallery, galleryCats } from '../data/site';
         ))}
       </div>
     </div>
-  </div>
-</dialog>
 <dialog class="viewer" id="viewer" aria-label="Photo viewer">
   <img alt="" />
   <p class="viewer-cap"></p>
@@ -70,3 +55,10 @@ import { gallery, galleryCats } from '../data/site';
 @media (prefers-reduced-motion:reduce){.viewer[open],.viewer[open]::backdrop,.viewer[open] img{animation:none}}
 @media (max-width:900px){ .gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(160px,40vw,260px)} }
 </style>
+<script>
+  /* gallery.html?room=Kitchens opens on that room */
+  const room = new URLSearchParams(location.search).get('room');
+  const chip = room && [...document.querySelectorAll('#galGrid')].length && document.querySelector(`.filters button[data-filter="${CSS.escape(room)}"]`);
+  /* wait for the filter buttons to be wired up by the site script */
+  if (chip) addEventListener('load', () => setTimeout(() => (chip as HTMLButtonElement).click(), 0));
+</script>

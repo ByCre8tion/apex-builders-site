@@ -1,9 +1,8 @@
 ---
 import Ph from './Ph.astro';
 import Label from './Label.astro';
-import { faq, faqGroups, contact } from '../data/site';
-/* the rest of the questions (from the old FAQ page) open in place under the first six */
-const more = faqGroups.flatMap((g) => g.items).filter((x) => !faq.some((f) => f.q === x.q));
+import { faq, contact } from '../data/site';
+/* the first six questions; the rest, sorted for homes and for commercial, are on faq.html */
 ---
 <section class="faq section chalk" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
@@ -19,15 +18,7 @@ const more = faqGroups.flatMap((g) => g.items).filter((x) => !faq.some((f) => f.
           <div class="qa-a" id={`qa-${i}`} role="region" aria-labelledby={`qb-${i}`}><div><p data-edit={`faq-${i}-a`}>{f.a}</p></div></div>
         </div>
       ))}
-      <div class="qa-more" id="qaMore" hidden>
-        {more.map((f, j) => { const i = faq.length + j; return (
-          <div class="qa">
-            <h3 class="qa-h"><button type="button" aria-expanded="false" aria-controls={`qa-${i}`} id={`qb-${i}`}><span data-edit={`faqm-${j}-q`}>{f.q}</span><span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="qa-a" id={`qa-${i}`} role="region" aria-labelledby={`qb-${i}`}><div><p data-edit={`faqm-${j}-a`}>{f.a}</p></div></div>
-          </div>
-        ); })}
-      </div>
-      {more.length > 0 && <button type="button" class="link faq-all" aria-expanded="false" aria-controls="qaMore" data-more={`${more.length} more questions`}>{more.length} more questions <span class="arr" aria-hidden="true">→</span></button>}
+      <a class="link faq-all" href="faq.html">All questions, for homes and commercial <span class="arr" aria-hidden="true">→</span></a>
       <div class="faq-cta"><p data-edit="faq-cta">Still have a question?</p><a class="btn btn-primary" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
     </div>
   </div>

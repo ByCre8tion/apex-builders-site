@@ -4,8 +4,8 @@
   "hero": {
    "kind": "image",
    "slot": "hero",
-   "file": "media/369f24bbbc461ebc7550aa7778852e75-v2.webp",
-   "id": "369f24bbbc461ebc7550aa7778852e75"
+   "file": "media/6c4fe0a9b627eb6a3a06b5b12929201e-v2.webp",
+   "id": "6c4fe0a9b627eb6a3a06b5b12929201e"
   },
   "sig": {
    "kind": "image",
@@ -16,26 +16,26 @@
   "svc-custom": {
    "kind": "image",
    "slot": "svc-custom",
-   "file": "media/3f5909fceef19e79556586b28a2b43d5-v2.webp",
-   "id": "3f5909fceef19e79556586b28a2b43d5"
+   "file": "media/642314f3325516cea6417987739c36cf-v2.webp",
+   "id": "642314f3325516cea6417987739c36cf"
   },
   "svc-reno": {
    "kind": "image",
    "slot": "svc-reno",
-   "file": "media/6b3278b6beb643bd4d9aac49ba309631-v2.webp",
-   "id": "6b3278b6beb643bd4d9aac49ba309631"
+   "file": "media/5009ce5164487da45565b2cd10f484e2-v2.webp",
+   "id": "5009ce5164487da45565b2cd10f484e2"
   },
   "svc-design": {
    "kind": "image",
    "slot": "svc-design",
-   "file": "media/ff58204d38624a3dc52214148cd122dd-v2.webp",
-   "id": "ff58204d38624a3dc52214148cd122dd"
+   "file": "media/8ea8336d1e1d0d2f4f77c1ab79866e0c-v2.webp",
+   "id": "8ea8336d1e1d0d2f4f77c1ab79866e0c"
   },
   "svc-commercial": {
    "kind": "image",
    "slot": "svc-commercial",
-   "file": "media/7f07eadad6ef3ecb61e236ba13b97c2a-v2.webp",
-   "id": "7f07eadad6ef3ecb61e236ba13b97c2a"
+   "file": "media/eac549c02e8a67f9af8d2e1e85be6588-v2.webp",
+   "id": "eac549c02e8a67f9af8d2e1e85be6588"
   },
   "step1": {
    "kind": "image",
@@ -100,14 +100,14 @@
   "contact": {
    "kind": "image",
    "slot": "contact",
-   "file": "media/e2e9bfad270bd6c16b67d42f9c92e3f7-v2.webp",
-   "id": "e2e9bfad270bd6c16b67d42f9c92e3f7"
+   "file": "media/f8104d50a96b1df4fd89e63d8d12c444-v2.webp",
+   "id": "f8104d50a96b1df4fd89e63d8d12c444"
   },
   "faq": {
    "kind": "image",
    "slot": "faq",
-   "file": "media/65181d10750f0138ef1e8842b459a08b-v2.webp",
-   "id": "65181d10750f0138ef1e8842b459a08b"
+   "file": "media/aaee74d9afb4714f0777cd1d73ab0178-v2.webp",
+   "id": "aaee74d9afb4714f0777cd1d73ab0178"
   },
   "proj-walling": {
    "kind": "image",
@@ -136,8 +136,8 @@
   "statement": {
    "kind": "image",
    "slot": "statement",
-   "file": "media/4716bf8b9a6f4f87f07a7564e23a6539-v2.webp",
-   "id": "4716bf8b9a6f4f87f07a7564e23a6539"
+   "file": "media/699e8cb6b2576ba95c17ce0c092abe42-v2.webp",
+   "id": "699e8cb6b2576ba95c17ce0c092abe42"
   },
   "why-detail": {
    "kind": "image",
@@ -358,32 +358,32 @@
   "cover-kitchens": {
    "kind": "image",
    "slot": "cover-kitchens",
-   "file": "media/5a697de46cb717649749e5aeda328d55-v2.webp",
-   "id": "5a697de46cb717649749e5aeda328d55"
+   "file": "media/d81c593b08fd2d09d2e02b99c99a1cbb-v2.webp",
+   "id": "d81c593b08fd2d09d2e02b99c99a1cbb"
   },
   "cover-exteriors": {
    "kind": "image",
    "slot": "cover-exteriors",
-   "file": "media/fef16d748f52486d4c1a06b3fa1ae73d-v2.webp",
-   "id": "fef16d748f52486d4c1a06b3fa1ae73d"
+   "file": "media/b967711ccd3d6049d85f3f22785b0e3e-v2.webp",
+   "id": "b967711ccd3d6049d85f3f22785b0e3e"
   },
   "cover-bathrooms": {
    "kind": "image",
    "slot": "cover-bathrooms",
-   "file": "media/a351a09f941cbe3a04aa8854c08d5104-v2.webp",
-   "id": "a351a09f941cbe3a04aa8854c08d5104"
+   "file": "media/339d7559c1f51e4390e62a234643ac5b-v2.webp",
+   "id": "339d7559c1f51e4390e62a234643ac5b"
   },
   "cover-living": {
    "kind": "image",
    "slot": "cover-living",
-   "file": "media/d0e0481c931db1d8d17daa84bdc5da30-v2.webp",
-   "id": "d0e0481c931db1d8d17daa84bdc5da30"
+   "file": "media/86d8b0950929133b82d62077b6ce156f-v2.webp",
+   "id": "86d8b0950929133b82d62077b6ce156f"
   },
   "cover-commercial": {
    "kind": "image",
    "slot": "cover-commercial",
-   "file": "media/6189ab1942fc5e70574648feddf62084-v2.webp",
-   "id": "6189ab1942fc5e70574648feddf62084"
+   "file": "media/189eae94a47da82ddbdda25856e2cb4f-v2.webp",
+   "id": "189eae94a47da82ddbdda25856e2cb4f"
   },
   "gal-1": {
    "kind": "image",
@@ -588,6 +588,24 @@
    "slot": "why-photo",
    "file": "media/9780766a72a8aed94c734570c6923eb6-v2.webp",
    "id": "9780766a72a8aed94c734570c6923eb6"
+  },
+  "blog-lowest-bid": {
+   "kind": "image",
+   "slot": "blog-lowest-bid",
+   "file": "media/2cda0e7fcdadc5c24ba236dc5a7ece4e-v2.webp",
+   "id": "2cda0e7fcdadc5c24ba236dc5a7ece4e"
+  },
+  "blog-myths": {
+   "kind": "image",
+   "slot": "blog-myths",
+   "file": "media/e8282b3a406d69accd3a0e0905ee216d-v2.webp",
+   "id": "e8282b3a406d69accd3a0e0905ee216d"
+  },
+  "blog-plan": {
+   "kind": "image",
+   "slot": "blog-plan",
+   "file": "media/4d9ec15656b9510fc6ec6223ba782331-v2.webp",
+   "id": "4d9ec15656b9510fc6ec6223ba782331"
   }
  }
 }

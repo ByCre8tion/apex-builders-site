@@ -1,3 +1,5 @@
+import { googleReviews, showReviews } from './google';
+
 export const contact = {
   phone: '480.392.1001',
   tel: '+14803921001',
@@ -8,28 +10,30 @@ export const contact = {
 };
 
 export const nav = [
-  /* in page order; sec is the home page section each link scrolls to */
-  { label: 'Services', href: '#services', sec: 'services' },
-  { label: 'Projects', href: '#projects', sec: 'projects' },
-  { label: 'Gallery', href: '#gallery', sec: 'gallery' },
-  { label: 'About', href: '#about', sec: 'about' },
-  { label: 'Reviews', href: '#reviews', sec: 'reviews' },
-  { label: 'FAQ', href: '#faq', sec: 'faq' },
+  /* sec = a home page section the link glides to; page = its own page */
+  { label: 'Services', href: 'services.html', page: 'services.html' },
+  { label: 'Projects', href: 'projects.html', page: 'projects.html' },
+  { label: 'Gallery', href: 'gallery.html', page: 'gallery.html' },
+  { label: 'About', href: 'about.html', page: 'about.html' },
+  { label: 'FAQ', href: 'faq.html', page: 'faq.html' },
+  { label: 'Blog', href: 'blog.html', page: 'blog.html' },
   { label: 'Contact', href: '#contact', sec: 'contact' },
 ];
 export const footerCompany = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'About', href: '#about' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Projects', href: 'projects.html' },
+  { label: 'Gallery', href: 'gallery.html' },
+  { label: 'About', href: 'about.html' },
+  showReviews ? { label: 'Reviews', href: 'index.html#reviews', sec: 'reviews' } : { label: 'Review us on Google', href: googleReviews.profileUrl, ext: true },
+  { label: 'FAQ', href: 'faq.html' },
+  { label: 'Blog', href: 'blog.html' },
+  { label: 'Service areas', href: 'service-areas.html' },
 ];
 
 export const services = [
-  { slug: 'custom-homes', slot: 'svc-custom', title: 'Custom home building', includes: ['Lot review, plans and permits', 'Selections for every room', 'Full construction management', 'Updates the whole way and a final walkthrough'], text: 'Your vision, built from the ground up. What goes behind the walls gets the same care as the finishes you see, so the house performs as well as it looks.', link: 'Plan your custom home', href: '#contact', alt: 'Kitchen bar with a wine fridge in a custom home' },
-  { slug: 'renovations', slot: 'svc-reno', title: 'Custom renovations', includes: ['Kitchens and bathrooms', 'Additions and whole home remodels', 'Structural, electrical and plumbing changes', 'A schedule you can plan around'], text: 'Kitchens, baths, additions and whole home remodels for a home that no longer fits the way you live. Done once, done properly.', link: 'Start a remodel', href: '#contact', alt: 'Apex crew member on a ladder working on a ceiling in a home being remodeled' },
-  { slug: 'design-build', slot: 'svc-design', title: 'Design build', includes: ['Design and construction under one contract', 'One point of contact from plans to keys', 'Budget checked against the design as it develops', 'Subs and crew walk the job before pricing is locked'], text: 'One team from plans to keys. Design, budget and schedule are settled before work starts, and one person answers for all of it.', link: 'Talk through your plans', href: '#contact', alt: 'Kitchen design sketch taped inside a new plywood cabinet drawer' },
-  { slug: 'commercial', slot: 'svc-commercial', title: 'Commercial and TI', includes: ['Tenant improvements and build outs', 'Retail, office and service spaces', 'Work scheduled around your business', 'Coordination with landlords and property managers'], text: 'Tenant improvements and commercial renovations for business owners, developers and property managers. Functional, good looking spaces on a schedule you can plan around.', link: 'Discuss your space', href: '#contact', alt: 'Finished commercial interior' },
+  { slug: 'custom-homes', short: 'Your home, built from the ground up and cared for behind the walls.', slot: 'svc-custom', title: 'Custom home building', includes: ['Lot review, plans and permits', 'Selections for every room', 'Full construction management', 'Updates the whole way and a final walkthrough'], text: 'Your vision, built from the ground up. What goes behind the walls gets the same care as the finishes you see, so the house performs as well as it looks.', link: 'Plan your custom home', href: '#contact', alt: 'Kitchen bar with a wine fridge in a custom home' },
+  { slug: 'renovations', short: 'Kitchens, baths, additions and whole home remodels.', slot: 'svc-reno', title: 'Custom renovations', includes: ['Kitchens and bathrooms', 'Additions and whole home remodels', 'Structural, electrical and plumbing changes', 'A schedule you can plan around'], text: 'Kitchens, baths, additions and whole home remodels for a home that no longer fits the way you live. Done once, done properly.', link: 'Start a remodel', href: '#contact', alt: 'Apex crew member on a ladder working on a ceiling in a home being remodeled' },
+  { slug: 'design-build', short: 'One team and one contract, from plans to keys.', slot: 'svc-design', title: 'Design build', includes: ['Design and construction under one contract', 'One point of contact from plans to keys', 'Budget checked against the design as it develops', 'Subs and crew walk the job before pricing is locked'], text: 'One team from plans to keys. Design, budget and schedule are settled before work starts, and one person answers for all of it.', link: 'Talk through your plans', href: '#contact', alt: 'Kitchen design sketch taped inside a new plywood cabinet drawer' },
+  { slug: 'commercial', short: 'Tenant improvements and build outs for your business.', slot: 'svc-commercial', title: 'Commercial and TI', includes: ['Tenant improvements and build outs', 'Retail, office and service spaces', 'Work scheduled around your business', 'Coordination with landlords and property managers'], text: 'Tenant improvements and commercial renovations for business owners, developers and property managers. Functional, good looking spaces on a schedule you can plan around.', link: 'Discuss your space', href: '#contact', alt: 'Office corridor with a charcoal wall and a glass meeting room' },
 ];
 
 export const allProjects = [
@@ -90,10 +94,10 @@ export const galleryCats = ['Kitchens', 'Bathrooms', 'Living spaces', 'Storage a
 /* the five tiles on the home page. Each opens the full gallery on its room */
 export const galleryCovers = [
   { slot: 'cover-kitchens', cat: 'Kitchens', label: 'Kitchen and island' },
-  { slot: 'cover-exteriors', cat: 'Exteriors', label: 'Excavator moving earth on a build site' },
+  { slot: 'cover-exteriors', cat: 'Exteriors', label: 'Stucco home with black framed folding doors' },
   { slot: 'cover-bathrooms', cat: 'Bathrooms', label: 'Powder room with a stone sink and white oak vanity' },
   { slot: 'cover-living', cat: 'Living spaces', label: 'Fireplace and built ins' },
-  { slot: 'cover-commercial', cat: 'Commercial', label: 'Spa salon interior' },
+  { slot: 'cover-commercial', cat: 'Commercial', label: 'Office lobby with an oak reception desk' },
 ];
 /* the full gallery: real project photos from Frame.io, sorted by room */
 export const gallery = [
@@ -146,4 +150,47 @@ export const perks = [
   { title: 'Steady work', text: 'Projects across 18 cities in the Valley, scheduled ahead.' },
   { title: 'Clear plans', text: 'Every job starts with a written scope and a schedule, so you know what the week holds.' },
   { title: 'Craft that is respected', text: 'We would rather do it once and properly. Good work is noticed here.' },
+];
+
+/* service area pages: one per city, linked from the map, the footer and the service areas page */
+export const areaRegions = [
+  { title: 'Scottsdale and the northeast', cities: ['Paradise Valley', 'Scottsdale', 'Fountain Hills', 'Cave Creek', 'Rio Verde'] },
+  { title: 'East Valley', cities: ['Chandler', 'Gilbert', 'Mesa', 'Tempe', 'Queen Creek', 'San Tan Valley', 'Gold Canyon'] },
+  { title: 'Phoenix and the West Valley', cities: ['Phoenix', 'Glendale', 'Anthem', 'Surprise', 'Goodyear', 'Avondale'] },
+];
+export const areaSlug = (c: string) => 'custom-home-builder-' + c.toLowerCase().replace(/\s+/g, '-');
+export const areaHref = (c: string) => areaSlug(c) + '.html';
+
+/* the FAQ page: every question tagged by who it is for, so the page can show one audience at a time */
+export const faqAudiences = ['Residential', 'Commercial and TI'];
+export const faqPage = [
+  { title: 'Getting started', items: [
+    { q: 'What happens after I call?', a: 'We take down your details and schedule a site walk. The day before, we text or call to confirm the time still works for you.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'What areas do you serve?', a: 'Paradise Valley, Scottsdale, Phoenix and 15 more cities across the Valley. For the right project we travel 100+ miles.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'Do you handle the design too?', a: 'Yes. As a design build firm we take your project from plans and selections through construction, with one team and one point of contact.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'What should I have ready before construction starts?', a: 'Finished plans, your selections, a realistic budget and clear expectations. Starting without them leads to costly changes and delays, so we settle them with you before work begins.', for: ['Residential', 'Commercial and TI'] },
+  ] },
+  { title: 'Commercial and tenant improvements', items: [
+    { q: 'Do you build commercial spaces?', a: 'Yes. We handle tenant improvements, commercial renovations and general construction for business owners, developers and property managers.', for: ['Commercial and TI'] },
+    { q: 'What is a tenant improvement?', a: 'A tenant improvement, or TI, is the work that turns a leased space into one that fits the business moving in: walls, finishes, lighting and the layout your team needs. Retail, office and service spaces are the most common.', for: ['Commercial and TI'] },
+    { q: 'Can you work around my business?', a: 'Yes. Commercial work is scheduled around your business, so you can plan your days around the build instead of the other way round.', for: ['Commercial and TI'] },
+    { q: 'Will you deal with my landlord or property manager?', a: 'Yes. We coordinate with landlords and property managers so the work, the access and the approvals line up.', for: ['Commercial and TI'] },
+    { q: 'Have you built commercial interiors before?', a: 'Yes. One example is the Little Princess Spa in Tempe, a commercial TI you can see on our projects page.', for: ['Commercial and TI'] },
+    { q: 'Do commercial projects need permits?', a: 'Most do. Permits and inspections make sure the work meets building codes and safety standards, and skipping required approvals creates major problems later.', for: ['Commercial and TI', 'Residential'] },
+  ] },
+  { title: 'Pricing', items: [
+    { q: 'How do you price the work?', a: 'We quote every job in writing. After the site walk you get a detailed proposal to review against your budget. Once our subs and crew walk the job, we send updated pricing for approval.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'What does a project typically cost?', a: 'It depends on scope, size and finishes. Many of our remodel clients invest between $100,000 and $500,000, and custom homes run higher. Every job gets a written quote after a site walk.', for: ['Residential'] },
+    { q: 'Can the final price change?', a: 'Hidden conditions, material selections and design changes can affect cost. We walk you through those possibilities up front, so nothing shows up as a surprise.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'Why not go with the lowest bid?', a: 'Unusually low bids often leave out costs, use cheaper materials or skip steps that turn into expensive repairs later. The cheapest estimate is rarely the best value.', for: ['Residential', 'Commercial and TI'] },
+  ] },
+  { title: 'During the build', items: [
+    { q: 'Will my project finish on time?', a: 'You get a schedule and a start date before work begins, and updates the whole way. Delays can happen, and when they do you hear it from us first, with a plan.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'Who do I talk to during the project?', a: 'One point of contact from the first call to the final walkthrough, so you always know who to ask.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'Can I make changes once work starts?', a: 'You can, but late changes affect the schedule, material orders, labor and cost. Making the big decisions before construction begins keeps your project organized and on budget.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'When is the job finished?', a: 'Not when the crew leaves. We finish with a final walkthrough, complete the punch list, hand over the documentation and set clear expectations for warranty and follow up.', for: ['Residential', 'Commercial and TI'] },
+  ] },
+  { title: 'Licensing', items: [
+    { q: 'Are you licensed and insured?', a: 'Yes. Apex Builders is licensed, bonded and insured under ROC #350402.', for: ['Residential', 'Commercial and TI'] },
+  ] },
 ];

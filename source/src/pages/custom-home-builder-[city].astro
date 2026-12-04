@@ -1,0 +1,78 @@
+---
+/* One page per city for local search. Only facts from site.ts: the services, the steps, the license and the
+   cities nearby in the same part of the Valley */
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Ph from '../components/Ph.astro';
+import Contact from '../components/Contact.astro';
+import { cities, areaRegions, areaSlug, areaHref, services, steps, contact, allProjects } from '../data/site';
+import { icons } from '../data/icons';
+export function getStaticPaths() { return cities.map((c) => ({ params: { city: areaSlug(c).replace('custom-home-builder-', '') } })); }
+const city = cities.find((c) => areaSlug(c) === 'custom-home-builder-' + Astro.params.city)!;
+const region = areaRegions.find((r) => r.cities.includes(city))!;
+const near = region.cities.filter((c) => c !== city);
+const ic: Record<string, string> = { 'custom-homes': icons.customHome, renovations: icons.renovation, 'design-build': icons.designBuild, commercial: icons.commercial };
+const local = allProjects.filter((p) => p.city === city);
+const ld = { '@context': 'https://schema.org', '@type': 'GeneralContractor', name: 'Apex Builders', telephone: '+1' + contact.tel.replace(/\D/g, '').slice(-10), email: contact.email, address: { '@type': 'PostalAddress', streetAddress: '2225 W Pecos Rd, Suite 2', addressLocality: 'Chandler', addressRegion: 'AZ', postalCode: '85224', addressCountry: 'US' }, areaServed: { '@type': 'City', name: `${city}, AZ` } };
+---
+<Base title={`Custom Home Builder in ${city}, AZ | Apex Builders`} description={`Apex Builders designs and builds custom homes, remodels and commercial spaces in ${city}, AZ. Licensed, bonded and insured, ROC #${contact.roc}. Call ${contact.phone}.`} current={areaHref(city)}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHead label={city} crumbs={[{ label: 'Service areas', href: 'service-areas.html' }]} title={`Custom home builder in ${city}`} lead={`Apex Builders designs and builds custom homes, remodels and commercial spaces in ${city} and across the Phoenix Valley. One team from plans to keys, licensed, bonded and insured under ROC #${contact.roc}.`}>
+    <div class="ca-ctas"><a class="btn btn-primary" href="#contact" data-sec="contact">Get a quote <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
+  </PageHead>
+  <div class="wrap"><Ph slot="contact" class="ca-hero" eager alt="Finished Apex kitchen" /></div>
+  <section class="wrap ca-sec" aria-labelledby="ca-svc">
+    <h2 id="ca-svc">What we build in {city}</h2>
+    <div class="ca-svcs">
+      {services.map((s) => (
+        <div class="ca-svc">
+          <span set:html={ic[s.slug]} />
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <ul>{s.includes.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="wrap ca-sec ca-steps" aria-labelledby="ca-how">
+    <h2 id="ca-how">How a {city} project goes</h2>
+    <ol>{steps.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+  </section>
+  {local.length > 0 && (
+    <section class="wrap ca-sec" aria-labelledby="ca-work"><h2 id="ca-work">Our work in {city}</h2>
+      <ul class="ca-near">{local.map((p) => <li><a href={`project-${p.slug}.html`}>{p.title}<span class="arr" aria-hidden="true">→</span></a></li>)}</ul>
+    </section>
+  )}
+  <section class="wrap ca-sec" aria-labelledby="ca-near">
+    <h2 id="ca-near">We also build near {city}</h2>
+    <ul class="ca-near">{near.map((c) => <li><a href={areaHref(c)}>{c}<span class="arr" aria-hidden="true">→</span></a></li>)}</ul>
+    <a class="link" href="service-areas.html">All 18 service areas <span class="arr" aria-hidden="true">→</span></a>
+  </section>
+  <Contact n="" heading={`Building in ${city}? Let’s talk`} />
+</Base>
+<style is:global>
+.ca-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.ca-hero{aspect-ratio:21/9}
+.ca-sec{padding-block:clamp(56px,6vw,104px) 0;display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
+.ca-sec>h2{font-size:var(--fs-h2-sm);max-width:20ch}
+.ca-svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ca-svc{display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid var(--ink)}
+.ca-svc .ai{width:34px;height:34px}
+.ca-svc h3{font-size:var(--fs-h3)}
+.ca-svc p{margin:0;color:var(--ink-2);font-size:.9375rem}
+.ca-svc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.875rem;color:var(--muted)}
+.ca-svc li{display:flex;gap:10px}
+.ca-svc li::before{content:"";flex:none;width:5px;height:5px;margin-top:.55em;background:var(--orange)}
+.ca-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(16px,2vw,28px)}
+.ca-steps li{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--rule)}
+.ca-steps li>span{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1;color:var(--orange)}
+.ca-steps h3{font-size:1.25rem}
+.ca-steps p{margin:0;color:var(--ink-2);font-size:.9375rem}
+.ca-near{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.ca-near a{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--rule)}
+@media (hover:hover){ .ca-near a:hover{color:var(--ember)} }
+.ca-sec .link{align-self:flex-start}
+.ca-sec+.contact{margin-top:clamp(56px,6vw,104px)}
+@media (max-width:1100px){ .ca-svcs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){ .ca-hero{aspect-ratio:4/3} .ca-svcs,.ca-steps ol{grid-template-columns:minmax(0,1fr)} .ca-near{grid-template-columns:minmax(0,1fr)} }
+</style>

@@ -1,0 +1,55 @@
+# Every morning: read the Apex Builders Google rating and reviews, and when anything changed, rebuild the site
+# and publish it. The reviews section appears on its own once the profile has 8 reviews (source/src/data/google.ts).
+# Needs one repository secret, GOOGLE_PLACES_API_KEY (a Google Cloud key with the Places API (New) turned on).
+# Optional repository variable GOOGLE_PLACE_ID skips the name and address search; the first run prints it.
+# Run it by hand from the Actions tab with "Run workflow".
+name: Google reviews
+
+on:
+  schedule:
+    - cron: '17 13 * * *' # 6:17 am Arizona time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-reviews
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - name: Read the Google rating and reviews
+        id: fetch
+        working-directory: source
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
+        run: node scripts/fetch-reviews.mjs
+
+      - name: Rebuild the site
+        if: steps.fetch.outputs.changed == 'true'
+        working-directory: source
+        run: |
+          npm ci
+          npm run build:pages
+
+      - name: Publish
+        if: steps.fetch.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update Google reviews'
+          git push

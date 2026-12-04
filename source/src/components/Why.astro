@@ -32,7 +32,7 @@ import Drawing from './Drawing.astro';
       </div>
       <a class="bt bt-e" href="#contact" data-sec="contact" data-reveal>
         <h4 data-edit="why-cta-t">Every job starts with a site walk</h4>
-        <span class="bt-foot bt-go">Get a quote <span class="arr" aria-hidden="true">→</span></span>
+        <span class="bt-foot bt-go"><span class="bt-go-t">Get a quote</span> <span class="arr" aria-hidden="true">→</span></span>
       </a>
     </div>
 
@@ -58,6 +58,7 @@ import Drawing from './Drawing.astro';
 <style is:global>
 /* parts inside the About section */
 .about-part{position:relative;margin-top:clamp(88px,10vw,160px)}
+@media (max-width:640px){ .about-part{margin-top:64px} }
 .part-h{font-size:var(--fs-h2);line-height:.92;letter-spacing:-.01em}
 .draw-why{top:clamp(0px,4vw,60px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 12%,transparent 30%);mask-image:linear-gradient(180deg,#000 0,#000 12%,transparent 30%)}
 .draw-why img{margin-inline:auto -6%}
@@ -110,37 +111,41 @@ import Drawing from './Drawing.astro';
 /* with motion on, the three stages share one spot and swap as the house builds */
 .motion .wb-stages li{grid-area:1/1}
 .motion .wb-stages li:not(:first-child){opacity:0;visibility:hidden}
-/* phones: a compact card. The house runs the full width, under it the three bars and the stage it is on,
-   title only. The long explanations stay on desktop, where they sit beside the house */
-@media (max-width:640px){
-  .why-build{padding:16px 16px 20px;gap:14px}
-  .why-build .build{margin-inline:-8px}
-  .wb-side{gap:12px}
-  .wb-side>.label{display:none}
-  .wb-stages{margin:0}
-  .wb-stages li{grid-template-columns:32px minmax(0,1fr)}
-  .wb-stages h4{margin:0;font-size:1.375rem}
-  .wb-stages p{display:none}
-}
 @media (prefers-reduced-motion: reduce){ .motion .wb-stages li{grid-area:auto;opacity:1;transform:none} .wb-bar{display:none} }
 @media (max-width:1000px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:"a a" "b c" "d e" "m m"}
   .bt-m{min-height:0;aspect-ratio:4/3}
   .why-build{grid-template-columns:minmax(0,1fr)}
 }
-/* phones: no stack of boxes. The three promises read as one numbered list on the page, then the site walk as one
-   orange bar to tap. The year card and the photo stay on desktop */
+/* phones only (the desktop bento above is untouched): the section becomes one two column grid. The dark first
+   promise and the second run full width, the crew photo and the year sit side by side, then the third promise, the
+   house that builds as you scroll, and the site walk as one orange bar to finish. Nothing is cut off at the edge */
 @media (max-width:640px){
-  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "d" "e";gap:0}
-  .bt-m{display:none}
-  .bt,.bt-a{min-height:0;background:none;color:var(--ink);border-radius:0;padding:20px 0;gap:8px;border-top:1px solid var(--rule)}
-  [data-theme="dark"] .bt-a{box-shadow:none}
-  .bt-a .bt-n{color:var(--ember)}
-  .bt h4,.bt-a h4{font-size:1.5rem;line-height:1;max-width:none}
-  .bt p,.bt-a p{margin:0;padding:0;border:0;color:var(--ink-2);font-size:.9375rem;max-width:none}
-  .bt-b{display:none}
-  .bt-e{margin-top:8px;padding:18px 20px;border:0;border-radius:var(--r-btn);background:var(--orange);color:var(--night);flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
-  .bt-e h4{font-size:1.125rem;max-width:none}
-  .bt-e .bt-foot{margin:0;padding:0;border:0;white-space:nowrap}
+  .why>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"h h" "a a" "c c" "m b" "d d" "w w" "e e";gap:10px}
+  .bento{display:contents}
+  .why-head{grid-area:h;margin-bottom:18px}
+  .bt{min-height:0;padding:20px;gap:8px}
+  .bt h4,.bt-a h4{font-size:1.375rem;line-height:1.02;max-width:none}
+  .bt p,.bt-a p{margin:2px 0 0;font-size:.9375rem;line-height:1.55;max-width:none}
+  .bt-a p{margin-top:10px;padding-top:12px}
+  .bt-m{padding:0;min-height:0;aspect-ratio:auto}
+  .bt-m .ph-asset{object-position:72% 50%}
+  .bt-b{min-height:164px;justify-content:space-between}
+  .bt-b .bt-k{font-size:.6875rem;letter-spacing:.14em;line-height:1.45}
+  .bt-b .bt-num{font-size:3.25rem}
+  .bt-b p{display:none}
+  .bt-e{padding:16px 16px 16px 20px;flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+  .bt-e h4{font-size:1.25rem;max-width:18ch}
+  .bt-e .bt-foot{margin:0;padding:0;border:0;flex:none}
+  .bt-go-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .bt-e .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--night);color:var(--orange);font-size:1.125rem}
+  /* the house card: the house full width, then the three bars and the stage it is on, title only */
+  .why-build{grid-area:w;margin:0;grid-template-columns:minmax(0,1fr);padding:18px 16px 20px;gap:12px}
+  .why-build .build{margin-inline:-8px}
+  .wb-side{gap:12px}
+  .wb-stages{margin:0}
+  .wb-stages li{grid-template-columns:30px minmax(0,1fr)}
+  .wb-stages h4{margin:0;font-size:1.375rem}
+  .wb-stages p{display:none}
 }
 </style>

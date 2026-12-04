@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectBody from '../components/ProjectBody.astro';
+import Contact from '../components/Contact.astro';
+import { allProjects } from '../data/site';
+export function getStaticPaths() { return allProjects.map((p) => ({ params: { slug: p.slug } })); }
+const p = allProjects.find((x) => x.slug === Astro.params.slug)!;
+---
+<Base title={`${p.title} | Apex Builders projects`} description={`${p.title}: ${p.scope}. Designed and built by Apex Builders.`} current={`project-${p.slug}.html`}>
+  <ProjectBody slug={p.slug} />
+  <Contact n="" heading="Want something like this?" />
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Ph from '../components/Ph.astro';
+import Contact from '../components/Contact.astro';
+import { posts, postHref, fmtDate } from '../data/blog';
+const [lead, ...rest] = posts;
+---
+<Base title="Blog | Apex Builders, Phoenix Valley" description="Straight answers on hiring a builder, planning a remodel and what a custom home build involves, from Apex Builders." current="blog.html">
+  <PageHead label="Blog" title="Notes from the job site" lead="Straight answers on hiring a builder, planning a project and what happens behind the walls." />
+  <section class="wrap blog-list" aria-label="Articles">
+    <a class="bl-card bl-lead" href={postHref(lead)} data-reveal>
+      <Ph slot={lead.cover} alt={lead.coverAlt} eager />
+      <div class="bl-info"><span class="bl-meta">{lead.topic} <span aria-hidden="true">·</span> <time datetime={lead.date}>{fmtDate(lead.date)}</time></span><h2>{lead.title}</h2><p>{lead.excerpt}</p><span class="link">Read the article <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+    {rest.map((p) => (
+      <a class="bl-card" href={postHref(p)} data-reveal>
+        <Ph slot={p.cover} alt={p.coverAlt} />
+        <div class="bl-info"><span class="bl-meta">{p.topic} <span aria-hidden="true">·</span> <time datetime={p.date}>{fmtDate(p.date)}</time></span><h2>{p.title}</h2><p>{p.excerpt}</p><span class="link">Read <span class="arr" aria-hidden="true">→</span></span></div>
+      </a>
+    ))}
+  </section>
+  <Contact n="" />
+</Base>
+

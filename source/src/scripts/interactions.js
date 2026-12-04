@@ -18,8 +18,15 @@ export function initInteractions() {
     apply(root.dataset.theme === 'dark');
     themeSw.addEventListener('click', () => {
       const dark = root.dataset.theme !== 'dark';
-      apply(dark);
       try { localStorage.setItem('apex-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      if (reduce || !document.startViewTransition) { apply(dark); return; }
+      /* The new theme spreads out in a circle from the switch */
+      const r = themeSw.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(() => apply(dark)).ready.then(() => {
+        root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(() => {});
     });
   }
 
@@ -94,7 +101,8 @@ export function initInteractions() {
   const hold = (sec) => { const twin = $(`.nav-links a[data-sec="${sec}"]`); if (twin && window.__navHold) window.__navHold(twin); };
   $$('a[data-sec]').forEach((a) => a.addEventListener('click', (e) => {
     if (document.body.classList.contains('editing') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    const s = hero && document.getElementById(a.dataset.sec);
+    /* a section on this page (the contact form is on every page) glides here; anything else goes home first */
+    const s = document.getElementById(a.dataset.sec);
     e.preventDefault();
     if (s) {
       hold(a.dataset.sec);
@@ -154,15 +162,35 @@ export function initInteractions() {
       if (bad && !first) first = f;
     });
     if (first) { first.focus(); return; }
+    /* the hidden spam trap was filled: a bot, so nothing is sent */
+    const trap = form.querySelector('[name="website"]'); if (trap && trap.value) form.dataset.spam = '1';
     $('.form-fields', form).hidden = true; const done = $('.form-done', form); done.hidden = false; $('h3', done).focus();
   }));
   const params = new URLSearchParams(location.search);
   ['utm_source', 'utm_campaign'].forEach((k) => { const v = params.get(k); $$(`form [name="${k}"]`).forEach((f) => { if (v) f.value = v; }); });
 
   initVideos();
+  /* Footer: on phones the service area list starts folded */
+  if (matchMedia('(max-width: 640px)').matches) $$('.fa-d').forEach((d) => { d.open = false; });
+  /* Where we build: on phones the map pins are plain names, not links (the quote card under the regions is the way on) */
+  if (matchMedia('(max-width: 640px)').matches) $$('.am-city').forEach((a) => { a.removeAttribute('href'); a.setAttribute('tabindex', '-1'); });
+
   /* Reviews: the drifting rows can be paused and played */
   const rvRows = $('#rvRows'), rvBtn = $('#rvToggle');
-  if (rvRows && rvBtn) rvBtn.addEventListener('click', () => { const p = rvRows.classList.toggle('paused'); rvBtn.setAttribute('aria-pressed', p); rvBtn.textContent = p ? 'Play' : 'Pause'; });
+  if (rvRows && rvBtn) rvBtn.addEventListener('click', () => { const p = rvRows.classList.toggle('paused'); rvBtn.setAttribute('aria-pressed', String(p)); });
+
+  /* Reviews on phones: one review at a time. Swipe it, or step with the arrows; the count follows the scroll */
+  const rvTrack = $('#rvRows .rv-track'), rvNav = $('.rv-nav');
+  if (rvTrack && rvNav) {
+    const prev = $('.rv-prev', rvNav), next = $('.rv-next', rvNav), cur = $('.rv-cur', rvNav);
+    const n = $$('.rv-card:not([aria-hidden])', rvTrack).length;
+    const step = () => (rvTrack.firstElementChild?.offsetWidth || 1) + (parseFloat(getComputedStyle(rvTrack).columnGap) || 0);
+    const at = () => Math.max(0, Math.min(n - 1, Math.round(rvTrack.scrollLeft / step())));
+    const sync = () => { const i = at(); cur.textContent = String(i + 1); prev.disabled = i === 0; next.disabled = i === n - 1; };
+    const go = (d) => rvTrack.scrollTo({ left: (at() + d) * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    rvTrack.addEventListener('scroll', sync, { passive: true }); sync();
+  }
   initFilters();
   initViewer();
   initPanels();

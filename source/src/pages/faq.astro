@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Contact from '../components/Contact.astro';
+import { faqPage, faqAudiences, contact } from '../data/site';
+const all = faqPage.flatMap((g) => g.items);
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+let n = 0;
+---
+<Base title="Questions | Apex Builders, Phoenix Valley" description="Answers about pricing, schedules, permits, commercial tenant improvements and working with Apex Builders." current="faq.html">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHead label="FAQ" title="Questions, answered" lead="For homeowners and for business owners, developers and property managers. Pick the one that fits you.">
+    <div class="filters faq-filters" role="group" aria-label="Show questions for">
+      <button type="button" data-aud="all" aria-pressed="true">All</button>
+      {faqAudiences.map((a) => <button type="button" data-aud={a} aria-pressed="false">{a === 'Residential' ? 'Homes' : a}</button>)}
+    </div>
+  </PageHead>
+  <section class="wrap faq-page" aria-label="Questions">
+    {faqPage.map((g) => (
+      <div class="fq-group">
+        <h2>{g.title}</h2>
+        <div class="faq-list">
+          {g.items.map((f) => { const i = n++; return (
+            <div class="qa" data-for={f.for.join('|')}>
+              <h3 class="qa-h"><button type="button" aria-expanded="false" aria-controls={`fqa-${i}`} id={`fqb-${i}`}><span>{f.q}</span><span class="pm" aria-hidden="true"></span></button></h3>
+              <div class="qa-a" id={`fqa-${i}`} role="region" aria-labelledby={`fqb-${i}`}><div><p>{f.a}</p></div></div>
+            </div>
+          ); })}
+        </div>
+      </div>
+    ))}
+    <div class="faq-cta"><p>Still have a question?</p><a class="btn btn-primary" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
+  </section>
+  <Contact n="" />
+</Base>
+<style is:global>
+.faq-page{display:flex;flex-direction:column;gap:clamp(48px,5vw,80px);padding-bottom:var(--pad)}
+.fq-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:24px clamp(24px,4vw,64px)}
+.fq-group h2{font-size:var(--fs-h3);line-height:1.05;padding-top:18px}
+.fq-group[hidden]{display:none}
+.faq-filters{margin-top:8px}
+@media (max-width:900px){ .fq-group{grid-template-columns:minmax(0,1fr)} .fq-group h2{padding-top:0} }
+</style>
+<script>
+  /* show the questions for one audience; groups with nothing left hide */
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.faq-filters button')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const a = b.dataset.aud!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.fq-group').forEach((g) => {
+      let shown = 0;
+      g.querySelectorAll<HTMLElement>('.qa').forEach((q) => { const on = a === 'all' || q.dataset.for!.split('|').includes(a); q.hidden = !on; if (on) shown++; });
+      g.hidden = shown === 0;
+    });
+    (window as any).ScrollTrigger?.refresh();
+  }));
+  const pre = new URLSearchParams(location.search).get('for');
+  const pb = pre && btns.find((b) => b.dataset.aud === pre); if (pb) pb.click();
+</script>

@@ -3,6 +3,7 @@
    Left out on purpose: competitor names and claims, the ideal client persona, internal business goals.
    Not in the onboarding document yet: warranty terms, typical timelines, financing, brands used, team size, reviews. */
 import { contact, services, steps, faqGroups, cities, allProjects, values, nav } from './site';
+import { showReviews } from './google';
 
 export const notes: string[] = [
   'ABOUT THE COMPANY:',
@@ -32,12 +33,12 @@ export const notes: string[] = [
 ];
 
 export const pages = [
-  { label: 'Services', href: '#services', about: 'custom homes, renovations, design build, commercial and TI, with what each includes' },
-  { label: 'Projects', href: '#projects', about: 'finished projects; each opens with its details' },
-  { label: 'Gallery', href: '#gallery-all', about: 'every photo: kitchens, bathrooms, living spaces, storage and laundry, exteriors, commercial' },
-  { label: 'About', href: '#about', about: 'Jason, why Apex, how a build goes, service areas' },
-  { label: 'Reviews', href: '#reviews', about: 'what clients say' },
-  { label: 'FAQ', href: '#faq', about: 'pricing, timelines, design, licensing' },
+  { label: 'Services', href: 'services.html', about: 'custom homes, renovations, design build, commercial and TI, with what each includes' },
+  { label: 'Projects', href: 'projects.html', about: 'finished projects; each opens with its details' },
+  { label: 'Gallery', href: 'gallery.html', about: 'every photo: kitchens, bathrooms, living spaces, storage and laundry, exteriors, commercial' },
+  { label: 'About', href: 'about.html', about: 'Jason, why Apex, how a build goes, service areas' },
+  ...(showReviews ? [{ label: 'Reviews', href: 'index.html#reviews', about: 'what clients say on Google' }] : []),
+  { label: 'FAQ', href: 'faq.html', about: 'pricing, timelines, design, licensing' },
   { label: 'Contact', href: '#contact', about: 'request a quote, phone, email, office address' },
 ];
 
@@ -64,7 +65,7 @@ export const brief = [
 /* What the assistant is told, with the facts above. Used by the chat in the preview and by server/ask.ts */
 export const assistantRules = `You are the assistant on the Apex Builders website, answering for Jason, the owner. Answer the visitor using ONLY the facts below.
 Be warm, plain and brief: one to three short sentences, no headings, no lists.
-The website is one page. When a part of it helps, link it as [Name](#section), using only the links listed below.
+The website has a few pages. When a page helps, link it as [Name](link), using only the links listed below exactly as written.
 Never invent prices, dates, availability, warranties or anything not in the facts. If you do not know, or the question needs Jason himself (a specific job, scheduling, a site visit), say so plainly and suggest the Text Jason button under your answer, or calling 480.392.1001.
 If the question is not about Apex Builders, building or this website, politely steer back.
 Do not use em dashes, and do not use hyphens as punctuation.
@@ -74,21 +75,21 @@ ${brief}`;
 
 /* Small answer set for when no AI is connected: matched by keywords */
 export const local = [
-  { q: 'Gallery', a: 'Photos of kitchens, bathrooms, living spaces, storage and laundry, exteriors and commercial work are in the [Gallery](#gallery-all). Finished projects are in [Projects](#projects).', k: 'photo photos picture pictures see look gallery images kitchens bathrooms examples' },
+  { q: 'Gallery', a: 'Photos of kitchens, bathrooms, living spaces, storage and laundry, exteriors and commercial work are in the [Gallery](gallery.html). Finished projects are in [Projects](projects.html).', k: 'photo photos picture pictures see look gallery images kitchens bathrooms examples' },
   ...faqs.map((f) => ({ q: f.q, a: f.a, k: f.q })),
-  { q: 'Services', a: `We build custom homes, do renovations (kitchens, baths, additions, whole home remodels), design build and commercial tenant improvements. See [Services](#services).`, k: 'services offer do you build kitchen bathroom bath remodel addition renovation custom home commercial tenant improvement ti' },
+  { q: 'Services', a: `We build custom homes, do renovations (kitchens, baths, additions, whole home remodels), design build and commercial tenant improvements. See [Services](services.html).`, k: 'services offer do you build kitchen bathroom bath remodel addition renovation custom home commercial tenant improvement ti' },
   { q: 'Quote', a: `The quickest way to a quote is the [quote form](#contact) or a call to ${contact.phone}. Every job starts with a site walk and gets a written proposal.`, k: 'quote estimate start contact consultation price free bid' },
-  { q: 'Projects', a: 'You can see finished work in [Projects](#projects) and more photos in the [Gallery](#gallery-all).', k: 'projects work portfolio photos pictures gallery examples past' },
+  { q: 'Projects', a: 'You can see finished work in [Projects](projects.html) and more photos in the [Gallery](gallery.html).', k: 'projects work portfolio photos pictures gallery examples past' },
   { q: 'Pricing', a: 'Apex quotes every job, so there is no price list. It starts with a site walk, then a written proposal you can check against your budget, then a firm updated quote once the crew and trades have walked the job. [Get a quote](#contact).', k: 'price pricing cost costs how much expensive budget rate rates charge fee', s: 'cost price pricing expensive charge fee' },
   { q: 'Next step', a: 'After you reach out we take the details and book a site walk, confirm the day before, meet you on site and talk through your vision, timing and budget. Then you get a written proposal, a firm quote, a contract, and a schedule with a start date.', k: 'next step process steps how does it work what happens after start begin timeline schedule' },
-  { q: 'Story', a: 'Jason grew up in Colorado working with his father and grandfather, moved to Arizona in 2008, built and sold his first construction company in 2021, then started Apex Builders. More in [About](#about).', k: 'story background experience founder history how long years' },
+  { q: 'Story', a: 'Jason grew up in Colorado working with his father and grandfather, moved to Arizona in 2008, built and sold his first construction company in 2021, then started Apex Builders. More in [About](about.html).', k: 'story background experience founder history how long years' },
   { q: 'Equipment', a: 'Apex works with heavy and finish equipment, from excavators, skid steers and grading gear to lifts, scaffolding, concrete and tile saws and paint sprayers.', k: 'equipment tools excavator machinery lift scaffold grading excavation', s: 'equipment excavator machinery' },
-  { q: 'Commercial', a: 'Yes. Apex does commercial tenant improvements and renovations for business owners, developers and property managers, including shops and offices. See [Services](#services).', k: 'commercial business office shop retail tenant improvement ti developer property manager', s: 'commercial tenant office retail developer' },
+  { q: 'Commercial', a: 'Yes. Apex does commercial tenant improvements and renovations for business owners, developers and property managers, including shops and offices. See [Services](services.html).', k: 'commercial business office shop retail tenant improvement ti developer property manager', s: 'commercial tenant office retail developer' },
   { q: 'Travel', a: `Apex works across the Phoenix Valley, ${cities.length} cities from Scottsdale to Goodyear, and travels 100+ miles for the right project.`, k: 'area areas serve service travel far location city cities where', s: `travel far ${cities.join(' ')}` },
   { q: 'Licensed', a: 'Yes. Apex Builders is licensed, bonded and insured under Arizona ROC #350402.', k: 'license licensed bonded insured insurance roc' },
   { q: 'Instagram', a: 'Follow along on Instagram at @apexbuildersaz, and comment BUILD on a post to set up an appointment.', k: 'instagram social follow ig' },
   { q: 'Contact', a: `Call or text ${contact.phone} any time, 24/7. Email ${contact.email}, or visit the office at ${contact.address}, open Monday to Friday, 7:00 AM to 5:00 PM.`, k: 'phone call email address office where located location contact hours' },
-  { q: 'About', a: 'Apex Builders is run by Jason and has been building in Arizona since 2016. More in [About](#about).', k: 'who owner jason about team history company' },
+  { q: 'About', a: 'Apex Builders is run by Jason and has been building in Arizona since 2016. More in [About](about.html).', k: 'who owner jason about team history company' },
 ];
 
 export const navLinks = nav;

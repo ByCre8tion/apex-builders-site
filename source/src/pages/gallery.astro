@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import HomeGallery from '../components/HomeGallery.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Contact from '../components/Contact.astro';
+---
+<Base title="Gallery | Apex Builders, Phoenix Valley" description="Kitchens, bathrooms, living spaces, storage, exteriors and commercial interiors built by Apex Builders." current="gallery.html">
+  <PageHead label="Gallery" title="Every room we have touched" lead="Real Apex projects, sorted by room. Select a photo to see it full screen." />
+  <HomeGallery />
+  <div class="wrap head gal-all-head" data-reveal><span class="label">All photos</span><h2>Every photo</h2></div>
+  <GalleryGrid />
+  <div class="gal-gap"></div>
+  <Contact n="" heading="Let’s talk about your project" />
+</Base>
+<style is:global>.gal-gap{height:var(--pad)} .gal-all-head{margin-bottom:clamp(20px,2.4vw,32px)} .gal-all-head h2{font-size:var(--fs-h2-sm)}</style>

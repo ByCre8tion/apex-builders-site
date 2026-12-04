@@ -80,7 +80,7 @@ Breakpoints: 1100px (tablet landscape: three column footer, project caption in t
 
 ## Page
 
-One page, in this order: Hero, Trust strip, Statement (01), Services (02), Projects (03), Room by room gallery (04), About with Why Apex (05), Reviews (06), Questions (07), Contact with Where we build (08), Careers (09), Footer. Each project and the full gallery open as full screen panels over the page (`#project-<slug>`, `#gallery-all`), so the visitor never leaves it.
+Home, in this order: Hero, Trusted by, Statement (01), Services (02), Projects (03), Room by room gallery (04), About with Why Apex and Where we build (05), Reviews (06), Questions (07), Contact (08), Footer. Home sections show a teaser and link to their own page: `projects.html` and `project-<slug>.html`, `gallery.html` (`?room=<name>` opens one room), `faq.html` (Homes and Commercial and TI filters, `?for=` presets one), `blog.html` and `blog-<slug>.html` (posts in `src/data/blog.ts`, facts only from the onboarding doc), `service-areas.html` and one `custom-home-builder-<city>.html` per city for local search. Every inner page opens with the page head (crumbs, title, lead) and ends with the contact section. Pages stay flat (no folders) so the relative media and asset paths work on GitHub Pages.
 
 ## Components
 
@@ -89,7 +89,7 @@ One page, in this order: Hero, Trust strip, Statement (01), Services (02), Proje
 - **Links:** text with a 1px underline offset 4px and a trailing arrow that nudges 4px on hover.
 - **Project caption:** title left, Location and Scope as label plus value, one outline button, a hairline under the row.
 - **Accordion:** question in Inter 500 17px, a 28px circle with a plus that turns into a minus and fills orange when open.
-- **Form:** chalk panel, white inputs with `--rule-strong` borders, labels above, errors in `--err` with text, required fields marked with an asterisk explained once. Selects use the `--chev` chevron, never the browser arrow.
+- **Form:** short on purpose: name and phone required, then email, project type and a message. No captcha box and no terms checkbox; a hidden spam trap field catches bots. Chalk panel, white inputs with `--rule-strong` borders, labels above, errors in `--err` with text, required fields marked with an asterisk explained once. Selects use the `--chev` chevron, never the browser arrow.
 - **Trust strip:** a full width chalk band right under the hero, text on the page's content edges, hairline below. The hero keeps a hard edge above it (no fade, no floating panel, no shadow).
 - **Services:** desktop, four tall photo strips side by side; the one under the pointer opens to show its text. Tablets and phones, photo on top and text on a `--night` panel below, two across on tablets and one on phones, with the links pinned to the bottom so they line up.
 - **Project cards:** sticky cards that stack wider than 900px. The caption row splits into two rows at 1100px and puts the button on its own row at 640px.

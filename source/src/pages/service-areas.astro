@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Areas from '../components/Areas.astro';
+import Contact from '../components/Contact.astro';
+---
+<Base title="Service areas | Apex Builders, Phoenix Valley" description="Apex Builders designs and builds custom homes, remodels and commercial spaces in 18 cities across the Phoenix Valley." current="service-areas.html">
+  <PageHead label="Service areas" title="Where we build" lead="Custom homes, remodels and commercial spaces in 18 cities across the Valley, from our office in Chandler. For the right project we travel 100+ miles." />
+  <Areas />
+  <div class="gal-gap"></div>
+  <Contact n="" />
+</Base>
+<style is:global>.gal-gap{height:var(--pad)}</style>

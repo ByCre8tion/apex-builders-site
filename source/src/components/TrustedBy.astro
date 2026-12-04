@@ -2,7 +2,7 @@
 /* Trusted by: the companies Apex works beside, under the hero. Every logo is drawn from a one color mask
    (public/brand/trusted), so they all take the text color, light or dark mode, and sit at the same visual weight:
    each one's height comes from its shape, so a wide wordmark and a square badge cover about the same area.
-   Desktop: one still row. Phones: the row drifts sideways, with a pause button; reduced motion keeps it still. */
+   One still row everywhere. On phones the logos scale down with the screen so all five fit across it. */
 const logos = [
   { k: 'shield-electrical', name: 'Shield Electrical', r: 4.438, o: 1.2, href: 'https://shieldelectrical.com/' },
   { k: 'shield-coat-painting', name: 'Shield Coat Painting', r: 0.894, o: 0.86, href: 'https://shieldcoatpainting.com/' },
@@ -18,52 +18,36 @@ const h = (r: number, o = 1) => Math.round(Math.min(52, Math.max(24, 64 / Math.s
     <h2 id="tb-h" class="label tb-label">Trusted by</h2>
     <div class="tb-view">
       <ul class="tb-track" id="tbTrack">
-        {[0, 1].map((copy) => logos.map((l) => (
-          <li class="tb-item" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {logos.map((l) => (
+          <li class="tb-item">
             {l.href
-              ? <a href={l.href} target="_blank" rel="noopener" tabindex={copy === 1 ? -1 : undefined}><span class="tb-logo" role="img" aria-label={l.name} style={`-webkit-mask-image:url(brand/trusted/${l.k}.png);mask-image:url(brand/trusted/${l.k}.png);--r:${l.r};--h:${h(l.r, l.o)}`} /></a>
+              ? <a href={l.href} target="_blank" rel="noopener"><span class="tb-logo" role="img" aria-label={l.name} style={`-webkit-mask-image:url(brand/trusted/${l.k}.png);mask-image:url(brand/trusted/${l.k}.png);--r:${l.r};--h:${h(l.r, l.o)}`} /></a>
               : <span class="tb-logo" role="img" aria-label={l.name} style={`-webkit-mask-image:url(brand/trusted/${l.k}.png);mask-image:url(brand/trusted/${l.k}.png);--r:${l.r};--h:${h(l.r, l.o)}`} />}
           </li>
-        )))}
+        ))}
       </ul>
     </div>
-    <button type="button" class="tb-pause" id="tbPause" aria-pressed="false">Pause</button>
   </div>
 </section>
 <style is:global>
 .tb{background:var(--white);border-bottom:1px solid var(--rule)}
-.tb-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);padding-block:clamp(28px,3vw,40px)}
-.tb-label{margin:0;white-space:nowrap}
+/* the label sits centered above the row of logos */
+.tb-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(18px,2vw,26px);padding-block:clamp(28px,3vw,40px)}
+.tb-label{margin:0;white-space:nowrap;text-align:center}
+.tb-view{width:100%}
 .tb-view{min-width:0}
-.tb-track{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,3vw,48px)}
+.tb-track{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px clamp(40px,5vw,88px)}
 .tb-item{flex:none;display:flex;align-items:center}
-.tb-item[aria-hidden="true"]{display:none}
 .tb-item a{display:flex;padding:6px 0}
 /* one color for every logo: the mask is the logo's own shape, the fill is the text color */
 .tb-logo{display:block;height:calc(var(--h) * 1px * var(--k,1));aspect-ratio:var(--r);background:var(--ink);opacity:.78;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .25s ease-out}
 @media (hover:hover) and (pointer:fine){ .tb-item a:hover .tb-logo{opacity:1} }
 .tb-item a:focus-visible{outline:2px solid var(--focus,var(--orange));outline-offset:4px}
-.tb-pause{display:none}
 @media (max-width:1000px){ .tb-logo{--k:.86} .tb-track{gap:28px} }
-/* phones: label on top, the logos drift past in a loop; the pause button sits beside the label */
+/* phones: label on top, then all five logos still in one row across the screen. At full size the five logos
+   are about 600 units wide, so each height scales with the room left after the gutters and four 12px gaps */
 @media (max-width:760px){
-  .tb-in{grid-template-columns:minmax(0,1fr) auto;gap:16px 12px;padding-block:22px 24px}
-  .tb-label{grid-column:1}
-  .tb-pause{display:block;grid-column:2;grid-row:1;justify-self:end;padding:8px 2px;font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .tb-view{grid-column:1/-1;margin-inline:calc(var(--gut) * -1) calc(var(--gut-r) * -1);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .tb-track{justify-content:flex-start;gap:44px;width:max-content;padding-left:44px;animation:tb-drift 28s linear infinite}
-  .tb-item[aria-hidden="true"]{display:flex}
-  .tb.paused .tb-track{animation-play-state:paused}
-  .tb-logo{--k:.8}
+  .tb-in{gap:14px;padding-block:22px 24px}
+  .tb-track{flex-wrap:nowrap;justify-content:space-between;gap:12px}
+  .tb-logo{height:min(calc(var(--h) * .8px), calc(var(--h) * (100vw - 84px) / 600))}
 }
-@keyframes tb-drift{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){
-  .tb-track{animation:none!important;flex-wrap:wrap;justify-content:center;width:auto;padding-left:0;gap:20px 36px}
-  .tb-item[aria-hidden="true"],.tb-pause{display:none!important}
-  .tb-view{-webkit-mask:none;mask:none}
-}
-</style>
-<script>
-  const tb = document.querySelector('.tb'), btn = document.getElementById('tbPause');
-  btn?.addEventListener('click', () => { const p = tb.classList.toggle('paused'); btn.setAttribute('aria-pressed', String(p)); btn.textContent = p ? 'Play' : 'Pause'; });
-</script>

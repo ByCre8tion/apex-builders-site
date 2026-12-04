@@ -1,0 +1,17 @@
+---
+/* The top of every inner page: a crumb back home, the label, the title in the display face and one lead line */
+interface Props { label: string; title: string; lead?: string; crumbs?: { label: string; href: string }[]; }
+const { label, title, lead, crumbs = [] } = Astro.props;
+---
+<header class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li>{crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}<li aria-current="page">{label}</li></ol></nav>
+  <h1 data-reveal>{title}</h1>
+  {lead && <p class="lead" data-reveal>{lead}</p>}
+  <slot />
+</header>
+<style is:global>
+.page-head{padding-top:calc(72px + clamp(48px,7vw,112px));padding-bottom:clamp(36px,4vw,64px);display:flex;flex-direction:column;gap:clamp(18px,2vw,28px)}
+.page-head h1{font-size:var(--fs-hero);line-height:.88;max-width:16ch;text-wrap:balance}
+@media (hover:hover){ .crumbs a:hover{color:var(--ink)} }
+@media (max-width:640px){ .page-head{padding-top:calc(64px + 40px)} }
+</style>

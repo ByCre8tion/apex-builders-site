@@ -2,17 +2,17 @@
 import Ph from './Ph.astro';
 import Label from './Label.astro';
 import { galleryCovers as picks } from '../data/site';
-/* five rooms as one mosaic. The covers are their own photos; each tile opens the full gallery on that room */
+/* Gallery page: five rooms as one mosaic above the full gallery. The covers are their own photos; a tile filters the
+   photos below to that room (and still works as a link to gallery.html?room=... without the script) */
 ---
-<section class="hgal section" id="gallery" aria-labelledby="hgal-h">
+<section class="hgal section" id="rooms" aria-labelledby="hgal-h">
   <div class="wrap">
     <div class="head-row" data-reveal>
-      <div class="head" style="margin:0"><Label n="04" text="Gallery" /><h2 id="hgal-h" data-edit="hgal-title">Room by room</h2></div>
-      <a class="link" href="#gallery-all">Full gallery <span class="arr" aria-hidden="true">→</span></a>
+      <div class="head" style="margin:0"><Label n="" text="Browse by room" /><h2 id="hgal-h" data-edit="hgal-title">Room by room</h2></div>
     </div>
     <div class="hgal-grid">
       {picks.map((g, i) => (
-        <a class={`hgal-item hg-${i + 1}`} href="#gallery-all" data-cat={g.cat}>
+        <a class={`hgal-item hg-${i + 1}`} href={`gallery.html?room=${encodeURIComponent(g.cat)}`} data-room={g.cat}>
           <Ph slot={g.slot} alt={g.label} label={g.label} spec={g.cat} />
           <span class="hgal-cap"><span class="hgal-t">{g.cat}<i aria-hidden="true">→</i></span></span>
         </a>
@@ -21,6 +21,7 @@ import { galleryCovers as picks } from '../data/site';
   </div>
 </section>
 <style is:global>
+.hgal{padding-top:0;padding-bottom:clamp(48px,5vw,80px)}
 .hgal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(200px,20vw,320px));grid-template-areas:"a b b c" "a d e e";gap:12px}
 .hg-1{grid-area:a}.hg-2{grid-area:b}.hg-3{grid-area:c}.hg-4{grid-area:d}.hg-5{grid-area:e}
 .hgal-item{position:relative;display:block;border-radius:var(--r-photo);overflow:hidden;isolation:isolate}
@@ -42,3 +43,18 @@ import { galleryCovers as picks } from '../data/site';
   .hgal-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,clamp(150px,40vw,260px));grid-template-areas:"a b" "a c" "d e"}
 }
 </style>
+<script>
+  /* a room tile filters the photos below and glides down to them */
+  document.querySelectorAll<HTMLAnchorElement>('.hgal-item[data-room]').forEach((a) => a.addEventListener('click', (e) => {
+    const room = a.dataset.room || '';
+    const chip = document.querySelector<HTMLButtonElement>(`.filters button[data-filter="${CSS.escape(room)}"]`);
+    const grid = document.querySelector('.gal-page');
+    if (!chip || !grid || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    if (chip.getAttribute('aria-pressed') !== 'true') chip.click();
+    const y = grid.getBoundingClientRect().top + scrollY - 96;
+    const w = window as unknown as { __lenis?: { scrollTo: (y: number) => void } };
+    if (w.__lenis) w.__lenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' });
+    history.replaceState(null, '', `?room=${encodeURIComponent(room)}`);
+  }));
+</script>

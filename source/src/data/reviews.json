@@ -1,44 +1,11 @@
 {
- "placeholder": true,
- "url": "#reviews",
- "rating": "[5.0]",
- "total": "[Number of]",
- "reviews": [
-  {
-   "author": "[Client name 1]",
-   "rating": 5,
-   "when": "[When]",
-   "text": "[A real Google review from a custom home client, about the team, the communication and how building their home turned out.]"
-  },
-  {
-   "author": "[Client name 2]",
-   "rating": 5,
-   "when": "[When]",
-   "text": "[A real Google review from a kitchen remodel client, about the team, the communication and how their new kitchen turned out.]"
-  },
-  {
-   "author": "[Client name 3]",
-   "rating": 5,
-   "when": "[When]",
-   "text": "[A real Google review from a bathroom remodel client, about the team, the communication and how their bathroom turned out.]"
-  },
-  {
-   "author": "[Client name 4]",
-   "rating": 5,
-   "when": "[When]",
-   "text": "[A real Google review from a whole home remodel client, about the team, the communication and how the whole remodel turned out.]"
-  },
-  {
-   "author": "[Client name 5]",
-   "rating": 5,
-   "when": "[When]",
-   "text": "[A real Google review from a commercial client, about the team, the communication and how their build out turned out.]"
-  },
-  {
-   "author": "[Client name 6]",
-   "rating": 5,
-   "when": "[When]",
-   "text": "[A real Google review from a design build client, about the team, the communication and how planning and building turned out.]"
-  }
- ]
+ "source": "google",
+ "placeId": "",
+ "name": "Apex Builders",
+ "rating": null,
+ "total": 0,
+ "mapsUrl": "",
+ "writeReviewUrl": "",
+ "reviews": [],
+ "updated": ""
 }

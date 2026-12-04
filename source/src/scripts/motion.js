@@ -84,18 +84,33 @@ export function initMotion() {
     /* phones: the services are a short list, so each row slides in from the right one after another instead */
     const row = matchMedia('(max-width: 640px)').matches;
     strips.forEach((st) => {
-      if (row) gsap.set(st, { x: 64, autoAlpha: 0 });
-      else gsap.set(st, { yPercent: 18, rotate: 3.5, scale: 0.94, autoAlpha: 0, transformOrigin: '50% 100%' });
+      /* phones: the cards stack on scroll (below), so only their photo and words animate in */
+      if (!row) gsap.set(st, { yPercent: 18, rotate: 3.5, scale: 0.94, autoAlpha: 0, transformOrigin: '50% 100%' });
       gsap.set($('.ph-media', st), { scale: 1.25 });
       gsap.set($$('.strip-body > *', st), { y: 20, autoAlpha: 0 });
     });
     $('#strips').classList.add('dealt'); /* inline styles hold them hidden from here */
     ScrollTrigger.create({ trigger: '#strips', start: 'top 80%', once: true, onEnter: () => strips.forEach((st, i) => {
-      const d = i * 0.14;
-      gsap.to(st, { x: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: row ? 0.9 : 1.15, ease: 'expo.out', delay: d, clearProps: 'transform,opacity,visibility' });
+      const d = row ? 0 : i * 0.14;
+      /* phones: each later card brings its photo and words in when it arrives, not all at once */
+      if (row && i) return ScrollTrigger.create({ trigger: st, start: 'top 85%', once: true, onEnter: () => {
+        gsap.to($('.ph-media', st), { scale: 1, duration: 1.8, ease: 'expo.out', clearProps: 'transform' });
+        gsap.to($$('.strip-body > *', st), { y: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06, delay: 0.25, clearProps: 'transform,opacity,visibility' });
+      } });
+      if (!row) gsap.to(st, { yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: 1.15, ease: 'expo.out', delay: d, clearProps: 'transform,opacity,visibility' });
       gsap.to($('.ph-media', st), { scale: 1, duration: 1.8, ease: 'expo.out', delay: d, clearProps: 'transform' });
       gsap.to($$('.strip-body > *', st), { y: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06, delay: d + 0.4, clearProps: 'transform,opacity,visibility' });
     }) });
+  }
+
+  /* phones: the service cards stack like the project cards. Each one sticks under the nav, and as the next slides
+     over it, it steps back a little and into shade */
+  if (strips.length && matchMedia('(max-width: 640px)').matches) {
+    strips.forEach((st, i) => {
+      const next = strips[i + 1]; if (!next) return;
+      const top = parseFloat(getComputedStyle(next).top) || 84;
+      gsap.fromTo(st, { scale: 1, '--dim': 0 }, { scale: 0.94, '--dim': 0.55, ease: 'none', transformOrigin: '50% 0%', scrollTrigger: { trigger: next, start: 'top 90%', end: 'top ' + top + 'px', scrub: true } });
+    });
   }
 
   /* Room by room: the tiles open upward one after another in mosaic order. Each photo starts large and settles

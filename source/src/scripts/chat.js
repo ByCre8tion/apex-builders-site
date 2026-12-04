@@ -27,7 +27,7 @@ const GREET = {
 const greet = GREET[PAGE.startsWith('project-') ? 'project' : PAGE] || GREET.default;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const okHref = (h) => /^#[\w-]+$/.test(h) || /^tel:\+?\d+$/.test(h) || /^mailto:[^\s"]+$/.test(h);
+const okHref = (h) => /^#[\w-]+$/.test(h) || /^[a-z0-9-]+\.html(#[\w-]+)?$/.test(h) || /^tel:\+?\d+$/.test(h) || /^mailto:[^\s"]+$/.test(h);
 function render(text) {
   return esc(text.trim()).split(/\n{2,}/).map((para) => '<p>' + para
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => okHref(href) ? `<a href="${href}">${label}</a>` : label)
@@ -56,7 +56,7 @@ const WANTS_LEAD = /\b(quote|estimate|bid|call me|text me|contact me|reach me|ge
 
 export function initChat() {
   const root = $('#cg'); if (!root) return;
-  const panel = $('#cgPanel'), launch = $('#cgLaunch'), hello = $('#cgHello'), badge = $('#cgBadge');
+  const panel = $('#cgPanel'), launch = $('#cgLaunch'), badge = $('#cgBadge');
   const thread = $('#cgThread'), log = $('#cgLog'), actions = $('#cgActions');
   const form = $('#cgForm'), q = $('#cgQ'), sendBtn = $('#cgSend'), legal = $('#cgLegal'), qLabel = $('#cgQLabel');
   const history = [];
@@ -261,18 +261,7 @@ export function initChat() {
   };
   [$('#cgGrab'), $('.cg-head', panel)].forEach((h) => { h.addEventListener('pointerdown', startDrag); h.addEventListener('pointermove', moveDrag); h.addEventListener('pointerup', endDrag); h.addEventListener('pointercancel', endDrag); });
 
-  /* Greeting bubble with a badge, once per visit */
-  function hideHello() { hello.hidden = true; badge.hidden = true; store.set('cg-hello', '1'); }
-  $('#cgHelloText').textContent = greet[1];
-  /* the greeting waits six seconds; on phones it also waits until the hero is scrolled past, so it never sits on the hero buttons */
-  const showHello = () => { if (!isOpen() && !store.get('cg-hello')) { hello.hidden = false; badge.hidden = false; } };
-  if (!store.get('cg-hello')) setTimeout(() => {
-    const hero = document.querySelector('.hero');
-    const past = () => !hero || scrollY > hero.offsetHeight * 0.75;
-    if (!phoneSize() || past()) return showHello();
-    const onScroll = () => { if (past()) { removeEventListener('scroll', onScroll); showHello(); } };
-    addEventListener('scroll', onScroll, { passive: true });
-  }, 6000);
-  $('#cgHelloX').addEventListener('click', hideHello);
-  $('#cgHelloOpen').addEventListener('click', open);
+  /* No greeting bubble (it covered too much of the page on phones): only the small badge on the button, once per visit */
+  function hideHello() { badge.hidden = true; store.set('cg-hello', '1'); }
+  if (!store.get('cg-hello')) setTimeout(() => { if (!isOpen()) badge.hidden = false; }, 6000);
 }

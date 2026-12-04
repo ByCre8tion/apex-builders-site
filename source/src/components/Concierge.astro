@@ -11,14 +11,6 @@ const face = 'brand/jason.webp';
 <div class="cg" id="cg" data-ai-endpoint="" data-sms-endpoint="" data-tel={contact.tel} data-phone={contact.phone}>
   <div class="cg-scrim" id="cgScrim" aria-hidden="true"></div>
 
-  <div class="cg-hello" id="cgHello" hidden>
-    <button type="button" class="cg-hello-x" id="cgHelloX" aria-label="Dismiss message" set:html={x} />
-    <button type="button" class="cg-hello-body" id="cgHelloOpen">
-      <img class="cg-face" src={face} alt="" width="40" height="40" />
-      <span><b>Jason <i>Apex Builders</i></b><span id="cgHelloText">Questions about a project? I can help, or text you back.</span></span>
-    </button>
-  </div>
-
   <section class="cg-panel" id="cgPanel" role="dialog" aria-modal="false" aria-labelledby="cgTitle" hidden>
     <div class="cg-grab" id="cgGrab" aria-hidden="true"><span></span></div>
     <header class="cg-head">
@@ -34,7 +26,7 @@ const face = 'brand/jason.webp';
       <div class="cg-actions" id="cgActions">
         <button type="button" data-act="quote"><span class="cg-act-ico" aria-hidden="true"><Fragment set:html={icons.quote} /></span><span><b>Get a quote</b><span>Jason texts you back</span></span><Fragment set:html={chev} /></button>
         <button type="button" data-act="text"><span class="cg-act-ico" aria-hidden="true"><Fragment set:html={icons.text} /></span><span><b>Text Jason</b><span>Ask him directly, he texts you back</span></span></button>
-        <a href="#projects" data-sec="projects" data-act="work"><span class="cg-act-ico" aria-hidden="true"><Fragment set:html={icons.work} /></span><span><b>See our work</b><span>Finished projects</span></span><Fragment set:html={chev} /></a>
+        <a href="projects.html" data-act="work"><span class="cg-act-ico" aria-hidden="true"><Fragment set:html={icons.work} /></span><span><b>See our work</b><span>Finished projects</span></span><Fragment set:html={chev} /></a>
         <a href={`tel:${contact.tel}`} data-act="call"><span class="cg-act-ico" aria-hidden="true"><Fragment set:html={icons.call} /></span><span><b>Call now</b><span>{contact.phone}</span></span><Fragment set:html={chev} /></a>
       </div>
     </div>
@@ -79,12 +71,6 @@ const face = 'brand/jason.webp';
 .cg.open .cg-launch-x{display:block}
 
 /* Greeting */
-.cg-hello{position:relative;max-width:300px;background:var(--white);border:1px solid var(--rule);border-radius:var(--cg-r);box-shadow:0 18px 40px -18px rgba(25,28,29,.4);animation:cg-pop .5s var(--cg-ease) both;transform-origin:bottom right}
-.cg-hello-body{display:flex;gap:12px;align-items:flex-start;padding:14px 36px 16px 14px;text-align:left;font-size:0.9375rem;line-height:1.45;color:var(--ink)}
-.cg-hello-body b{display:flex;gap:6px;align-items:baseline;font-weight:600;font-size:0.875rem;margin-bottom:3px}
-.cg-hello-body b i{font-style:normal;font-weight:400;color:var(--muted);font-size:0.8125rem}
-.cg-hello-x{position:absolute;top:4px;right:4px;width:32px;height:32px;display:grid;place-items:center;color:var(--muted);border-radius:50%}
-.cg-hello-x svg{width:15px;height:15px}
 @keyframes cg-pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
 
 /* Panel */
@@ -150,8 +136,7 @@ const face = 'brand/jason.webp';
 .cg-send svg{width:18px;height:18px}
 .cg-send:disabled{background:var(--stone);color:var(--muted)}
 .cg-send:not(:disabled):active{transform:scale(.96)}
-.cg-send:focus-visible,.cg-launch:focus-visible,.cg-icon-btn:focus-visible,.cg-actions>*:focus-visible,.cg-chips button:focus-visible,.cg-hello button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-
+.cg-send:focus-visible,.cg-launch:focus-visible,.cg-icon-btn:focus-visible,.cg-actions>*:focus-visible,.cg-chips button:focus-visible,
 /* Phones: a full screen sheet that slides up, with a handle to drag it down */
 @media (max-width:640px){
   .cg-label{display:none}
@@ -160,8 +145,7 @@ const face = 'brand/jason.webp';
   .cg-launch-chat{display:grid;place-items:center;position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:var(--ink);box-shadow:0 0 0 2px var(--white)}
   .cg-launch-chat svg{width:12px;height:12px}
   .cg.open .cg-launch{display:none}
-  .cg-hello{max-width:calc(100vw - 32px)}
-  .cg-scrim{display:block;position:fixed;inset:0;background:rgba(25,28,29,.4);opacity:0;pointer-events:none;transition:opacity .3s ease-out}
+    .cg-scrim{display:block;position:fixed;inset:0;background:rgba(25,28,29,.4);opacity:0;pointer-events:none;transition:opacity .3s ease-out}
   .cg.open .cg-scrim{opacity:1;pointer-events:auto}
   .cg-panel{position:fixed;left:0;right:0;bottom:0;width:100%;height:calc(100dvh - 24px - env(safe-area-inset-top,0px));border-radius:var(--cg-r) var(--cg-r) 0 0;border:0;transform-origin:bottom center;touch-action:pan-y}
   .cg-panel.in{animation:cg-up .45s var(--cg-ease) both}
@@ -176,6 +160,5 @@ const face = 'brand/jason.webp';
   .cg-compose{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){
-  .cg-hello,.cg-panel.in,.cg-panel.leaving,.cg-msg,.cg-dots i,.cg-badge{animation:none}
-}
+  }
 </style>

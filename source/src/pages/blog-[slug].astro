@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Ph from '../components/Ph.astro';
+import Contact from '../components/Contact.astro';
+import { posts, postHref, fmtDate } from '../data/blog';
+export function getStaticPaths() { return posts.map((p) => ({ params: { slug: p.slug } })); }
+const i = posts.findIndex((x) => x.slug === Astro.params.slug);
+const p = posts[i];
+const more = posts.filter((x) => x.slug !== p.slug).slice(0, 2);
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date, author: { '@type': 'Organization', name: 'Apex Builders' } };
+---
+<Base title={`${p.title} | Apex Builders`} description={p.excerpt} current={postHref(p)}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article class="post">
+    <header class="wrap post-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="blog.html">Blog</a></li><li aria-current="page">{p.topic}</li></ol></nav>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.excerpt}</p>
+      <span class="bl-meta">By Apex Builders <span aria-hidden="true">·</span> <time datetime={p.date}>{fmtDate(p.date)}</time></span>
+    </header>
+    <div class="wrap"><Ph slot={p.cover} class="post-cover" eager alt={p.coverAlt} /></div>
+    <div class="wrap post-body">
+      {p.body.map((b) => (
+        <Fragment>
+          {b.h && <h2>{b.h}</h2>}
+          {b.p && b.p.map((t) => <p>{t}</p>)}
+          {b.list && <ul>{b.list.map((t) => <li>{t}</li>)}</ul>}
+        </Fragment>
+      ))}
+    </div>
+  </article>
+  <aside class="wrap post-more" aria-labelledby="pm-h">
+    <h2 id="pm-h">Keep reading</h2>
+    <div class="pm-grid">{more.map((m) => <a class="bl-card" href={postHref(m)}><Ph slot={m.cover} alt={m.coverAlt} /><div class="bl-info"><span class="bl-meta">{m.topic}</span><h3>{m.title}</h3><span class="link">Read <span class="arr" aria-hidden="true">→</span></span></div></a>)}</div>
+  </aside>
+  <Contact n="" heading="Talk it through with us" />
+</Base>
+<style is:global>
+.post-head{padding-top:calc(72px + clamp(40px,6vw,96px));padding-bottom:clamp(28px,3vw,48px);display:flex;flex-direction:column;gap:20px;max-width:calc(900px + var(--gut) * 2)}
+.post-head h1{font-size:var(--fs-h2);line-height:.92;text-wrap:balance}
+.post-cover{aspect-ratio:21/9}
+.post-body{max-width:calc(720px + var(--gut) * 2);padding-block:clamp(40px,5vw,72px);font-size:1.0625rem;line-height:1.7;color:var(--ink-2)}
+.post-body h2{margin:1.8em 0 .5em;font-size:var(--fs-h3);line-height:1.05;color:var(--ink)}
+.post-body p{margin:0 0 1em;text-wrap:pretty}
+.post-body ul{margin:0 0 1em;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.post-body li{display:flex;gap:12px}
+.post-body li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;background:var(--orange)}
+.post-more{padding-bottom:var(--pad);border-top:1px solid var(--rule);padding-top:clamp(40px,5vw,72px)}
+.post-more h2{font-size:var(--fs-h2-sm);margin-bottom:clamp(24px,3vw,40px)}
+.pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.pm-grid h3{font-size:var(--fs-h3)}
+@media (max-width:760px){ .post-cover{aspect-ratio:4/3} .pm-grid{grid-template-columns:minmax(0,1fr)} }
+</style>
