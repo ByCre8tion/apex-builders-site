@@ -30,6 +30,9 @@ function doPost(e) {
   /* the hidden "website" field is a spam trap: people never fill it, bots do */
   if (d.website) return reply({ ok: true });
 
+  /* newsletter signups from the blog and the footer: one row each in the subscribers sheet, no email alert */
+  if (d.kind === 'newsletter') return reply(subscribe(d));
+
   const lead = tidy(d);
   if (!lead.name || lead.phone.length !== 10) return reply({ ok: false, error: 'missing_fields' });
 
@@ -78,6 +81,9 @@ function tidy(d) {
     phonePretty: phone.length === 10 ? phone.slice(0, 3) + '.' + phone.slice(3, 6) + '.' + phone.slice(6) : phone,
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s(d.email, 120)) ? s(d.email, 120) : '',
     type: s(d.type, 60),
+    budget: s(d.budget, 40),
+    timeline: s(d.timeline, 40),
+    heard: s(d.heard, 60),
     msg: String(d.msg || d.details || '').trim().slice(0, 2000),
     page: s(d.page, 120),
     utm: [s(d.utm_source, 60), s(d.utm_campaign, 60), s(d.lead_source_tag, 60)].filter(String).join(' / '),
@@ -104,6 +110,9 @@ function emailText(lead, first) {
     'Phone: ' + lead.phonePretty,
     lead.email && 'Email: ' + lead.email,
     lead.type && 'Project: ' + lead.type,
+    lead.budget && 'Approximate investment: ' + lead.budget,
+    lead.timeline && 'Timeline: ' + lead.timeline,
+    lead.heard && 'Heard about us: ' + lead.heard,
     lead.msg && '\nAbout the project:\n' + lead.msg,
     '', 'Came in through: ' + lead.source + (lead.page ? ', ' + lead.page + ' page' : ''),
     'Received: ' + lead.when,
@@ -152,12 +161,15 @@ function emailHtml(lead) {
       <tr><td style="padding:48px 32px 8px">
         <div style="font:400 13px/20px ${sans};color:${B.muted}">New inquiry from the website</div>
         <div style="padding-top:12px;font:400 36px/42px ${serif};color:${B.ink}">${e(lead.name)}</div>
-        ${lead.type ? `<div style="padding-top:8px;font:400 16px/24px ${sans};color:${B.muted}">${e(lead.type)}</div>` : ''}
+        ${lead.type || lead.budget ? `<div style="padding-top:8px;font:400 16px/24px ${sans};color:${B.muted}">${e([lead.type, lead.budget].filter(String).join(', '))}</div>` : ''}
       </td></tr>
       <tr><td style="padding:32px 32px 32px">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           ${row('Phone', link('tel:+1' + lead.phone, e(lead.phonePretty)))}
           ${row('Email', lead.email && link('mailto:' + e(lead.email), e(lead.email)))}
+          ${row('Investment', e(lead.budget))}
+          ${row('Timeline', e(lead.timeline))}
+          ${row('Heard from', e(lead.heard))}
           ${row('Came from', e(came))}
           <tr><td colspan="2" style="border-top:1px solid #E4DED6;font-size:0;line-height:0">&nbsp;</td></tr>
         </table>
@@ -190,7 +202,7 @@ function sendText(lead) {
   const quote = lead.msg ? '"' + (lead.msg.length > 160 ? lead.msg.slice(0, 157) + '...' : lead.msg) + '"' : '';
   const body = [
     'APEX BUILDERS | New website lead',
-    [lead.name, lead.phonePretty, lead.type, quote].filter(String).join('\n'),
+    [lead.name, lead.phonePretty, [lead.type, lead.budget, lead.timeline].filter(String).join(', '), quote].filter(String).join('\n'),
     'Tap to call: +1' + lead.phone + '\n' + 'Full details in your email.',
   ].join('\n\n');
   const payload = { To: p.getProperty('TO_PHONE') || CONFIG.toPhone, From: from, Body: body };
@@ -210,8 +222,29 @@ function logRow(lead, result) {
   const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
   if (!id) return;
   const sh = SpreadsheetApp.openById(id).getSheets()[0];
-  if (sh.getLastRow() === 0) sh.appendRow(['Received', 'Name', 'Phone', 'Email', 'Project', 'Details', 'Came in through', 'Page', 'Source', 'Emailed', 'Texted']);
-  sh.appendRow([lead.when, lead.name, lead.phonePretty, lead.email, lead.type, lead.msg, lead.source, lead.page, lead.utm, result.email ? 'Yes' : 'No', result.text ? 'Yes' : 'No']);
+  if (sh.getLastRow() === 0) sh.appendRow(['Received', 'Name', 'Phone', 'Email', 'Project', 'Investment', 'Timeline', 'Heard from', 'Details', 'Came in through', 'Page', 'Source', 'Emailed', 'Texted']);
+  sh.appendRow([lead.when, lead.name, lead.phonePretty, lead.email, lead.type, lead.budget, lead.timeline, lead.heard, lead.msg, lead.source, lead.page, lead.utm, result.email ? 'Yes' : 'No', result.text ? 'Yes' : 'No']);
+}
+
+/* ---------- newsletter ---------- */
+
+/* Adds an email to the "Apex Builders newsletter subscribers" sheet in this account's Google Drive.
+   The sheet is made on the first signup and found again by the ID saved in script properties */
+function subscribe(d) {
+  const email = String(d.email || '').trim().toLowerCase().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'bad_email' };
+  const props = PropertiesService.getScriptProperties();
+  let id = props.getProperty('NEWSLETTER_SHEET_ID'), ss;
+  try { ss = id && SpreadsheetApp.openById(id); } catch (err) { ss = null; }
+  if (!ss) {
+    ss = SpreadsheetApp.create('Apex Builders newsletter subscribers');
+    ss.getSheets()[0].appendRow(['Signed up', 'Email', 'Where', 'Page']);
+    props.setProperty('NEWSLETTER_SHEET_ID', ss.getId());
+  }
+  const sh = ss.getSheets()[0];
+  const found = sh.getLastRow() > 1 && sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().some((r) => String(r[0]).toLowerCase() === email);
+  if (!found) sh.appendRow([Utilities.formatDate(new Date(), CONFIG.timeZone, 'MMM d, yyyy h:mm a'), email, String(d.where || '').slice(0, 40), String(d.page || '').slice(0, 120)]);
+  return { ok: true, already: found };
 }
 
 /* ---------- helpers ---------- */

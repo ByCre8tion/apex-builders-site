@@ -12,7 +12,7 @@ import Areas from './Areas.astro';
       <Label n="" text="Our story" />
       <h2 id="about-h" data-reveal data-edit="about-title">Built the way he was taught</h2>
       <p class="lead" data-reveal data-edit="about-lead">Jason learned the trade at eight years old on his father's and grandfather's jobs in Colorado, where neighbors hired them after seeing the work. Apex still builds so every client feels confident recommending us to their friends, family and neighbors.</p>
-      <blockquote data-reveal><span data-edit="about-quote">I was raised to always give 100% and go above and beyond.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote>
+      <div class="ai-quote" data-reveal><img class="ai-face" src="brand/jason.webp" alt="Jason, owner and founder of Apex Builders" width="104" height="104" loading="lazy" decoding="async" /><blockquote><span data-edit="about-quote">I was raised to always give 100% and go above and beyond.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote></div>
       <details class="story-more" data-reveal>
         <summary class="link">Read Jason's story <span class="arr" aria-hidden="true">→</span></summary>
         <div class="story-more-in">
@@ -21,11 +21,6 @@ import Areas from './Areas.astro';
           <blockquote><span data-edit="ab-quote">We aren’t perfect. How you handle a mistake and make it right is what defines a company.</span><cite data-edit="ab-cite">Jason, owner and founder</cite></blockquote>
         </div>
       </details>
-      <div class="mosaic" data-reveal>
-        <Ph slot="mosaic-crew" alt="The Apex crew" label="Apex crew group photo" />
-        <Ph slot="mosaic-detail" alt="" label="Finish carpentry close up" />
-        <Ph slot="mosaic-team" alt="The Apex team together" label="Team get together" />
-      </div>
     </div>
   </div>
   <Why />

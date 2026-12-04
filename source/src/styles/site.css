@@ -219,13 +219,14 @@ html:not(.editing) .pr-story:not(:has(p:not(.blank))){display:none}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .field label{font-size:0.875rem;font-weight:500;color:var(--ink-2)}
-.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--white);border:1px solid var(--rule-strong);border-radius:var(--r-btn);padding:13px 14px;width:100%;transition:border-color .25s ease-out}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--white);border:1px solid var(--rule-strong);border-radius:var(--r-btn);padding:13px 14px;width:100%;transition:border-color .2s ease-out,box-shadow .2s ease-out}
 .field textarea{resize:vertical}
 /* one chevron for every select, drawn in the muted ink of the theme, instead of each browser's own arrow */
 .field select{-webkit-appearance:none;appearance:none;padding-right:42px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px;cursor:pointer}
 @media (hover:hover){ .field input:hover,.field select:hover,.field textarea:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent)} }
 .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:1}
-.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--ink)}
+/* focus: the box firms up to ink and an orange rule runs along its base, like a line snapped on a slab. No glow, no halo */
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:none;border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--orange);background-color:var(--white)}
 .field input[aria-invalid="true"]{border-color:var(--err)}
 .field .err{font-size:0.8125rem;color:var(--err)}
 .field .err:empty{display:none}
@@ -357,3 +358,14 @@ html{background:var(--night)}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:.8125rem;font-weight:500;letter-spacing:.04em;color:var(--muted)}
 .crumbs li+li::before{content:"/";margin-right:6px;color:var(--rule-strong)}
 .crumbs a{text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
+
+/* Jason's face beside his quote: phones only, where it stands in for the big portrait (home and About) */
+.ai-face{display:none}
+@media (max-width:640px){
+  .founder .portrait{display:none}
+  .ai-quote{display:flex;align-items:center;gap:16px}
+  .ai-face{display:block;flex:none;width:104px;height:104px;object-fit:cover;border-radius:var(--r-photo,4px);background:var(--stone)}
+  .ai-quote blockquote{padding-left:14px;font-size:1.25rem;line-height:1.2;max-width:none}
+  .ai-quote cite{margin-top:8px;font-size:0.75rem}
+}
+

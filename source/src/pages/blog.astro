@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Ph from '../components/Ph.astro';
 import Contact from '../components/Contact.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { posts, postHref, fmtDate } from '../data/blog';
 const [lead, ...rest] = posts;
 ---
@@ -20,6 +21,8 @@ const [lead, ...rest] = posts;
       </a>
     ))}
   </section>
+  <section class="wrap blog-nl" aria-label="Newsletter"><Newsletter where="blog" /></section>
   <Contact n="" />
 </Base>
+<style is:global>.blog-nl{padding-block:clamp(40px,5vw,72px);margin-bottom:var(--pad);border-block:1px solid var(--rule)}</style>
 

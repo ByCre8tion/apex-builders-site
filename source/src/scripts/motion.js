@@ -47,9 +47,6 @@ export function initMotion() {
 
   /* the hero copy stays solid as you scroll away from it: no fade */
 
-  /* Scroll progress: a hairline of orange across the top that fills as you read */
-  const bar = document.createElement('div'); bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
-  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
   /* Section heads: the label slides in, the title rises out of a mask, the rest follows */
   $$('.head[data-reveal], .head-row[data-reveal]').forEach((h) => {
@@ -165,11 +162,11 @@ export function initMotion() {
     });
   }
 
-  /* 2016 counter */
+  /* Counters (18 cities, 100+ miles): count up from zero once the number scrolls into view, slow enough to watch */
   $$('[data-count]').forEach((el) => {
     const to = +el.dataset.count, from = +el.dataset.from || 0, o = { v: from };
     el.textContent = from;
-    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.2, ease: 'expo.out', onUpdate: () => (el.textContent = Math.round(o.v)) }) });
+    ScrollTrigger.create({ trigger: el, start: 'top 80%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 2, delay: 0.35, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(o.v)) }) });
   });
 
   /* The house builds as you scroll: the drawing turns into framing, then into the finished house */

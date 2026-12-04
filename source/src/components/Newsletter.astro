@@ -1,0 +1,44 @@
+---
+/* Newsletter signup. The email goes to the "Email Flow" script on Jason's Google account, which adds it to the
+   "Apex Builders newsletter subscribers" sheet in his Drive. tone="dark" sits inside the black footer */
+import { leadEndpoint } from '../data/leads';
+interface Props { tone?: 'light' | 'dark'; where: string; }
+const { tone = 'light', where } = Astro.props;
+const id = `nl-${where}`;
+---
+<form class:list={['nl', `nl-${tone}`]} data-newsletter data-where={where} data-endpoint={leadEndpoint} novalidate>
+  <div class="nl-copy">
+    <h2 class="nl-h" data-edit={`${id}-h`}>Job site notes, straight to your inbox</h2>
+    <p class="nl-p" data-edit={`${id}-p`}>What a remodel really costs in the Valley, how long a custom home takes, and the questions to ask before you hire anyone. Written by the people swinging the hammers.</p>
+  </div>
+  <div class="nl-row">
+    <label class="sr-only" for={`${id}-e`}>Email address</label>
+    <input id={`${id}-e`} name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required />
+    <!-- spam trap: people never fill it, bots do -->
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn btn-primary" type="submit">Subscribe</button>
+  </div>
+  <p class="nl-note" role="status">No spam. Ask to be taken off the list anytime.</p>
+</form>
+<style is:global>
+.nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,4vw,64px);align-items:end}
+.nl-h{margin:0;font-size:var(--fs-h3);line-height:1.05}
+.nl-p{margin:12px 0 0;max-width:46ch;color:var(--ink-2)}
+.nl-row{display:flex;gap:8px}
+.nl-row input[type=email]{flex:1;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--white);border:1px solid var(--rule-strong);border-radius:var(--r-btn);padding:13px 14px;transition:border-color .2s ease-out,box-shadow .2s ease-out}
+.nl-row input[type=email]:focus-visible{outline:none;border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--orange)}
+.nl-row .btn{flex:none}
+.nl .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nl-note{grid-column:2;margin:0;font-size:0.8125rem;color:var(--muted)}
+.nl.is-done .nl-row{display:none}
+.nl.is-done .nl-note{font-size:1rem;color:var(--ink)}
+.nl-dark .nl-h{color:var(--plaster);font-size:clamp(1.5rem,2.2vw,2rem)}
+.nl-dark .nl-p{color:#A9ADAE;font-size:0.9375rem}
+.nl-dark .nl-row input[type=email]{background:rgba(245,238,233,.06);border-color:rgba(245,238,233,.22);color:var(--plaster)}
+.nl-dark .nl-row input[type=email]::placeholder{color:#8B8F90}
+.nl-dark .nl-row input[type=email]:focus-visible{border-color:var(--plaster)}
+.nl-dark .nl-note{color:#8B8F90}
+.nl-dark.is-done .nl-note{color:var(--plaster)}
+@media (max-width:760px){ .nl{grid-template-columns:minmax(0,1fr)} .nl-note{grid-column:1} }
+@media (max-width:420px){ .nl-row{flex-direction:column} .nl-row .btn{width:100%} }
+</style>

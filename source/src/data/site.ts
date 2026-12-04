@@ -63,8 +63,13 @@ export const faq = [
 
 export const cities = ['Paradise Valley', 'Scottsdale', 'Phoenix', 'Chandler', 'Gilbert', 'Queen Creek', 'Tempe', 'Mesa', 'Fountain Hills', 'Cave Creek', 'Anthem', 'Glendale', 'Surprise', 'Goodyear', 'Avondale', 'San Tan Valley', 'Gold Canyon', 'Rio Verde'];
 
-export const projectTypes = ['Custom home', 'Kitchen remodel', 'Bathroom remodel', 'Addition', 'Whole home remodel', 'Commercial or TI'];
-export const budgets = ['Under $50,000', '$50,000 to $100,000', '$100,000 to $250,000', '$250,000 to $500,000', '$500,000 to $1,000,000', 'Over $1,000,000', 'Not sure yet'];
+/* quote form choices. Project types follow the services Jason listed in onboarding. Investment ranges were set against
+   2026 Valley pricing: baths and kitchens land under $75K, whole home remodels and additions run $75K to $500K, and
+   custom homes in Scottsdale and Paradise Valley commonly pass $1M */
+export const projectTypes = ['Custom home', 'Whole home remodel', 'Kitchen remodel', 'Bathroom remodel', 'Addition', 'Design build, plans through construction', 'Commercial TI', 'Commercial renovation', 'Something else'];
+export const budgets = ['Under $75K', '$75K to $250K', '$250K to $1M', '$1M and up', 'Not sure yet'];
+export const timelines = ['Ready now', 'In 1 to 3 months', 'Just planning'];
+export const heardFrom = ['Google search', 'Instagram, Facebook or TikTok', 'ChatGPT or another AI tool', 'A friend or family member', 'A contractor, designer or realtor', 'Saw a job site or truck', 'Something else'];
 export const sources = ['Google search', 'Google Maps', 'ChatGPT or another AI assistant', 'Instagram', 'Facebook', 'Referred by a friend or family member', 'Referred by a contractor, designer or realtor', 'Saw a job site or truck', 'Other'];
 
 export const faqGroups = [

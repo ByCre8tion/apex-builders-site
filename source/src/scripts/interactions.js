@@ -174,6 +174,21 @@ export function initInteractions() {
     f.addEventListener('input', (e) => { if (!e.inputType || !e.inputType.startsWith('delete')) { const atEnd = f.selectionStart === f.value.length; f.value = phoneFmt(f.value); if (atEnd) f.setSelectionRange(f.value.length, f.value.length); } });
     f.addEventListener('blur', () => { f.value = phoneFmt(f.value); });
   });
+  /* Newsletter signups (blog page and footer): one email, sent to the subscribers sheet */
+  $$('form[data-newsletter]').forEach((f) => f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = $('input[type="email"]', f), note = $('.nl-note', f), btn = $('button', f);
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Enter an email like you@example.com'; input.focus(); return; }
+    if ($('.hp', f).value) { f.classList.add('is-done'); note.textContent = 'You are on the list.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'newsletter', email, where: f.dataset.where, page: document.title.split('|')[0].trim() }) });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || out.ok === false) throw new Error('send');
+      f.classList.add('is-done'); note.textContent = 'You are on the list. The next job site note comes to ' + email + '.';
+    } catch (err) { btn.disabled = false; btn.textContent = 'Subscribe'; note.textContent = 'That did not go through. Try again in a minute.'; }
+  }));
   const params = new URLSearchParams(location.search);
   ['utm_source', 'utm_campaign'].forEach((k) => { const v = params.get(k); $$(`form [name="${k}"]`).forEach((f) => { if (v) f.value = v; }); });
 

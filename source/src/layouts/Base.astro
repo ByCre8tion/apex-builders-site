@@ -18,10 +18,9 @@ const site = 'https://bycre8tion.github.io/apex-builders-site/';
   <meta name="description" content={description} />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#FFFFFF" />
-  <meta name="color-scheme" content="light dark" />
-  <!-- the site follows the visitor's device: dark when their phone or computer is set to dark, light otherwise, and it
-       switches live if they change it. Applied before the first paint so there is no flash -->
-  <script is:inline>(function(d){var q=matchMedia('(prefers-color-scheme: dark)');function set(){var dark=q.matches;if(dark)d.dataset.theme='dark';else delete d.dataset.theme;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#111314':'#FFFFFF'}set();try{localStorage.removeItem('apex-theme')}catch(e){}if(q.addEventListener)q.addEventListener('change',set);else if(q.addListener)q.addListener(set)})(document.documentElement)</script>
+  <meta name="color-scheme" content="light" />
+  <!-- the site is always light, whatever the device is set to; any old saved theme is cleared -->
+  <script is:inline>try{localStorage.removeItem('apex-theme')}catch(e){}</script>
   <script is:inline>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion')},4000)})(document.documentElement)</script>
   <link rel="icon" type="image/png" href="brand/favicon-32.png" />
   <link rel="apple-touch-icon" href="brand/favicon-180.png" />

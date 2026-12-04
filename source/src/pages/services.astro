@@ -1,4 +1,6 @@
 ---
+/* a short label above each service, so the four read as different kinds of work */
+const kind: Record<string, string> = { 'custom-homes': 'New construction', renovations: 'Remodels and additions', 'design-build': 'Plans through build', commercial: 'Business spaces' };
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Ph from '../components/Ph.astro';
@@ -20,7 +22,7 @@ const pad = (i: number) => String(i).padStart(2, '0');
       <section class:list={['sd', { flip: i % 2 === 1 }]} id={s.slug} aria-labelledby={`sd-${s.slug}`} data-svc={s.slug}>
         <Ph slot={s.slot} class="sd-ph" parallax alt={s.alt} label={s.alt} spec="4:5" />
         <div class="sd-copy">
-          <div class="sd-top" data-reveal><span class="sd-ic" set:html={ic[s.slug]} /><span class="label"><b>{pad(i + 1)}</b>Service</span></div>
+          <div class="sd-top" data-reveal><span class="sd-ic" set:html={ic[s.slug]} /><span class="label">{kind[s.slug]}</span></div>
           <h2 id={`sd-${s.slug}`} data-reveal data-edit={`svc-${i}-t`}>{s.title}</h2>
           <p class="sd-lead" data-reveal data-edit={`svc-${i}-text`}>{s.text}</p>
           <div class="sd-inc-w" data-reveal>

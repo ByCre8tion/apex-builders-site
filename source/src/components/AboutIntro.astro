@@ -22,12 +22,4 @@ import Label from './Label.astro';
 .about-intro .portrait{min-height:520px}
 @media (max-width:900px){ .about-intro .portrait{min-height:0} }
 @media (max-width:640px){ .ai-cta .btn{width:100%} }
-.ai-face{display:none}
-@media (max-width:640px){
-  .about-intro .portrait{display:none}
-  .ai-quote{display:flex;align-items:center;gap:16px}
-  .ai-face{display:block;flex:none;width:104px;height:104px;object-fit:cover;border-radius:var(--r-photo,4px);background:var(--stone)}
-  .ai-quote blockquote{padding-left:14px;font-size:1.25rem;line-height:1.2;max-width:none}
-  .ai-quote cite{margin-top:8px;font-size:0.75rem}
-}
 </style>

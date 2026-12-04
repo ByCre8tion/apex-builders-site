@@ -2,7 +2,7 @@
 import { icons } from '../data/icons';
 import Label from './Label.astro';
 import Drawing from './Drawing.astro';
-import { contact, projectTypes } from '../data/site';
+import { contact, projectTypes, budgets, timelines, heardFrom } from '../data/site';
 import { leadEndpoint } from '../data/leads';
 const { n = '08', heading = 'Start with a site walk' } = Astro.props as { n?: string; heading?: string };
 ---
@@ -42,8 +42,13 @@ const { n = '08', heading = 'Start with a site walk' } = Astro.props as { n?: st
         </div>
         <div class="row2">
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" /></div>
-          <div class="field"><label for="f-type">Project type</label><select id="f-type" name="type">{projectTypes.map((t) => <option>{t}</option>)}</select></div>
+          <div class="field"><label for="f-type">Project type</label><select id="f-type" name="type"><option value="">Choose one</option>{projectTypes.map((t) => <option>{t}</option>)}</select></div>
         </div>
+        <div class="row2">
+          <div class="field"><label for="f-budget">Approximate investment</label><select id="f-budget" name="budget"><option value="">Choose one</option>{budgets.map((t) => <option>{t}</option>)}</select></div>
+          <div class="field"><label for="f-time">Timeline</label><select id="f-time" name="timeline"><option value="">Choose one</option>{timelines.map((t) => <option>{t}</option>)}</select></div>
+        </div>
+        <div class="field"><label for="f-heard">How did you hear about us?</label><select id="f-heard" name="heard"><option value="">Choose one</option>{heardFrom.map((t) => <option>{t}</option>)}</select></div>
         <div class="field"><label for="f-msg">Tell us about it</label><textarea id="f-msg" name="msg" rows="3" placeholder="Rooms, goals, timing"></textarea></div>
         <!-- spam trap: people never see or fill this field, bots do; a filled form is dropped quietly instead of showing a captcha -->
         <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off" /></div>

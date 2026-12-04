@@ -52,25 +52,7 @@ const nudge = (c: string) => (c === 'Goodyear' ? 14 : c === 'Avondale' ? -6 : c 
       <div class="areas-title" data-reveal><span class="label">Where we build</span><h3 id="areas-h" data-edit="areas-title">Building across the Valley</h3></div>
       <div class="areas-stats" data-reveal>
         <p><b><span data-count="18" data-from="0">18</span></b><span data-edit="areas-s1">cities across the Valley</span></p>
-        <p><b><span data-count="100" data-from="40">100</span><i>+</i></b><span data-edit="areas-s2">miles we travel for the right project</span></p>
-      </div>
-      <div class="areas-list" data-reveal>
-        {areaRegions.map((r) => (
-          <div class="ar-group">
-            <h4>{r.title}</h4>
-            <ul>{r.cities.map((c) => <li><a href={areaHref(c)}>{c}<span class="arr" aria-hidden="true">→</span></a></li>)}</ul>
-          </div>
-        ))}
-        <a class="link" href="service-areas.html">All service areas <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-      <div class="areas-plain" data-reveal>
-        {areaRegions.map((r) => (
-          <div class="ap-group"><h4>{r.title}</h4><p>{joinAnd(r.cities)}</p></div>
-        ))}
-        <div class="ap-cta">
-          <p><b data-edit="areas-cta-t">Have a project?</b><span data-edit="areas-cta-p">Tell us what you are planning and we will call you to set up a site walk.</span></p>
-          <a class="btn btn-primary" href="#contact" data-sec="contact">Get a quote <span class="arr" aria-hidden="true">→</span></a>
-        </div>
+        <p><b><span data-count="100" data-from="0">100</span><i>+</i></b><span data-edit="areas-s2">miles we travel for the right project</span></p>
       </div>
     </div>
     <figure class="areas-map" id="areasMap" data-reveal>
