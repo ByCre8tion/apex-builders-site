@@ -90,8 +90,8 @@ export const galleryCats = ['Kitchens', 'Bathrooms', 'Living spaces', 'Storage a
 /* the five tiles on the home page. Each opens the full gallery on its room */
 export const galleryCovers = [
   { slot: 'cover-kitchens', cat: 'Kitchens', label: 'Kitchen and island' },
-  { slot: 'cover-exteriors', cat: 'Exteriors', label: 'Stucco exterior and folding doors' },
-  { slot: 'cover-bathrooms', cat: 'Bathrooms', label: 'Primary bathroom' },
+  { slot: 'cover-exteriors', cat: 'Exteriors', label: 'Excavator moving earth on a build site' },
+  { slot: 'cover-bathrooms', cat: 'Bathrooms', label: 'Powder room with a stone sink and white oak vanity' },
   { slot: 'cover-living', cat: 'Living spaces', label: 'Fireplace and built ins' },
   { slot: 'cover-commercial', cat: 'Commercial', label: 'Spa salon interior' },
 ];

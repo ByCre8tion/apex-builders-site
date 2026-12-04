@@ -37,7 +37,6 @@ import Drawing from './Drawing.astro';
     </div>
 
     <!-- The build: as it scrolls through, the drawing becomes the frame, then the finished home -->
-    <div class="wb-track" id="whyTrack">
     <div class="why-build card-g" id="whyBuild" data-stage="0" data-reveal>
       <div class="build" id="whyHouse" aria-hidden="true">
         <img class="b-frame" src="bg/house-3-frame.webp" alt="" loading="lazy" decoding="async" width="2000" height="1059" />
@@ -53,7 +52,6 @@ import Drawing from './Drawing.astro';
           <li><span class="wb-n">03</span><div><h4 data-edit="wb-3-t">Finish and walkthrough</h4><p data-edit="wb-3-p">Updates come without you chasing them. At the end we walk it together and close out every punch list item. The job is done when you are proud of it, not when the crew leaves.</p></div></li>
         </ol>
       </div>
-    </div>
     </div>
   </div>
 </div>
@@ -118,30 +116,19 @@ import Drawing from './Drawing.astro';
   .bt-m{min-height:0;aspect-ratio:4/3}
   .why-build{grid-template-columns:minmax(0,1fr)}
 }
-/* phones: no stack of boxes. The three promises read as one numbered list on the page, the year is one line,
-   the photo stays on desktop, and the site walk is a single orange bar to tap */
+/* phones: no stack of boxes. The three promises read as one numbered list on the page, then the site walk as one
+   orange bar to tap. The year card and the photo stay on desktop */
 @media (max-width:640px){
-  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "d" "b" "e";gap:0}
+  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "d" "e";gap:0}
   .bt-m{display:none}
   .bt,.bt-a{min-height:0;background:none;color:var(--ink);border-radius:0;padding:20px 0;gap:8px;border-top:1px solid var(--rule)}
   [data-theme="dark"] .bt-a{box-shadow:none}
   .bt-a .bt-n{color:var(--ember)}
   .bt h4,.bt-a h4{font-size:1.5rem;line-height:1;max-width:none}
   .bt p,.bt-a p{margin:0;padding:0;border:0;color:var(--ink-2);font-size:.9375rem;max-width:none}
-  .bt-b{flex-direction:row;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .bt-b .bt-num{font-size:3rem;order:-1}
-  .bt-b p{display:none}
+  .bt-b{display:none}
   .bt-e{margin-top:8px;padding:18px 20px;border:0;border-radius:var(--r-btn);background:var(--orange);color:var(--night);flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
   .bt-e h4{font-size:1.125rem;max-width:none}
   .bt-e .bt-foot{margin:0;padding:0;border:0;white-space:nowrap}
 }
-/* phones and tablets: the house card holds still under the nav while you scroll past it, so the drawing,
-   the frame and the finished home each get their own stretch of scrolling instead of flashing by */
-@media (max-width:900px){
-  .motion .wb-track{height:260svh}
-  .motion .wb-track .why-build{position:sticky;top:calc(84px + env(safe-area-inset-top,0px))}
-  .why-build{padding:20px;gap:20px}
-  .wb-stages p{font-size:.9375rem;line-height:1.55}
-}
-@media (prefers-reduced-motion: reduce){ .motion .wb-track{height:auto} .motion .wb-track .why-build{position:relative;top:auto} }
 </style>

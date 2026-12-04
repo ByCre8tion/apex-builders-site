@@ -76,7 +76,7 @@ Nothing else is rounded. Nested surfaces keep the same 4px unless the inset is u
 
 8px base. Section padding clamp(96px, 12vw, 176px) top and bottom. Max content width 1440px with a side gutter of clamp(16px, 3.2vw, 44px). Grids use CSS grid with `minmax(0, 1fr)` tracks. Every section starts with a numbered label (`01 Services`) above its title. Parts inside a section (Why Apex, How a build goes, Where we build) use the label without a number.
 
-Breakpoints: 1100px (tablet landscape: three column footer, project caption in two rows), 900px (tablet portrait: single column layouts; project cards still stack, sticking under the nav; service cards turn light and show only number, title and link; the house build card sticks inside a tall track so it builds slowly), 640px (phone: services swipe sideways, Why Apex becomes one numbered list with an orange site walk bar, the city map labels only the cities with room).
+Breakpoints: 1100px (tablet landscape: three column footer, project caption in two rows), 900px (tablet portrait: single column layouts; project cards still stack, sticking under the nav; service cards turn light and show only number, title and link; the house build card scrolls with the page), 640px (phone: all four services as a short list with a square photo, Why Apex becomes the three numbered promises and an orange site walk bar, the city map labels only the cities with room).
 
 ## Page
 

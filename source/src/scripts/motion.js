@@ -81,7 +81,7 @@ export function initMotion() {
      that straightens as it lands, its photo settling inside, then its words come up */
   const strips = $$('#strips .strip');
   if (strips.length) {
-    /* phones: the cards sit in a sideways row, so they slide in from the right one after another instead */
+    /* phones: the services are a short list, so each row slides in from the right one after another instead */
     const row = matchMedia('(max-width: 640px)').matches;
     strips.forEach((st) => {
       if (row) gsap.set(st, { x: 64, autoAlpha: 0 });
@@ -208,13 +208,7 @@ export function initMotion() {
       whyBuild.style.setProperty('--k3', clamp01((b - 0.5) / 0.5).toFixed(3));
     };
     const g = houseGrow($('#whyHouse'), whyBuild, swap);
-    /* phones and tablets: the card is sticky inside a tall track (see Why.astro), so the build runs across the whole track,
-       starting once the card has settled under the nav: drawing first, then the frame, then the finished home */
-    if (matchMedia('(max-width: 900px)').matches && $('#whyTrack')) {
-      ScrollTrigger.create({ trigger: '#whyTrack', start: () => `top ${parseFloat(getComputedStyle(whyBuild).top) || 84}px`, end: 'bottom bottom', scrub: 0.4, onUpdate: (self) => g(self.progress) });
-    } else {
-      ScrollTrigger.create({ trigger: whyBuild, start: 'top 85%', end: 'bottom 60%', scrub: 0.6, onUpdate: (self) => g(self.progress) });
-    }
+    ScrollTrigger.create({ trigger: whyBuild, start: 'top 85%', end: 'bottom 60%', scrub: 0.6, onUpdate: (self) => g(self.progress) });
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());

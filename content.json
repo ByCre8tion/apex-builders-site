@@ -364,14 +364,14 @@
   "cover-exteriors": {
    "kind": "image",
    "slot": "cover-exteriors",
-   "file": "media/dd411c295b9329448fb1650f3b5d2355-v2.webp",
-   "id": "dd411c295b9329448fb1650f3b5d2355"
+   "file": "media/fef16d748f52486d4c1a06b3fa1ae73d-v2.webp",
+   "id": "fef16d748f52486d4c1a06b3fa1ae73d"
   },
   "cover-bathrooms": {
    "kind": "image",
    "slot": "cover-bathrooms",
-   "file": "media/0f32c567d3394d5cf6acffe47a54dc8a-v2.webp",
-   "id": "0f32c567d3394d5cf6acffe47a54dc8a"
+   "file": "media/a351a09f941cbe3a04aa8854c08d5104-v2.webp",
+   "id": "a351a09f941cbe3a04aa8854c08d5104"
   },
   "cover-living": {
    "kind": "image",
