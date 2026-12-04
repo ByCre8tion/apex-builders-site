@@ -6,7 +6,7 @@ import Contact from '../components/Contact.astro';
 import { allProjects } from '../data/site';
 ---
 <Base title="Projects | Apex Builders, Phoenix Valley" description="Custom homes, remodels and commercial builds by Apex Builders across the Phoenix Valley." current="projects.html">
-  <PageHead label="Projects" title="Our projects" lead="Homes, remodels and commercial spaces we have designed and built across the Valley." />
+  <PageHead label="Projects" title="Our work, up close" lead="Real homes and businesses we have built across the Valley. Look closely. The details are the point." />
   <section class="wrap proj-list" aria-label="All projects">
     {allProjects.map((p, i) => (
       <a class="pl-card" href={`project-${p.slug}.html`} data-reveal>

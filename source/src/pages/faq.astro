@@ -9,7 +9,7 @@ let n = 0;
 ---
 <Base title="Questions | Apex Builders, Phoenix Valley" description="Answers about pricing, schedules, permits, commercial tenant improvements and working with Apex Builders." current="faq.html">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <PageHead label="FAQ" title="Questions, answered" lead="For homeowners and for business owners, developers and property managers. Pick the one that fits you.">
+  <PageHead label="FAQ" title="Questions, answered" lead="The questions people ask before they trust a builder with their home or their business. Straight answers, no sales pitch. Pick the one that fits you.">
     <div class="filters faq-filters" role="group" aria-label="Show questions for">
       <button type="button" data-aud="all" aria-pressed="true">All</button>
       {faqAudiences.map((a) => <button type="button" data-aud={a} aria-pressed="false">{a === 'Residential' ? 'Homes' : a}</button>)}

@@ -15,13 +15,13 @@ export const posts: Post[] = [
   {
     slug: 'lowest-bid',
     title: 'Why the lowest bid is rarely the best deal',
-    excerpt: 'A cheap estimate can look like savings on paper. Here is what it often leaves out, and what to compare instead.',
+    excerpt: 'That low number can cost you more than the high one. What cheap bids leave out, and the five things to compare instead.',
     date: '2026-12-04',
     topic: 'Hiring a builder',
     cover: 'blog-lowest-bid',
     coverAlt: 'Range wall with a stone hood in a finished Apex kitchen',
     body: [
-      { p: ['Most people collect three estimates and lean toward the lowest one. It feels like the careful choice. In our experience it is one of the most expensive mistakes a homeowner can make.'] },
+      { p: ['You got three bids. One is a lot lower than the others, and it is tempting. Before you sign anything, read this. In our experience the lowest bid is one of the most expensive mistakes a homeowner can make.'] },
       { h: 'What a low bid can leave out', p: ['An unusually low number usually means something is missing. It can be costs the contractor overlooked, cheaper materials, less experienced labor or steps that get skipped to finish faster. Those gaps tend to come back later as change orders or as repairs.'] },
       { h: 'The work you cannot see matters most', p: ['Some of the most important work in a house sits behind walls, under floors and above ceilings: structure, waterproofing, electrical and plumbing. A project can look beautiful on the surface and still have serious problems underneath. Cutting corners there is never harmless, because those details decide how well the house performs over time.'] },
       { h: 'What to compare instead', list: [
@@ -37,13 +37,13 @@ export const posts: Post[] = [
   {
     slug: 'construction-myths',
     title: 'Construction myths that cost homeowners money',
-    excerpt: 'Permits are red tape, the estimate is the final price, separate trades save money. Six beliefs we hear often, and what is actually true.',
+    excerpt: 'Six things homeowners believe about building and remodeling that quietly cost them money, and what is actually true.',
     date: '2026-12-04',
     topic: 'Planning',
     cover: 'blog-myths',
     coverAlt: 'Living room with a fireplace and built ins',
     body: [
-      { p: ['Every builder hears the same assumptions from people planning a project. Most of them sound sensible, and a few of them end up costing real money. Here are the ones we correct most often.'] },
+      { p: ['Most of these sound sensible. That is exactly what makes them expensive. Here are the beliefs we correct most often on site walks across the Valley.'] },
       { h: 'The original estimate is always the final price', p: ['Hidden conditions, material selections, design changes and issues nobody could see before demolition can all affect the final cost. A good builder tells you about those possibilities up front, so nothing shows up as a surprise.'] },
       { h: 'Projects always take twice as long as promised', p: ['Delays can happen. Proper planning, scheduling, communication and project management make a big difference in keeping a project on track, and when something does slip you should hear it from your builder first, with a plan.'] },
       { h: 'More expensive materials always mean better quality', p: ['Price alone does not decide performance. The right material depends on where it goes, how durable it needs to be, how much upkeep it asks for, the Arizona climate and its long term value.'] },
@@ -55,13 +55,13 @@ export const posts: Post[] = [
   {
     slug: 'plan-before-you-build',
     title: 'Plan before you build: four mistakes to avoid',
-    excerpt: 'Most project stress starts before the first day on site. The four planning mistakes we see most, and how to avoid them.',
+    excerpt: 'Most project stress is locked in before the first day on site. The four planning mistakes we see most, and how to dodge every one.',
     date: '2026-12-04',
     topic: 'Planning',
     cover: 'blog-plan',
     coverAlt: 'White oak kitchen and island',
     body: [
-      { p: ['The smoothest projects are decided before construction starts. Most of the stress people describe about building or remodeling comes from four mistakes made early.'] },
+      { p: ['Ask anyone who lived through a bad remodel when it went wrong. Usually it was before construction even started. These are the four early mistakes we see most, and they are all avoidable.'] },
       { h: '1. Choosing a builder on price alone', p: ['The cheapest estimate is not always the best value. Low bids can leave out important details, use lower quality materials or lead to unexpected costs. Quality work and transparency are worth paying for.'] },
       { h: '2. Starting without a clear plan', p: ['Beginning without finished plans, selections, a budget and clear expectations leads to costly changes and delays. Preparation is one of the most important parts of a successful project.'] },
       { h: '3. Not setting a realistic budget', p: ['Many people underestimate the true cost of construction or forget to allow for conditions nobody can see yet. Honest budgeting, with room for the unexpected, prevents a lot of unnecessary stress.'] },
@@ -72,7 +72,7 @@ export const posts: Post[] = [
   {
     slug: 'how-a-project-goes',
     title: 'How a project goes, from the first call to the final walkthrough',
-    excerpt: 'Six steps, one point of contact, and what happens at each stage of an Apex build.',
+    excerpt: 'Do not know where to start? Start here. The six steps of every Apex build, and who you talk to at each one.',
     date: '2026-12-04',
     topic: 'Working with Apex',
     cover: 'svc-design',

@@ -13,10 +13,11 @@ const { n = '08', heading = 'Start with a site walk' } = Astro.props as { n?: st
       <div class="contact-copy">
         <Label n={n} text="Contact" />
         <h2 id="contact-h" data-reveal data-edit="contact-title">{heading}</h2>
+        <p class="ct-lead" data-reveal data-edit="contact-lead">Tell us what you are planning. We call you back, walk the site with you and give you a written number you can plan around. No pressure, no guessing.</p>
         <ul class="ct-list" data-reveal>
           <li><a class="ct-row ct-main" href={`tel:${contact.tel}`}>
             <span class="ct-ic" aria-hidden="true"><Fragment set:html={icons.call} /></span>
-            <span class="ct-txt"><small data-edit="ct-phone-k">Call or text Jason, 24/7</small><b>{contact.phone}</b></span>
+            <span class="ct-txt"><small data-edit="ct-phone-k">Call or text Jason</small><b>{contact.phone}</b></span>
             <span class="ct-go" aria-hidden="true">→</span>
           </a></li>
           <li><a class="ct-row" href={`mailto:${contact.email}`}>

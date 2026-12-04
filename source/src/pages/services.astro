@@ -16,7 +16,7 @@ const steps = (how ? how.body : []).filter((b) => b.h && /^\d+\.\s/.test(b.h)).m
 const pad = (i: number) => String(i).padStart(2, '0');
 ---
 <Base title="Services | Apex Builders, Phoenix Valley" description="Custom home building, custom renovations, design build and commercial tenant improvements across the Phoenix Valley." current="services.html">
-  <PageHead label="Services" title="What we build" lead="One team from first sketch to final walkthrough, whether it is a new home, a full remodel or a commercial space." />
+  <PageHead label="Services" title="What we build" lead="A new home, a full remodel or a commercial space. Either way you get one team, one written price and one person to call, from the first sketch to the final walkthrough." />
   <div class="wrap sd-list">
     {services.map((s, i) => (
       <section class:list={['sd', { flip: i % 2 === 1 }]} id={s.slug} aria-labelledby={`sd-${s.slug}`} data-svc={s.slug}>

@@ -369,3 +369,5 @@ html{background:var(--night)}
   .ai-quote cite{margin-top:8px;font-size:0.75rem}
 }
 
+
+.ct-lead{margin:-8px 0 0;max-width:44ch;font-size:1.0625rem;line-height:1.55;color:var(--ink-2)}

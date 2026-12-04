@@ -30,10 +30,10 @@ export const footerCompany = [
 ];
 
 export const services = [
-  { slug: 'custom-homes', short: 'Your home from the empty lot to the final walkthrough, plans and permits included.', slot: 'svc-custom', title: 'Custom home building', includes: ['Lot review, plans and permits', 'Selections for every room', 'Full construction management', 'Updates the whole way and a final walkthrough'], text: 'Your vision, built from the ground up. What goes behind the walls gets the same care as the finishes you see, so the house performs as well as it looks.', link: 'Plan your custom home', href: '#contact', alt: 'Stone fireplace between dark built in shelves with brass hardware' },
-  { slug: 'renovations', short: 'Kitchens, baths, additions and whole home remodels.', slot: 'svc-reno', title: 'Custom renovations', includes: ['Kitchens and bathrooms', 'Additions and whole home remodels', 'Structural, electrical and plumbing changes', 'A schedule you can plan around'], text: 'Kitchens, baths, additions and whole home remodels for a home that no longer fits the way you live. Done once, done properly.', link: 'Start a remodel', href: '#contact', alt: 'Apex crew member on a ladder working on a ceiling in a home being remodeled' },
-  { slug: 'design-build', short: 'One team and one contract, from plans to keys.', slot: 'svc-design', title: 'Design build', includes: ['Design and construction under one contract', 'One point of contact from plans to keys', 'Budget checked against the design as it develops', 'Subs and crew walk the job before pricing is locked'], text: 'One team from plans to keys. Design, budget and schedule are settled before work starts, and one person answers for all of it.', link: 'Talk through your plans', href: '#contact', alt: 'Kitchen design sketch taped inside a new plywood cabinet drawer' },
-  { slug: 'commercial', short: 'Tenant improvements and build outs for your business.', slot: 'svc-commercial', title: 'Commercial and TI', includes: ['Tenant improvements and build outs', 'Retail, office and service spaces', 'Work scheduled around your business', 'Coordination with landlords and property managers'], text: 'Tenant improvements and commercial renovations for business owners, developers and property managers. Functional, good looking spaces on a schedule you can plan around.', link: 'Discuss your space', href: '#contact', alt: 'Apex Builders design build remodel sign on a job site' },
+  { slug: 'custom-homes', short: 'Your home from the empty lot to the final walkthrough, plans and permits included.', slot: 'svc-custom', title: 'Custom home building', includes: ['Lot review, plans and permits', 'Selections for every room', 'Full construction management', 'Updates the whole way and a final walkthrough'], text: 'You have pictured this house for years. We build it from the ground up, and what goes behind the walls gets the same care as the finishes you see, so it performs as well as it looks.', link: 'Plan your custom home', href: '#contact', alt: 'Stone fireplace between dark built in shelves with brass hardware' },
+  { slug: 'renovations', short: 'For the home you love that no longer fits how you live. Kitchens, baths, additions and whole homes.', slot: 'svc-reno', title: 'Custom renovations', includes: ['Kitchens and bathrooms', 'Additions and whole home remodels', 'Structural, electrical and plumbing changes', 'A schedule you can plan around'], text: 'Your home worked once. Now the kitchen feels dated, the baths are tired and the layout fights you every day. We remodel kitchens, baths, additions and whole homes once and properly, so you stop patching and start living in it.', link: 'Start a remodel', href: '#contact', alt: 'Apex crew member on a ladder working on a ceiling in a home being remodeled' },
+  { slug: 'design-build', short: 'One contract, one team and one person to call, from the first sketch to the keys.', slot: 'svc-design', title: 'Design build', includes: ['Design and construction under one contract', 'One point of contact from plans to keys', 'Budget checked against the design as it develops', 'Subs and crew walk the job before pricing is locked'], text: 'No juggling an architect, a designer and a builder who blame each other when something slips. One team takes you from plans to keys. Design, budget and schedule are settled before work starts, and one person answers for all of it.', link: 'Talk through your plans', href: '#contact', alt: 'Kitchen design sketch taped inside a new plywood cabinet drawer' },
+  { slug: 'commercial', short: 'Tenant improvements and build outs, scheduled around the business you are running.', slot: 'svc-commercial', title: 'Commercial and TI', includes: ['Tenant improvements and build outs', 'Retail, office and service spaces', 'Work scheduled around your business', 'Coordination with landlords and property managers'], text: 'Every week your space is not ready is a week it is not earning. We build tenant improvements and commercial renovations for business owners, developers and property managers, scheduled around your business and coordinated with your landlord.', link: 'Discuss your space', href: '#contact', alt: 'Apex Builders design build remodel sign on a job site' },
 ];
 
 export const allProjects = [
@@ -45,17 +45,17 @@ export const projects = allProjects.filter((p) => p.featured);
 
 export const steps = [
   { slot: 'step1', title: 'Call or referral', text: 'Tell us about the project. We take down the details and schedule a site walk.' },
-  { slot: 'step2', title: 'Walk the site', text: 'We confirm the day before, meet you on site and listen to your vision. Ideas if you want them.' },
+  { slot: 'step2', title: 'Walk the site', text: 'We confirm the day before, meet you on site and listen first. You get ideas if you want them, never a sales pitch.' },
   { slot: 'step3', title: 'Budget and design', text: 'Timeline, budget, plans and design, all on the table from the first meeting.' },
   { slot: 'step4', title: 'Proposal for review', text: 'We put together a detailed proposal so you can review it against your budget.' },
-  { slot: 'step5', title: 'Pricing locked', text: 'Our subs and crew walk the job so the final quote is accurate. Then we sign the contract.' },
-  { slot: 'step6', title: 'Build and hand over', text: 'You get a schedule and start date, updates the whole way and a final walkthrough.' },
+  { slot: 'step5', title: 'Pricing locked', text: 'Our subs and crew walk the job before the final quote, so the number you sign is a number that holds.' },
+  { slot: 'step6', title: 'Build and hand over', text: 'You get a schedule and a start date, updates without chasing anyone, and a final walkthrough together.' },
 ];
 
 export const faq = [
   { q: 'What happens after I call?', a: 'We take down your details and schedule a site walk. The day before, we text or call to confirm the time still works for you.' },
   { q: 'How do you price the work?', a: 'We quote every job in writing. After the site walk you get a detailed proposal to review against your budget. Hidden conditions, selections and design changes can affect cost, so we walk you through those up front. Once our subs and crew walk the job, we send final pricing for approval.' },
-  { q: 'What does a project typically cost?', a: 'It depends on scope, size and finishes. Many of our remodel clients invest between $100,000 and $500,000, and custom homes run higher. Every job gets a written quote after a site walk.' },
+  { q: 'What does a project typically cost?', a: 'Across the Valley, a kitchen or bathroom often lands under $75,000, whole home remodels and additions commonly run $75,000 to $500,000, and custom homes can pass $1,000,000. Your number depends on scope, size and finishes, and you get it in writing after a site walk.' },
   { q: 'Will my project finish on time?', a: 'You get a schedule and a start date before work begins, and updates the whole way. Delays can happen, and when they do you hear it from us first, with a plan.' },
   { q: 'Do you handle the design too?', a: 'Yes. As a design build firm we take your project from plans and selections through construction, with one team and one point of contact.' },
   { q: 'Are you licensed and insured?', a: 'Yes. Apex Builders is licensed, bonded and insured under ROC #350402. We work across 18 cities in the Valley and travel 100+ miles for the right project.' },
@@ -80,13 +80,13 @@ export const faqGroups = [
   ] },
   { title: 'Pricing', items: [
     { q: 'How do you price the work?', a: 'We quote every job in writing. After the site walk you get a detailed proposal to review against your budget. Once our subs and crew walk the job, we send updated pricing for approval.' },
-    { q: 'What does a project typically cost?', a: 'It depends on scope, size and finishes. Many of our remodel clients invest between $100,000 and $500,000, and custom homes run higher. Every job gets a written quote after a site walk.' },
+    { q: 'What does a project typically cost?', a: 'Across the Valley, a kitchen or bathroom often lands under $75,000, whole home remodels and additions commonly run $75,000 to $500,000, and custom homes can pass $1,000,000. Your number depends on scope, size and finishes, and you get it in writing after a site walk.' },
     { q: 'Can the final price change?', a: 'Hidden conditions, material selections and design changes can affect cost. We walk you through those possibilities up front, so nothing shows up as a surprise.' },
-    { q: 'Why not go with the lowest bid?', a: 'Unusually low bids often leave out costs, use cheaper materials or skip steps that turn into expensive repairs later. The cheapest estimate is rarely the best value.' },
+    { q: 'Why not go with the lowest bid?', a: 'Because the low number is rarely the real number. Unusually low bids often leave out costs, use cheaper materials or skip steps that come back as expensive repairs. Compare what is included, not just the total.' },
   ] },
   { title: 'During the build', items: [
     { q: 'Will my project finish on time?', a: 'You get a schedule and a start date before work begins, and updates the whole way. Delays can happen, and when they do you hear it from us first, with a plan.' },
-    { q: 'Who do I talk to during the project?', a: 'One point of contact from the first call to the final walkthrough, so you always know who to ask.' },
+    { q: 'Who do I talk to during the project?', a: 'One person, from the first call to the final walkthrough. You will always know who to ask, and you will not have to ask twice.' },
     { q: 'Can I make changes once work starts?', a: 'You can, but late changes affect the schedule, material orders, labor and cost. Making the big decisions before construction begins keeps your project organized and on budget.' },
     { q: 'When is the job finished?', a: 'Not when the crew leaves. We finish with a final walkthrough, complete the punch list, hand over the documentation and set clear expectations for warranty and follow up.' },
   ] },
@@ -185,13 +185,13 @@ export const faqPage = [
   ] },
   { title: 'Pricing', items: [
     { q: 'How do you price the work?', a: 'We quote every job in writing. After the site walk you get a detailed proposal to review against your budget. Once our subs and crew walk the job, we send updated pricing for approval.', for: ['Residential', 'Commercial and TI'] },
-    { q: 'What does a project typically cost?', a: 'It depends on scope, size and finishes. Many of our remodel clients invest between $100,000 and $500,000, and custom homes run higher. Every job gets a written quote after a site walk.', for: ['Residential'] },
+    { q: 'What does a project typically cost?', a: 'Across the Valley, a kitchen or bathroom often lands under $75,000, whole home remodels and additions commonly run $75,000 to $500,000, and custom homes can pass $1,000,000. Your number depends on scope, size and finishes, and you get it in writing after a site walk.', for: ['Residential'] },
     { q: 'Can the final price change?', a: 'Hidden conditions, material selections and design changes can affect cost. We walk you through those possibilities up front, so nothing shows up as a surprise.', for: ['Residential', 'Commercial and TI'] },
-    { q: 'Why not go with the lowest bid?', a: 'Unusually low bids often leave out costs, use cheaper materials or skip steps that turn into expensive repairs later. The cheapest estimate is rarely the best value.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'Why not go with the lowest bid?', a: 'Because the low number is rarely the real number. Unusually low bids often leave out costs, use cheaper materials or skip steps that come back as expensive repairs. Compare what is included, not just the total.', for: ['Residential', 'Commercial and TI'] },
   ] },
   { title: 'During the build', items: [
     { q: 'Will my project finish on time?', a: 'You get a schedule and a start date before work begins, and updates the whole way. Delays can happen, and when they do you hear it from us first, with a plan.', for: ['Residential', 'Commercial and TI'] },
-    { q: 'Who do I talk to during the project?', a: 'One point of contact from the first call to the final walkthrough, so you always know who to ask.', for: ['Residential', 'Commercial and TI'] },
+    { q: 'Who do I talk to during the project?', a: 'One person, from the first call to the final walkthrough. You will always know who to ask, and you will not have to ask twice.', for: ['Residential', 'Commercial and TI'] },
     { q: 'Can I make changes once work starts?', a: 'You can, but late changes affect the schedule, material orders, labor and cost. Making the big decisions before construction begins keeps your project organized and on budget.', for: ['Residential', 'Commercial and TI'] },
     { q: 'When is the job finished?', a: 'Not when the crew leaves. We finish with a final walkthrough, complete the punch list, hand over the documentation and set clear expectations for warranty and follow up.', for: ['Residential', 'Commercial and TI'] },
   ] },
