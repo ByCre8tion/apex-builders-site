@@ -7,29 +7,7 @@ export function initInteractions() {
   if (!document.documentElement.lang) document.documentElement.lang = 'en';
 
   /* Theme switch: light by default, dark when the visitor turns it on (remembered on this device) */
-  const themeSw = $('#themeSw');
-  if (themeSw) {
-    const root = document.documentElement, meta = $('meta[name=theme-color]');
-    const apply = (dark) => {
-      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
-      themeSw.setAttribute('aria-checked', String(dark));
-      if (meta) meta.content = dark ? '#111314' : '#FFFFFF';
-    };
-    apply(root.dataset.theme === 'dark');
-    themeSw.addEventListener('click', () => {
-      const dark = root.dataset.theme !== 'dark';
-      try { localStorage.setItem('apex-theme', dark ? 'dark' : 'light'); } catch (e) {}
-      if (reduce || !document.startViewTransition) { apply(dark); return; }
-      /* The new theme spreads out in a circle from the switch */
-      const r = themeSw.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      document.startViewTransition(() => apply(dark)).ready.then(() => {
-        root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-          { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
-      }).catch(() => {});
-    });
-  }
-
+  /* light or dark follows the visitor's device; see the inline script in Base.astro */
   /* Menu sheet */
   const menuBtn = $('#menuBtn'), sheet = $('#sheet'), behind = [$('main'), $('footer'), $('.skip-link')];
   function setMenu(open, refocus) {
