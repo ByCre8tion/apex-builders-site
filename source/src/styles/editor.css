@@ -4,7 +4,13 @@
 .ed-btn{height:38px;padding:0 16px;border-radius:var(--r-btn);font-size:0.875rem;font-weight:600;border:1px solid rgba(245,238,233,.3);white-space:nowrap}
 .ed-btn.primary{background:var(--orange);color:var(--ink);border-color:var(--orange)}
 .ed-btn:disabled{opacity:.45;cursor:default}
-@media (max-width:640px){ .ed-status{display:none} }
+/* the chat launcher sits in the same corner; hide it while the edit bar is up */
+body:has(.edbar) .cg-launch{display:none!important}
+@media (max-width:640px){
+  .edbar{left:12px;right:12px;transform:none;max-width:none;flex-wrap:wrap;padding:12px}
+  .ed-status{flex:1 1 100%;max-width:none;white-space:normal;overflow:visible;line-height:1.4}
+  .ed-btn{flex:1 1 0}
+}
 .ph-up{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;gap:8px;flex-wrap:wrap;justify-content:center}
 .editing .ph-up{display:flex}
 .editing .ph.has-media .ph-up{left:12px;top:12px;transform:none}
