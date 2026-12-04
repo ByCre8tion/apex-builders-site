@@ -1,0 +1,24 @@
+rules_version = '2';
+// Apex Builders live site edit mode. Anyone can read what the site shows; only listed editors can change it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isEditor() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['contact@bycre8tive.com'];
+    }
+    // site/content: every text edit plus which photo goes in each frame
+    match /site/{doc} {
+      allow read: if true;
+      allow write: if isEditor() && doc == 'content';
+    }
+    // media/{slot}: one uploaded photo per frame, stored as a resized image
+    match /media/{slot} {
+      allow read: if true;
+      allow write: if isEditor() && slot.matches('^[a-z0-9-]+$');
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
