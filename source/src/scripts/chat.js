@@ -172,9 +172,11 @@ export function initChat() {
     const t = typing();
     try {
       const ep = root.dataset.smsEndpoint;
-      const data = { ...lead, page: PAGE, transcript: history.slice(-10) };
-      if (ep) { const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error('sms'); }
-      else await wait(700); /* Not connected yet: Phase 3 sends this to Jason's phone */
+      const data = { ...lead, kind: lead.kind || 'chat', page: PAGE, transcript: history.slice(-10) };
+      if (!ep) throw new Error('not_connected'); /* until the lead alerts web app is connected, point people to the phone */
+      const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || out.ok === false) throw new Error('send');
       $('.cg-bub', t).innerHTML = render(lead.kind === 'text'
         ? `Sent to Jason. He will text you back at ${fmtPhone(lead.phone)}. Anything else I can help with meanwhile?`
         : `Sent. Jason will text you at ${fmtPhone(lead.phone)} soon. Anything else I can help with while you wait?`);

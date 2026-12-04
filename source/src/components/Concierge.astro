@@ -1,4 +1,5 @@
 ---
+import { leadEndpoint } from '../data/leads';
 import { icons } from '../data/icons';
 /* Bottom right concierge: one conversation with Jason's assistant. It answers questions and, when someone wants a quote,
    asks for their name and number right in the thread. data-ai-endpoint and data-sms-endpoint get filled in Phase 3. */
@@ -8,7 +9,7 @@ const x = icons.close;
 const chev = icons.next;
 const face = 'brand/jason.webp';
 ---
-<div class="cg" id="cg" data-ai-endpoint="" data-sms-endpoint="" data-tel={contact.tel} data-phone={contact.phone}>
+<div class="cg" id="cg" data-ai-endpoint="" data-sms-endpoint={leadEndpoint} data-tel={contact.tel} data-phone={contact.phone}>
   <div class="cg-scrim" id="cgScrim" aria-hidden="true"></div>
 
   <section class="cg-panel" id="cgPanel" role="dialog" aria-modal="false" aria-labelledby="cgTitle" hidden>

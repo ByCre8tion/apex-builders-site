@@ -151,8 +151,8 @@ export function initInteractions() {
     setTimeout(() => window.ScrollTrigger && window.ScrollTrigger.refresh(), 100);
   });
 
-  /* Quote form */
-  $$('form[data-validate]').forEach((form) => form.addEventListener('submit', (e) => {
+  /* Quote form: checks the two required fields, then sends the lead to the lead alerts web app (email and text to Jason) */
+  $$('form[data-validate]').forEach((form) => form.addEventListener('submit', async (e) => {
     e.preventDefault();
     let first = null;
     $$('[required]', form).forEach((f) => {
@@ -162,9 +162,25 @@ export function initInteractions() {
       if (bad && !first) first = f;
     });
     if (first) { first.focus(); return; }
-    /* the hidden spam trap was filled: a bot, so nothing is sent */
-    const trap = form.querySelector('[name="website"]'); if (trap && trap.value) form.dataset.spam = '1';
-    $('.form-fields', form).hidden = true; const done = $('.form-done', form); done.hidden = false; $('h3', done).focus();
+    const btn = $('button[type="submit"]', form), fail = $('.form-fail', form), ep = form.dataset.endpoint;
+    const showDone = () => { $('.form-fields', form).hidden = true; const done = $('.form-done', form); done.hidden = false; $('h3', done).focus(); };
+    const showFail = () => {
+      fail.innerHTML = `That did not send. Please call or text <a href="tel:${form.dataset.tel}">${form.dataset.phone}</a> and we will take it from there.`;
+      fail.hidden = false; btn.disabled = false; btn.firstChild.textContent = 'Get a quote ';
+    };
+    /* the hidden spam trap was filled: a bot, so nothing is sent but it looks done */
+    const trap = form.querySelector('[name="website"]'); if (trap && trap.value) return showDone();
+    if (!ep) return showFail();
+    const data = Object.fromEntries(new FormData(form));
+    data.kind = 'form'; const t = document.title.split('|')[0].trim(); data.page = /^apex builders$/i.test(t) ? 'Home' : t;
+    btn.disabled = true; btn.firstChild.textContent = 'Sending… '; fail.hidden = true;
+    try {
+      /* text/plain keeps this a simple request, which the Apps Script web app accepts from any site */
+      const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || out.ok === false) throw new Error(out.error || 'send');
+      showDone();
+    } catch (err) { showFail(); }
   }));
   const params = new URLSearchParams(location.search);
   ['utm_source', 'utm_campaign'].forEach((k) => { const v = params.get(k); $$(`form [name="${k}"]`).forEach((f) => { if (v) f.value = v; }); });

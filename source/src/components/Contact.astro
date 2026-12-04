@@ -4,6 +4,7 @@ import Socials from './Socials.astro';
 import Label from './Label.astro';
 import Drawing from './Drawing.astro';
 import { contact, projectTypes } from '../data/site';
+import { leadEndpoint } from '../data/leads';
 const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as { n?: string; heading?: string };
 ---
 <section class="contact section has-draw" id="contact" aria-labelledby="contact-h">
@@ -36,7 +37,7 @@ const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as
         </div>
       </div>
     </div>
-    <form class="form" id="quoteForm" novalidate data-validate>
+    <form class="form" id="quoteForm" novalidate data-validate data-endpoint={leadEndpoint} data-phone={contact.phone} data-tel={contact.tel}>
       <div id="formFields" class="form-fields">
         <h3>Get a quote</h3>
         <p class="req-note">Two fields and we will call you. Fields marked * are required.</p>
@@ -53,6 +54,7 @@ const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as
         <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off" /></div>
         <input type="hidden" name="utm_source" /><input type="hidden" name="utm_campaign" /><input type="hidden" name="lead_source_tag" />
         <div class="form-submit"><button class="btn btn-primary" type="submit">Get a quote <span class="arr" aria-hidden="true">→</span></button></div>
+        <p class="form-fail" role="alert" hidden></p>
         <p class="form-note">We will call you to set up a site walk.</p>
       </div>
       <div class="form-done" id="formDone" hidden>

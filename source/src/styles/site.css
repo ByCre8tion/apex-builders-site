@@ -205,6 +205,8 @@ h3{font-size:var(--fs-h3);line-height:1.05}
 .form-fields{display:flex;flex-direction:column;gap:16px}
 .form h3{font-size:var(--fs-h3)}
 .req-note,.form-note{font-size:0.8125rem;color:var(--muted)}
+.form-fail{margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--orange);background:var(--stone);font-size:0.9375rem;line-height:1.5}
+.form-fail a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .field label{font-size:0.875rem;font-weight:500;color:var(--ink-2)}
