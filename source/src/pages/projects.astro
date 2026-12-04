@@ -12,7 +12,7 @@ import { allProjects } from '../data/site';
       <a class="pl-card" href={`project-${p.slug}.html`} data-reveal>
         <Ph slot={p.slot} alt={p.alt} label={p.alt} spec="4:3" />
         <div class="pl-info">
-          <span class="label"><b>{String(i + 1).padStart(2, '0')}</b>{p.type}</span>
+          <span class="label">{p.type}</span>
           <h2>{p.title}</h2>
           <p>{p.scope} <span aria-hidden="true">·</span> {p.city}</p>
           <span class="link">View project <span class="arr" aria-hidden="true">→</span></span>

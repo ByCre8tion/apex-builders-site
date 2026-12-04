@@ -58,6 +58,13 @@ export function applyContent(c) {
     const want = m.file ? m.file : '/_blob/' + m.id;
     if (!cur || !cur.getAttribute('src') || !cur.getAttribute('src').endsWith(want.replace(/^\//, ''))) renderMedia(slot, state.media[key]);
   });
+  markBlanks();
+}
+
+/* Text still waiting for real content reads like "[Length of build]". Visitors never see it: it is marked blank and
+   hidden (with its row) until someone fills it in edit mode, where it shows so it can be typed over */
+export function markBlanks() {
+  texts().forEach((el) => el.classList.toggle('blank', /^\s*\[[^\]]*\]\s*$/.test(el.textContent || '')));
 }
 
 export async function loadContent() {
@@ -120,6 +127,7 @@ export async function initEditor() {
 }
 
 function runEditor(be) {
+  document.documentElement.classList.add('editing');
   const assets = be.canUpload;
   const bar = document.createElement('div'); bar.className = 'edbar';
   bar.innerHTML = '<span class="ed-status" aria-live="polite"></span><button type="button" class="ed-btn">Edit page</button><button type="button" class="ed-btn primary" disabled>Save</button>';

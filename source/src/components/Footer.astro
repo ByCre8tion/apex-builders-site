@@ -11,7 +11,7 @@ const year = 2026;
     <div><h2 class="foot-h">Contact</h2><ul><li><a href={`tel:${contact.tel}`}>{contact.phone}</a></li><li><a href={`mailto:${contact.email}`}>{contact.email}</a></li><li>Chandler, AZ 85224</li></ul></div>
   </div>
   <div class="wrap foot-areas"><details class="fa-d" open><summary class="foot-h">Service areas<span class="fa-pm" aria-hidden="true"></span></summary><ul>{cities.map((c) => <li><a href={areaHref(c)}>{c}</a></li>)}</ul></details></div>
-  <div class="wrap"><div class="foot-base"><span>© {year} Apex Builders LLC. ROC #{contact.roc}.</span><span>Licensed, bonded and insured</span></div></div>
+  <div class="wrap"><div class="foot-base"><span>© {year} Apex Builders LLC. ROC #{contact.roc}</span><span>Licensed, bonded and insured</span></div></div>
 </footer>
 <style is:global>
 /* the bottom padding keeps the last line clear of the Text us button */

@@ -272,5 +272,4 @@ export function initChat() {
 
   /* No greeting bubble (it covered too much of the page on phones): only the small badge on the button, once per visit */
   function hideHello() { badge.hidden = true; store.set('cg-hello', '1'); }
-  if (!store.get('cg-hello')) setTimeout(() => { if (!isOpen()) badge.hidden = false; }, 6000);
 }

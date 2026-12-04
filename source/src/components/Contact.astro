@@ -1,11 +1,10 @@
 ---
 import { icons } from '../data/icons';
-import Socials from './Socials.astro';
 import Label from './Label.astro';
 import Drawing from './Drawing.astro';
 import { contact, projectTypes } from '../data/site';
 import { leadEndpoint } from '../data/leads';
-const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as { n?: string; heading?: string };
+const { n = '08', heading = 'Start with a site walk' } = Astro.props as { n?: string; heading?: string };
 ---
 <section class="contact section has-draw" id="contact" aria-labelledby="contact-h">
   <Drawing n={2} class="draw-contact" />
@@ -32,7 +31,6 @@ const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as
           </a></li>
         </ul>
         <div class="contact-lines" data-reveal>
-          <Socials />
           <small>Or comment BUILD on Instagram <a href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener">@{contact.instagram}<span class="sr-only"> (opens in a new tab)</span></a></small>
         </div>
       </div>
@@ -40,7 +38,7 @@ const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as
     <form class="form" id="quoteForm" novalidate data-validate data-endpoint={leadEndpoint} data-phone={contact.phone} data-tel={contact.tel}>
       <div id="formFields" class="form-fields">
         <h3>Get a quote</h3>
-        <p class="req-note">Two fields and we will call you. Fields marked * are required.</p>
+        <p class="req-note">Name and phone are all we need.</p>
         <div class="row2">
           <div class="field"><label for="f-name">Full name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" data-msg="Add your name so we know who to ask for." /><span class="err" id="e-name"></span></div>
           <div class="field"><label for="f-phone">Phone <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone" data-msg="Add a 10 digit phone number so we can call you back." /><span class="err" id="e-phone"></span></div>
