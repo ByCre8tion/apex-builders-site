@@ -46,10 +46,17 @@ import { allProjects as projects } from '../data/site';
   .card-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
   .card-info .btn{grid-column:1/-1;justify-self:start}
 }
+/* tablets and phones: the cards still stack, each one sliding up over the last and the last stepping back into shade.
+   The card sizes to its photo and caption, and sticks just under the nav */
 @media (max-width:900px){
-  .stack{gap:64px}
-  .card{position:relative;top:auto;height:auto;min-height:0}
+  .stack{gap:24px}
+  .card{top:calc(84px + env(safe-area-inset-top,0px));height:auto;min-height:0}
   .card-photo{flex:none}
   .card-photo .ph{flex:none;width:100%;aspect-ratio:4/3}
+  .card-info{padding:16px 2px 18px;gap:12px 20px}
+}
+@media (max-width:640px){
+  .card-info h3{font-size:1.75rem}
+  .card-info .btn{width:100%;justify-content:center}
 }
 </style>

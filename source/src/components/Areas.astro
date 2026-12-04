@@ -1,31 +1,127 @@
 ---
+/* Where we build: a plan drawing of the Valley in the same hand as the house drawings. Hairline survey grid,
+   a dot for every city, and a line from the Chandler office out to each one that draws in as the map arrives.
+   The two numbers stay beside it; the full city list sits behind one tap so nobody has to read eighteen names */
 import { cities } from '../data/site';
+
+/* where each city sits (lat, lon), which side its name goes, and whether phones show the name (the rest stay dots) */
+const where: Record<string, [number, number, 'l' | 'r', boolean]> = {
+  'Paradise Valley': [33.5431, -111.9426, 'l', false],
+  Scottsdale: [33.4942, -111.9261, 'r', true],
+  Phoenix: [33.4484, -112.074, 'l', true],
+  Chandler: [33.3062, -111.8413, 'l', true],
+  Gilbert: [33.3528, -111.789, 'r', false],
+  'Queen Creek': [33.2487, -111.6343, 'r', true],
+  Tempe: [33.4255, -111.94, 'l', false],
+  Mesa: [33.4152, -111.8315, 'r', true],
+  'Fountain Hills': [33.6117, -111.7174, 'r', true],
+  'Cave Creek': [33.8333, -111.9507, 'r', true],
+  Anthem: [33.8673, -112.1468, 'l', true],
+  Glendale: [33.5387, -112.186, 'l', false],
+  Surprise: [33.6292, -112.368, 'r', true],
+  Goodyear: [33.4353, -112.3577, 'r', false],
+  Avondale: [33.4356, -112.3496, 'r', false],
+  'San Tan Valley': [33.1911, -111.5283, 'l', true],
+  'Gold Canyon': [33.3714, -111.4368, 'l', true],
+  'Rio Verde': [33.7225, -111.6757, 'r', true],
+};
+const office: [number, number] = [33.3006, -111.8742]; /* 2225 W Pecos Rd, Chandler */
+const box = { w: -112.48, e: -111.36, s: 33.12, n: 33.95 };
+const VW = 600;
+const k = Math.cos((33.5 * Math.PI) / 180);
+const VH = Math.round(((box.n - box.s) / ((box.e - box.w) * k)) * VW);
+const px = (lat: number, lon: number) => [((lon - box.w) / (box.e - box.w)) * VW, ((box.n - lat) / (box.n - box.s)) * VH] as const;
+const [ox, oy] = px(...office);
+const pts = cities
+  .filter((c) => where[c])
+  .map((c) => { const [lat, lon, side, m] = where[c]; const [x, y] = px(lat, lon); return { c, x, y, side, m, d: Math.hypot(x - ox, y - oy) }; })
+  .sort((a, b) => a.d - b.d);
+/* the Goodyear and Avondale dots nearly touch: one name sits above, the other below */
+const nudge = (c: string) => (c === 'Goodyear' ? 16 : c === 'Avondale' ? -8 : 4);
+const grid = 0.1;
+const gx = Array.from({ length: Math.floor((box.e - box.w) / grid) }, (_, i) => px(box.n, box.w + (i + 1) * grid)[0]);
+const gy = Array.from({ length: Math.floor((box.n - box.s) / grid) }, (_, i) => px(box.n - (i + 1) * grid, box.w)[1]);
 ---
 <div class="wrap areas about-part" id="areas" role="group" aria-labelledby="areas-h">
-  <div class="areas-head">
-    <div class="areas-title" data-reveal><span class="label">Where we build</span><h3 id="areas-h" data-edit="areas-title">Building across the Valley</h3></div>
-    <div class="areas-stats" data-reveal>
-      <p><b><span data-count="18" data-from="0">18</span></b><span data-edit="areas-s1">cities across the Valley</span></p>
-      <p><b><span data-count="100" data-from="40">100</span><i>+</i></b><span data-edit="areas-s2">miles we travel for the right project</span></p>
+  <div class="areas-grid">
+    <div class="areas-side">
+      <div class="areas-title" data-reveal><span class="label">Where we build</span><h3 id="areas-h" data-edit="areas-title">Building across the Valley</h3></div>
+      <div class="areas-stats" data-reveal>
+        <p><b><span data-count="18" data-from="0">18</span></b><span data-edit="areas-s1">cities across the Valley</span></p>
+        <p><b><span data-count="100" data-from="40">100</span><i>+</i></b><span data-edit="areas-s2">miles we travel for the right project</span></p>
+      </div>
+      <details class="areas-all" data-reveal>
+        <summary class="link">See all {cities.length} cities <span class="arr" aria-hidden="true">→</span></summary>
+        <ul class="city-list">{cities.map((c) => <li>{c}</li>)}</ul>
+      </details>
     </div>
+    <figure class="areas-map" id="areasMap" data-reveal>
+      <svg viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={`Map of the cities Apex builds in, from the office in Chandler: ${cities.join(', ')}`}>
+        <g class="am-grid">{gx.map((x) => <line x1={x} y1="0" x2={x} y2={VH} />)}{gy.map((y) => <line x1="0" y1={y} x2={VW} y2={y} />)}</g>
+        <g class="am-routes">{pts.map((p, i) => <line x1={ox} y1={oy} x2={p.x} y2={p.y} pathLength="1" style={`--i:${i}`} />)}</g>
+        <g class="am-cities">
+          {pts.map((p, i) => (
+            <g class:list={['am-city', { 'am-m': p.m }]} style={`--i:${i}`}>
+              <circle cx={p.x} cy={p.y} r="4" />
+              {p.c !== 'Chandler' && <text x={p.side === 'r' ? p.x + 10 : p.x - 10} y={p.y + nudge(p.c)} text-anchor={p.side === 'r' ? 'start' : 'end'}>{p.c}</text>}
+            </g>
+          ))}
+        </g>
+        <g class="am-office">
+          <rect x={ox - 7} y={oy - 7} width="14" height="14" />
+          <text x={ox - 12} y={oy + 26} text-anchor="end">Apex office, Chandler</text>
+        </g>
+      </svg>
+    </figure>
   </div>
-  <ul class="city-list" data-reveal>{cities.map((c) => <li>{c}</li>)}</ul>
 </div>
 <style is:global>
-/* the rule above the cities runs the content width, like the rest of the section */
+/* the rule above the block runs the content width, like the rest of the section */
 .areas::before{content:"";display:block;border-top:1px solid var(--rule);margin-bottom:clamp(36px,4vw,56px)}
 .areas.about-part{margin-top:clamp(64px,7vw,112px)}
-.areas-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:clamp(28px,3vw,44px)}
+.areas-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+.areas-side{display:flex;flex-direction:column;gap:clamp(28px,3vw,44px)}
 .areas-title{display:flex;flex-direction:column;gap:20px}
-.areas-head h3{font-size:var(--fs-h2-sm);max-width:16ch}
+.areas-title h3{font-size:var(--fs-h2-sm);max-width:16ch}
 /* the two numbers are the point of this block: big, in the display face, with a short line under each */
 .areas-stats{display:flex;gap:clamp(28px,4vw,64px)}
 .areas-stats p{margin:0;display:flex;flex-direction:column;gap:10px}
 .areas-stats b{font-family:var(--display);font-weight:700;font-size:clamp(3.5rem,6.5vw,6rem);line-height:.82;letter-spacing:-.01em;color:var(--ink)}
 .areas-stats i{font-style:normal;color:var(--orange)}
 .areas-stats p>span{max-width:17ch;font-size:.9375rem;line-height:1.4;color:var(--muted)}
-.city-list{display:flex;flex-wrap:wrap;gap:6px 0;margin:0 0 0 -28px;padding:0;clip-path:inset(0 0 0 28px);list-style:none;max-width:calc(70rem + 28px);font-size:1rem;line-height:1.7;color:var(--ink-2)}
-.city-list li{white-space:nowrap}
-/* every name carries its dot in front; the dot that would start a line sits in the clipped margin */
-.city-list li::before{content:"";display:inline-block;width:4px;height:4px;margin:0 12px;border-radius:50%;background:var(--orange);vertical-align:middle}
+.areas-all summary{list-style:none;cursor:pointer;width:max-content}
+.areas-all summary::-webkit-details-marker{display:none}
+.areas-all summary .arr{display:inline-block;transition:transform .45s var(--ease)}
+.areas-all[open] summary .arr{transform:rotate(90deg)}
+.city-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin:18px 0 0;padding:0;list-style:none;font-size:.9375rem;line-height:1.6;color:var(--ink-2)}
+.city-list li{display:flex;align-items:center;gap:10px}
+.city-list li::before{content:"";flex:none;width:4px;height:4px;border-radius:50%;background:var(--orange)}
+/* the map: drawn like the house plans, hairlines and ink, orange only for the office and the routes */
+.areas-map{margin:0;width:100%;max-width:640px;justify-self:end;border-radius:var(--r-photo);background:var(--chalk);padding:clamp(12px,2vw,24px)}
+.areas-map svg{display:block;width:100%;height:auto;overflow:visible}
+.am-grid line{stroke:var(--rule);stroke-width:1}
+.am-routes line{stroke:var(--orange);stroke-width:1.25;opacity:.55;stroke-dasharray:1;stroke-dashoffset:0}
+.am-city circle{fill:var(--ink)}
+.am-city text,.am-office text{font-family:var(--body);font-size:13px;font-weight:500;letter-spacing:.04em;fill:var(--ink-2)}
+.am-office rect{fill:var(--orange)}
+.am-office text{fill:var(--ink);font-weight:600}
+/* with motion on, the routes draw out from the office nearest first and each city lands as its route reaches it */
+.motion .am-routes line{stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 70ms)}
+.motion .am-city{opacity:0;transition:opacity .5s ease-out;transition-delay:calc(var(--i) * 70ms + 450ms)}
+.motion .areas-map.drawn .am-routes line{stroke-dashoffset:0}
+.motion .areas-map.drawn .am-city{opacity:1}
+@media (prefers-reduced-motion:reduce){ .motion .am-routes line{stroke-dashoffset:0;transition:none} .motion .am-city{opacity:1;transition:none} .areas-all summary .arr{transition:none} }
+@media (max-width:900px){
+  .areas-grid{grid-template-columns:minmax(0,1fr)}
+  .areas-map{order:2}.areas-all{order:3}
+  .areas-side{display:contents}
+  .areas-grid{display:flex;flex-direction:column;align-items:stretch;gap:28px}
+  .areas-title{order:0}.areas-stats{order:1}
+}
+/* phones: the names grow back to a readable size, and only the ones with room keep their label */
+@media (max-width:640px){
+  .am-city text,.am-office text{font-size:21px}
+  .am-city:not(.am-m) text{display:none}
+  .am-city circle{r:6px}
+}
 </style>

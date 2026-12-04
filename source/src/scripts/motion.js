@@ -81,15 +81,18 @@ export function initMotion() {
      that straightens as it lands, its photo settling inside, then its words come up */
   const strips = $$('#strips .strip');
   if (strips.length) {
+    /* phones: the cards sit in a sideways row, so they slide in from the right one after another instead */
+    const row = matchMedia('(max-width: 640px)').matches;
     strips.forEach((st) => {
-      gsap.set(st, { yPercent: 18, rotate: 3.5, scale: 0.94, autoAlpha: 0, transformOrigin: '50% 100%' });
+      if (row) gsap.set(st, { x: 64, autoAlpha: 0 });
+      else gsap.set(st, { yPercent: 18, rotate: 3.5, scale: 0.94, autoAlpha: 0, transformOrigin: '50% 100%' });
       gsap.set($('.ph-media', st), { scale: 1.25 });
       gsap.set($$('.strip-body > *', st), { y: 20, autoAlpha: 0 });
     });
     $('#strips').classList.add('dealt'); /* inline styles hold them hidden from here */
     ScrollTrigger.create({ trigger: '#strips', start: 'top 80%', once: true, onEnter: () => strips.forEach((st, i) => {
       const d = i * 0.14;
-      gsap.to(st, { yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: 1.15, ease: 'expo.out', delay: d, clearProps: 'transform,opacity,visibility' });
+      gsap.to(st, { x: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: row ? 0.9 : 1.15, ease: 'expo.out', delay: d, clearProps: 'transform,opacity,visibility' });
       gsap.to($('.ph-media', st), { scale: 1, duration: 1.8, ease: 'expo.out', delay: d, clearProps: 'transform' });
       gsap.to($$('.strip-body > *', st), { y: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06, delay: d + 0.4, clearProps: 'transform,opacity,visibility' });
     }) });
@@ -114,6 +117,9 @@ export function initMotion() {
     }) });
   }
 
+  /* Where we build: the routes draw out from the office once the map is in view (the drawing itself is CSS) */
+  if ($('#areasMap')) ScrollTrigger.create({ trigger: '#areasMap', start: 'top 80%', once: true, onEnter: () => $('#areasMap').classList.add('drawn') });
+
   /* Reveals */
   ScrollTrigger.batch('[data-reveal]', { start: 'top 92%', once: true, onEnter: (els) => gsap.fromTo(els, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06, overwrite: true }) });
   document.documentElement.classList.add('motion-ready');
@@ -123,10 +129,9 @@ export function initMotion() {
     $$('[data-parallax]').forEach((f) => { const m = $('.ph-media', f); if (m) gsap.fromTo(m, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
     if ($('#heroFrame')) gsap.to('#heroFrame .ph-media', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-    /* House drawings wipe in from the left */
+    /* House drawings drift with the page */
     $$('.bg-draw').forEach((d) => {
-      const img = $('img', d), sec = d.parentElement;
-      gsap.fromTo(img, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: sec, start: 'top 85%', end: 'top 15%', scrub: true } });
+      const sec = d.parentElement;
       gsap.fromTo(d, { yPercent: -6 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
@@ -145,13 +150,21 @@ export function initMotion() {
     }
   }
 
+  /* House drawings wipe in from the left as you scroll, on every screen. Phones get the wipe without the drift */
+  $$('.bg-draw').forEach((d) => {
+    const img = $('img', d), sec = d.parentElement;
+    gsap.fromTo(img, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: sec, start: small ? 'top 90%' : 'top 85%', end: small ? 'top 10%' : 'top 15%', scrub: true } });
+  });
+
   /* Project cards tuck under the next one and step back into shade, wherever the cards stack (wider than 900px, touch or not).
      Only a transform and an overlay's opacity change, so it stays smooth on every device */
-  if (matchMedia('(min-width: 901px)').matches) {
+  /* phones and tablets too: the stuck card scales back a little less there, so the photo stays readable */
+  {
     const cards = $$('#stack .card');
     cards.forEach((c, i) => {
       const next = cards[i + 1]; if (!next) return;
-      gsap.fromTo($('.card-inner', c), { scale: 1, '--dim': 0 }, { scale: 0.93, '--dim': 0.55, ease: 'none', scrollTrigger: { trigger: next, start: 'top 90%', end: 'top 96px', scrub: true } });
+      const top = parseFloat(getComputedStyle(next).top) || 96;
+      gsap.fromTo($('.card-inner', c), { scale: 1, '--dim': 0 }, { scale: small ? 0.95 : 0.93, '--dim': 0.5, ease: 'none', scrollTrigger: { trigger: next, start: 'top 90%', end: `top ${top}px`, scrub: true } });
     });
   }
 
@@ -183,9 +196,11 @@ export function initMotion() {
       const out = items[from], inn = items[to], down = to > from;
       gsap.killTweensOf([...items, ...items.flatMap(parts)]);
       items.forEach((li) => { if (li !== out && li !== inn) gsap.set(li, { autoAlpha: 0 }); });
-      if (out) gsap.to(parts(out), { y: down ? -14 : 14, autoAlpha: 0, filter: 'blur(6px)', duration: 0.4, ease: 'power2.in', stagger: 0.03, onComplete: () => gsap.set(out, { autoAlpha: 0 }) });
+      /* blur is costly on phones and made the swap stutter there, so phones get a plain fade and lift */
+      const blurOut = small ? {} : { filter: 'blur(6px)' }, blurIn = small ? {} : { filter: 'blur(8px)' }, sharp = small ? {} : { filter: 'blur(0px)' };
+      if (out) gsap.to(parts(out), { y: down ? -14 : 14, autoAlpha: 0, ...blurOut, duration: 0.4, ease: 'power2.in', stagger: 0.03, onComplete: () => gsap.set(out, { autoAlpha: 0 }) });
       gsap.set(inn, { autoAlpha: 1 });
-      gsap.fromTo(parts(inn), { y: down ? 18 : -18, autoAlpha: 0, filter: 'blur(8px)' }, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out', stagger: 0.07, delay: 0.18, clearProps: 'filter' });
+      gsap.fromTo(parts(inn), { y: down ? 18 : -18, autoAlpha: 0, ...blurIn }, { y: 0, autoAlpha: 1, ...sharp, duration: small ? 0.7 : 0.9, ease: 'expo.out', stagger: 0.07, delay: 0.18, clearProps: 'filter' });
     };
     swap.fill = (f, b) => {
       whyBuild.style.setProperty('--k1', clamp01(f / 0.5).toFixed(3));
@@ -193,7 +208,13 @@ export function initMotion() {
       whyBuild.style.setProperty('--k3', clamp01((b - 0.5) / 0.5).toFixed(3));
     };
     const g = houseGrow($('#whyHouse'), whyBuild, swap);
-    ScrollTrigger.create({ trigger: whyBuild, start: 'top 85%', end: 'bottom 60%', scrub: 0.6, onUpdate: (self) => g(self.progress) });
+    /* phones and tablets: the card is sticky inside a tall track (see Why.astro), so the build runs across the whole track,
+       starting once the card has settled under the nav: drawing first, then the frame, then the finished home */
+    if (matchMedia('(max-width: 900px)').matches && $('#whyTrack')) {
+      ScrollTrigger.create({ trigger: '#whyTrack', start: () => `top ${parseFloat(getComputedStyle(whyBuild).top) || 84}px`, end: 'bottom bottom', scrub: 0.4, onUpdate: (self) => g(self.progress) });
+    } else {
+      ScrollTrigger.create({ trigger: whyBuild, start: 'top 85%', end: 'bottom 60%', scrub: 0.6, onUpdate: (self) => g(self.progress) });
+    }
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());

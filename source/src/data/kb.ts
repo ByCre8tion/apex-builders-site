@@ -39,7 +39,6 @@ export const pages = [
   { label: 'Reviews', href: '#reviews', about: 'what clients say' },
   { label: 'FAQ', href: '#faq', about: 'pricing, timelines, design, licensing' },
   { label: 'Contact', href: '#contact', about: 'request a quote, phone, email, office address' },
-  { label: 'Careers', href: '#careers', about: 'open roles and how to apply' },
 ];
 
 const faqs = faqGroups.flatMap((g) => g.items);
@@ -88,7 +87,6 @@ export const local = [
   { q: 'Travel', a: `Apex works across the Phoenix Valley, ${cities.length} cities from Scottsdale to Goodyear, and travels 100+ miles for the right project.`, k: 'area areas serve service travel far location city cities where', s: `travel far ${cities.join(' ')}` },
   { q: 'Licensed', a: 'Yes. Apex Builders is licensed, bonded and insured under Arizona ROC #350402.', k: 'license licensed bonded insured insurance roc' },
   { q: 'Instagram', a: 'Follow along on Instagram at @apexbuildersaz, and comment BUILD on a post to set up an appointment.', k: 'instagram social follow ig' },
-  { q: 'Careers', a: 'Open roles and how to apply are under [Careers](#careers).', k: 'job jobs hiring career careers work for apply employment' },
   { q: 'Contact', a: `Call or text ${contact.phone} any time, 24/7. Email ${contact.email}, or visit the office at ${contact.address}, open Monday to Friday, 7:00 AM to 5:00 PM.`, k: 'phone call email address office where located location contact hours' },
   { q: 'About', a: 'Apex Builders is run by Jason and has been building in Arizona since 2016. More in [About](#about).', k: 'who owner jason about team history company' },
 ];

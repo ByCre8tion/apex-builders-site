@@ -22,7 +22,6 @@ export const footerCompany = [
   { label: 'Gallery', href: '#gallery' },
   { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'Careers', href: '#careers' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -37,7 +36,6 @@ export const allProjects = [
   { slug: 'patel', slot: 'proj-patel', title: 'Patel Residence', city: '[City]', scope: 'Kitchen, laundry, mudroom and closets', type: 'Residential', year: '[Year]', alt: 'Patel Residence: kitchen with a black island and stone hood', featured: true },
   { slug: 'davis', slot: 'proj-davis', title: 'Davis Residence', city: '[City]', scope: 'Kitchen, baths and built ins', type: 'Residential', year: '[Year]', alt: 'Davis Residence: white oak kitchen with a marble island', featured: true },
   { slug: 'little-princess-spa', slot: 'proj-lps', title: 'Little Princess Spa', city: 'Tempe', scope: 'Commercial TI', type: 'Commercial', year: '[Year]', alt: 'Little Princess Spa finished interior', featured: true },
-  { slug: 'desert-view', slot: 'proj-desert-view', title: 'Desert View Residence', city: '[City]', scope: 'Kitchen, bedrooms, baths and gym', type: 'Custom home', year: '[Year]', alt: 'Desert View Residence: espresso kitchen with black paneled doors', featured: false },
 ];
 export const projects = allProjects.filter((p) => p.featured);
 

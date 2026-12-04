@@ -51,20 +51,27 @@ import { services } from '../data/site';
 .strip-more p{color:var(--plaster-2);max-width:40ch;font-size:0.9375rem}
 .strip .ph-label{z-index:3}
 @media (hover:hover){ .strip:not(.is-open){cursor:pointer} }
-/* tablets and phones: every service is open, the photo on top and the words on the dark card under it, never over the photo */
+/* tablets and phones: a light card per service, photo on top, then just the number, the title and one link.
+   The longer copy and the list stay on desktop, where there is room for them */
 @media (max-width:900px){
   .strips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;height:auto}
-  .strip,.strip.is-open{flex-direction:column;align-items:stretch;min-height:0;background:var(--night)}
+  .strip,.strip.is-open{flex-direction:column;align-items:stretch;min-height:0;background:var(--white);color:var(--ink);border:1px solid var(--rule)}
   .strip .ph{position:relative;top:auto;bottom:auto;left:auto;width:100%;transform:none;aspect-ratio:4/3;flex:none}
   .strip::after{display:none}
-  .strip-body{flex:1;padding:20px 20px 24px}
-  .strip h3{min-height:0;max-width:none}
+  .strip-body{flex:1;padding:18px 18px 20px;gap:10px}
+  .strip-n{color:var(--ember)}
+  .strip h3{min-height:0;max-width:none;font-size:1.625rem}
   .strip-more,.strip.is-open .strip-more{flex:1;grid-template-rows:1fr;opacity:1}
-  .strip-more>div{width:auto}
-  .strip-more .link{margin-top:auto;align-self:flex-start}
+  .strip-more>div{width:auto;gap:0}
+  .strip-more p,.strip-inc{display:none}
+  .strip-more .link{margin-top:auto;align-self:flex-start;color:var(--ink)}
 }
+[data-theme="dark"] .strip-n{color:var(--orange)}
+/* phones: the services slide sideways, one card and a peek of the next, snapping into place */
 @media (max-width:640px){
-  .strips{grid-template-columns:minmax(0,1fr)}
-  .strip .ph{aspect-ratio:16/10}
+  .strips{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin-inline:calc(var(--gut) * -1) calc(var(--gut-r) * -1);padding:4px var(--gut-r) 8px var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .strips::-webkit-scrollbar{display:none}
+  .strip,.strip.is-open{flex:0 0 80%;scroll-snap-align:start}
+  .strip .ph{aspect-ratio:4/5}
 }
 </style>

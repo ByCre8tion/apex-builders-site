@@ -1,6 +1,5 @@
 ---
 import Socials from './Socials.astro';
-import BbbSeal from './BbbSeal.astro';
 import Label from './Label.astro';
 import Drawing from './Drawing.astro';
 import { contact, projectTypes, budgets, sources } from '../data/site';
@@ -54,7 +53,7 @@ const { n = '08', heading = 'Let’s talk about your project' } = Astro.props as
         </div>
         <div class="field"><label for="f-msg">Tell us about it</label><textarea id="f-msg" name="msg" rows="3" placeholder="Rooms, goals, timing"></textarea></div>
         <input type="hidden" name="utm_source" /><input type="hidden" name="utm_campaign" /><input type="hidden" name="lead_source_tag" />
-        <div class="form-submit"><button class="btn btn-primary" type="submit">Get a quote <span class="arr" aria-hidden="true">→</span></button><BbbSeal /></div>
+        <div class="form-submit"><button class="btn btn-primary" type="submit">Get a quote <span class="arr" aria-hidden="true">→</span></button></div>
         <p class="form-note">We will call you to set up a site walk.</p>
       </div>
       <div class="form-done" id="formDone" hidden>
