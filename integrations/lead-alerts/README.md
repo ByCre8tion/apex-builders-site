@@ -1,8 +1,10 @@
 # Apex lead alerts
 
+Live: the "Email Flow" Apps Script project on jason@apexbuildaz.com, deployed as a web app (URL in `source/src/data/leads.ts`).
+
 Every quote form and chat lead on the website goes to a small Google Apps Script web app (`Code.gs`). It:
 
-1. emails jason@apexbuildaz.com a branded "New website lead" message, with Call, Text and Email buttons
+1. emails jason@, janet@, jdawson@ and ap@apexbuildaz.com a branded "New website lead" message, with Call, Text and Email buttons
 2. texts 480.392.1001 a short alert with the Apex mark (once Twilio is added)
 3. logs each lead in a Google Sheet, if one is set (optional backup)
 

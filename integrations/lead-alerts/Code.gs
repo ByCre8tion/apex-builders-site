@@ -12,7 +12,7 @@
  */
 
 const CONFIG = {
-  toEmail: 'jason@apexbuildaz.com',
+  toEmail: 'jason@apexbuildaz.com, janet@apexbuildaz.com, jdawson@apexbuildaz.com, ap@apexbuildaz.com',
   toPhone: '+14803921001',
   site: 'https://bycre8tion.github.io/apex-builders-site/',
   senderName: 'Apex Builders Website',
@@ -174,7 +174,7 @@ function sendText(lead) {
   const body = [
     'APEX BUILDERS | New website lead',
     [lead.name, lead.phonePretty, lead.type, quote].filter(String).join('\n'),
-    'Tap to call: +1' + lead.phone + '\n' + (lead.email ? 'Full details in your email.' : 'Full details in your email at ' + CONFIG.toEmail + '.'),
+    'Tap to call: +1' + lead.phone + '\n' + 'Full details in your email.',
   ].join('\n\n');
   const payload = { To: p.getProperty('TO_PHONE') || CONFIG.toPhone, From: from, Body: body };
   /* the Apex mark rides along as a picture so the alert is recognisable at a glance; set SMS_LOGO to off for plain texts */
