@@ -1,7 +1,7 @@
 # Publishes the built site (the repo root) to Firebase Hosting on Jason's account, project apex-builders-website,
 # every time main changes. apexbuildaz.com points at this hosting.
-# Needs one repository secret, FIREBASE_SERVICE_ACCOUNT_APEX: the JSON key of the project's Firebase deploy
-# service account. Jason or Ben adds it under Settings > Secrets and variables > Actions; it is never in the code.
+# Keyless: GitHub signs in to Google through Workload Identity Federation (set up by firebase/setup-keyless-deploy.sh).
+# Only this repo can use the github-deploy account, and that account can only publish Hosting. No secrets needed.
 name: Deploy to Firebase
 
 on:
@@ -13,6 +13,10 @@ concurrency:
   group: firebase-deploy
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -21,9 +25,12 @@ jobs:
       # GitHub Pages serves the site under /apex-builders-site/, Firebase serves it at the domain root
       - name: Point the 404 page at the domain root
         run: sed -i 's#<base href="/apex-builders-site/">#<base href="/">#' 404.html
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - uses: google-github-actions/auth@v2
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_APEX }}
-          projectId: apex-builders-website
-          channelId: live
+          workload_identity_provider: projects/1033534625741/locations/global/workloadIdentityPools/github/providers/apex-site
+          service_account: github-deploy@apex-builders-website.iam.gserviceaccount.com
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy to Firebase Hosting
+        run: npx --yes firebase-tools@latest deploy --only hosting --project apex-builders-website --non-interactive
