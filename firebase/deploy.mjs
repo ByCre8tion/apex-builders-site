@@ -53,11 +53,10 @@ console.log(`${Object.keys(files).length} files`);
 
 // Make sure the default site exists (a brand new project has none until Hosting is opened once).
 try {
-  await call('GET', `${API}/sites/${site}`);
-} catch (e) {
-  if (!String(e.message).includes(' 404')) throw e;
-  console.log('Creating site', site);
   await call('POST', `${API}/projects/${process.env.PROJECT_ID || site}/sites?siteId=${site}`, {});
+  console.log('Created site', site);
+} catch (e) {
+  if (!String(e.message).includes(' 409')) throw e;
 }
 
 const headers = (cfg.headers || []).map((h) => ({
