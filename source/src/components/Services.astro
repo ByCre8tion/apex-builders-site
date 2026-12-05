@@ -37,7 +37,7 @@ const ic: Record<string, string> = { 'custom-homes': icons.customHome, renovatio
 [data-svc="renovations"] .ph img{object-position:50% 40%}
 .head-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .strips{display:flex;gap:12px;height:clamp(520px,64vh,680px);container-type:inline-size;--open-w:calc((100cqw - 36px) * .52)}
-.strip{position:relative;flex:1 1 0;min-width:0;container-type:inline-size;border-radius:var(--r-photo);overflow:hidden;transition:flex-grow .6s var(--ease);display:flex;align-items:flex-end}
+.strip{position:relative;flex:1 1 0;min-width:0;border-radius:var(--r-photo);overflow:hidden;transition:flex-grow .6s var(--ease);display:flex;align-items:flex-end}
 .strip.is-open{flex-grow:3.2}
 .strip-inc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.875rem;color:var(--plaster-2)}
 .strip-inc li{display:flex;gap:10px;align-items:baseline}
@@ -50,7 +50,7 @@ const ic: Record<string, string> = { 'custom-homes': icons.customHome, renovatio
 .strip-body{position:relative;z-index:2;padding:24px;width:100%;display:flex;flex-direction:column;gap:12px}
 .strip-n{font-size:0.75rem;font-weight:500;letter-spacing:.16em;color:var(--plaster-2)}
 /* collapsed titles keep two lines of room and sit on the same last line, so the numbers above them line up across the row */
-.strip h3{font-size:min(1.5rem,9.4cqi);line-height:1.05;max-width:13ch;min-height:2.1em;display:flex;align-items:flex-end}
+.strip h3{font-size:clamp(1.25rem,1.8vw,1.75rem);line-height:1.05;max-width:13ch;min-height:2.1em;display:flex;align-items:flex-end}
 .strip-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .4s var(--ease)}
 .strip-more>div{overflow:hidden;display:flex;flex-direction:column;gap:16px;min-width:0;width:calc(var(--open-w) - 48px)}
 .strip.is-open .strip-more{grid-template-rows:1fr;opacity:1}
