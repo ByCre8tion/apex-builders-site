@@ -1,0 +1,29 @@
+# Publishes the built site (the repo root) to Firebase Hosting on Jason's account, project apex-builders-website,
+# every time main changes. apexbuildaz.com points at this hosting.
+# Needs one repository secret, FIREBASE_SERVICE_ACCOUNT_APEX: the JSON key of the project's Firebase deploy
+# service account. Jason or Ben adds it under Settings > Secrets and variables > Actions; it is never in the code.
+name: Deploy to Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # GitHub Pages serves the site under /apex-builders-site/, Firebase serves it at the domain root
+      - name: Point the 404 page at the domain root
+        run: sed -i 's#<base href="/apex-builders-site/">#<base href="/">#' 404.html
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_APEX }}
+          projectId: apex-builders-website
+          channelId: live
