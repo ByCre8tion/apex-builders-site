@@ -19,7 +19,7 @@ export const posts: Post[] = [
     date: '2026-12-04',
     topic: 'Hiring a builder',
     cover: 'blog-lowest-bid',
-    coverAlt: 'Range wall with a stone hood in a finished Apex kitchen',
+    coverAlt: 'Fresh drywall in an open room on an Apex job, floors covered for paint',
     body: [
       { p: ['You got three bids. One is a lot lower than the others, and it is tempting. Before you sign anything, read this. In our experience the lowest bid is one of the most expensive mistakes a homeowner can make.'] },
       { h: 'What a low bid can leave out', p: ['An unusually low number usually means something is missing. It can be costs the contractor overlooked, cheaper materials, less experienced labor or steps that get skipped to finish faster. Those gaps tend to come back later as change orders or as repairs.'] },
@@ -41,7 +41,7 @@ export const posts: Post[] = [
     date: '2026-12-04',
     topic: 'Planning',
     cover: 'blog-myths',
-    coverAlt: 'Living room with a fireplace and built ins',
+    coverAlt: 'Open ceiling joists after demolition, with a full dumpster in the driveway',
     body: [
       { p: ['Most of these sound sensible. That is exactly what makes them expensive. Here are the beliefs we correct most often on site walks across the Valley.'] },
       { h: 'The original estimate is always the final price', p: ['Hidden conditions, material selections, design changes and issues nobody could see before demolition can all affect the final cost. A good builder tells you about those possibilities up front, so nothing shows up as a surprise.'] },
@@ -59,7 +59,7 @@ export const posts: Post[] = [
     date: '2026-12-04',
     topic: 'Planning',
     cover: 'blog-plan',
-    coverAlt: 'White oak kitchen and island',
+    coverAlt: 'New wall framing for a home addition on a concrete slab',
     body: [
       { p: ['Ask anyone who lived through a bad remodel when it went wrong. Usually it was before construction even started. These are the four early mistakes we see most, and they are all avoidable.'] },
       { h: '1. Choosing a builder on price alone', p: ['The cheapest estimate is not always the best value. Low bids can leave out important details, use lower quality materials or lead to unexpected costs. Quality work and transparency are worth paying for.'] },
@@ -75,8 +75,8 @@ export const posts: Post[] = [
     excerpt: 'Do not know where to start? Start here. The six steps of every Apex build, and who you talk to at each one.',
     date: '2026-12-04',
     topic: 'Working with Apex',
-    cover: 'svc-design',
-    coverAlt: 'Kitchen design sketch taped inside a new plywood cabinet drawer',
+    cover: 'blog-process',
+    coverAlt: 'Finished primary bath with a glass shower, freestanding tub and lit mirrors',
     body: [
       { p: ['People often tell us they do not know where to start. This is how every Apex project runs, whether it is a custom home, a remodel or a commercial space.'] },
       { h: '1. Call or referral', p: ['Tell us about the project. We take down the details and schedule a site walk.'] },

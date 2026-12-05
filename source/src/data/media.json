@@ -392,15 +392,19 @@
   "kind": "image"
  },
  "blog-lowest-bid": {
-  "file": "media/2cda0e7fcdadc5c24ba236dc5a7ece4e-v2.webp",
+  "file": "media/bb6c98f5ed7e8d6a2264134662b15664-v2.webp",
   "kind": "image"
  },
  "blog-myths": {
-  "file": "media/e8282b3a406d69accd3a0e0905ee216d-v2.webp",
+  "file": "media/177bf46a76bcfecbe42472166f5d50f7-v2.webp",
   "kind": "image"
  },
  "blog-plan": {
-  "file": "media/4d9ec15656b9510fc6ec6223ba782331-v2.webp",
+  "file": "media/6fb82dd95e94e7d6c1bab5c6fef241d5-v2.webp",
+  "kind": "image"
+ },
+ "blog-process": {
+  "file": "media/8acc2b94506ce08e488450e230385c3f-v2.webp",
   "kind": "image"
  }
 }
