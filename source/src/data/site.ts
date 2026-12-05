@@ -108,7 +108,6 @@ export const galleryCovers = [
 export const gallery = [
   { slot: 'gal-1', cat: 'Kitchens', label: 'Range wall and stone hood', shape: 'wide' },
   { slot: 'gal-2', cat: 'Kitchens', label: 'Kitchen with waterfall island', shape: '' },
-  { slot: 'gal-3', cat: 'Kitchens', label: 'Navy kitchen with marble island', shape: 'tall' },
   { slot: 'gal-4', cat: 'Kitchens', label: 'White oak kitchen and island', shape: '' },
   { slot: 'gal-5', cat: 'Kitchens', label: 'Island and paneled fridge', shape: '' },
   { slot: 'gal-6', cat: 'Kitchens', label: 'Island under glass pendants', shape: '' },
