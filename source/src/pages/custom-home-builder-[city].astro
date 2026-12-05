@@ -20,7 +20,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'GeneralContractor', nam
   <PageHead label={city} crumbs={[{ label: 'Service areas', href: 'service-areas.html' }]} title={`Custom home builder in ${city}`} lead={`Planning a custom home, a remodel or a commercial space in ${city}? Apex Builders takes it from plans to keys with one team, one written price and one person to call. Licensed, bonded and insured under ROC #${contact.roc}.`}>
     <div class="ca-ctas"><a class="btn btn-primary" href="#contact" data-sec="contact">Plan your project <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
   </PageHead>
-  <div class="wrap"><Ph slot="contact" class="ca-hero" eager alt="Finished Apex kitchen" /></div>
+  <div class="wrap"><Ph slot="city-hero" class="ca-hero" eager alt="Apex Builders design build remodel sign on a job site" /></div>
   <section class="wrap ca-sec" aria-labelledby="ca-svc">
     <h2 id="ca-svc">What we build in {city}</h2>
     <div class="ca-svcs">
@@ -53,6 +53,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'GeneralContractor', nam
 <style is:global>
 .ca-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .ca-hero{aspect-ratio:21/9}
+.ca-hero .ph-asset{object-position:72% 50%}
 .ca-sec{padding-block:clamp(56px,6vw,104px) 0;display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
 .ca-sec>h2{font-size:var(--fs-h2-sm);max-width:20ch}
 .ca-svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}

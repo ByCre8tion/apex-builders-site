@@ -612,6 +612,12 @@
    "slot": "blog-process",
    "file": "media/8acc2b94506ce08e488450e230385c3f-v2.webp",
    "id": "8acc2b94506ce08e488450e230385c3f"
+  },
+  "city-hero": {
+   "file": "media/9c2e1ee2da7750d6a52d9fc5daec9cbe-v2.webp",
+   "kind": "image",
+   "slot": "city-hero",
+   "id": "9c2e1ee2da7750d6a52d9fc5daec9cbe"
   }
  }
 }
