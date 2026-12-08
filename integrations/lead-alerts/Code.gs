@@ -14,7 +14,7 @@
 const CONFIG = {
   toEmail: 'jason@apexbuildaz.com, janet@apexbuildaz.com, jdawson@apexbuildaz.com, ap@apexbuildaz.com',
   toPhone: '+14803921001',
-  site: 'https://bycre8tion.github.io/apex-builders-site/',
+  site: 'https://apexbuildaz.com/',
   senderName: 'Apex Builders Website',
   timeZone: 'America/Phoenix',
 };
