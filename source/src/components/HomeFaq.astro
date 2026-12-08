@@ -1,0 +1,28 @@
+---
+import Label from './Label.astro';
+import { faq } from '../data/site';
+/* A little clarity: the six common questions in two columns of soft rows; the full list lives on faq.html */
+const half = Math.ceil(faq.length / 2);
+const cols = [faq.slice(0, half), faq.slice(half)];
+---
+<section class="hfaq section" id="faq" aria-labelledby="hfaq-h">
+  <div class="wrap">
+    <div class="head-row" data-reveal><div class="head" style="margin:0"><Label n="" text="Questions, answered" /><h2 id="hfaq-h">A little clarity<br />before we begin.</h2></div><a class="link" href="faq.html">All questions <span class="arr" aria-hidden="true">→</span></a></div>
+    <div class="hfaq-cols">
+      {cols.map((c) => (
+        <div class="faq-list" data-reveal>
+          {c.map((q) => (
+            <div class="qa">
+              <h3 class="qa-h"><button type="button" aria-expanded="false"><span>{q.q}</span><span class="pm" aria-hidden="true"></span></button></h3>
+              <div class="qa-a"><div><p>{q.a}</p></div></div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style is:global>
+.hfaq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
+@media (max-width:760px){ .hfaq-cols{grid-template-columns:minmax(0,1fr)} }
+</style>

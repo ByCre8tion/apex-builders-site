@@ -2,61 +2,97 @@
 import Ph from './Ph.astro';
 import Label from './Label.astro';
 import { allProjects as projects } from '../data/site';
+/* Selected projects as one big card that steps through the work: heading and arrows on the left, the project photo
+   on the right with its name over it, and a caption row under the photo with the link to the full project. */
 ---
 <section class="projects section" id="projects" aria-labelledby="proj-h">
-  <div class="wrap">
-    <div class="head-row" data-reveal><div class="head" style="margin:0"><Label n="02" text="Selected projects" /><h2 id="proj-h" data-edit="proj-title">Recent work across the Valley</h2></div><a class="link" href="projects.html">All projects <span class="arr" aria-hidden="true">→</span></a></div>
-    <div class="stack" id="stack">
-      {projects.map((p, i) => (
-        <article class="card">
-          <div class="card-inner">
-            <a class="card-photo" href={`project-${p.slug}.html`} tabindex="-1" aria-hidden="true"><Ph slot={p.slot} alt={p.alt} label={p.alt} spec="16:9 or wider" /></a>
-            <div class="card-info">
-              <h3 data-edit={`proj-${i}-t`}>{p.title}</h3>
+  <div class="wrap pj">
+    <div class="pj-side" data-reveal>
+      <div class="head" style="margin:0"><Label n="02" text="Selected projects" /><h2 id="proj-h" data-edit="proj-title">Recent work across the Valley</h2></div>
+      <p class="lead">Kitchens, baths, built ins and full commercial build outs, each one planned and built by the same team.</p>
+      <div class="pj-nav">
+        <button type="button" class="pj-btn" id="pjPrev" aria-label="Previous project" aria-controls="pjTrack"><span aria-hidden="true">←</span></button>
+        <button type="button" class="pj-btn" id="pjNext" aria-label="Next project" aria-controls="pjTrack"><span aria-hidden="true">→</span></button>
+        <span class="pj-count" aria-live="polite"><b id="pjCur">1</b> / {projects.length}</span>
+      </div>
+      <a class="link" href="projects.html">All projects <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="pj-card" data-reveal>
+      <ul class="pj-track" id="pjTrack">
+        {projects.map((p, i) => (
+          <li class:list={['pj-slide', { on: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
+            <a class="pj-photo" href={`project-${p.slug}.html`} tabindex={i === 0 ? undefined : -1}>
+              <Ph slot={p.slot} alt={p.alt} label={p.alt} spec="16:9 or wider" />
+              <span class="pj-over"><span class="pj-tag">{p.type}</span><span class="pj-t" data-edit={`proj-${i}-t`}>{p.title}</span><span class="pj-s" data-edit={`proj-${i}-s`}>{p.scope}</span></span>
+            </a>
+            <div class="pj-cap">
               <dl><dt>Location</dt><dd data-edit={`proj-${i}-c`}>{p.city}</dd></dl>
-              <dl><dt>Scope</dt><dd data-edit={`proj-${i}-s`}>{p.scope}</dd></dl>
-              <a class="btn btn-outline" href={`project-${p.slug}.html`}>View project <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-outline" href={`project-${p.slug}.html`} tabindex={i === 0 ? undefined : -1}>View project <span class="arr" aria-hidden="true">→</span></a>
             </div>
-          </div>
-        </article>
-      ))}
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 <style is:global>
-
-.stack{display:flex;flex-direction:column;gap:6vh}
-.card{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));height:min(66svh,620px);min-height:440px}
-.card-inner{position:relative;height:100%;display:flex;flex-direction:column;background:var(--white);transform-origin:50% 0}
-/* as the next card slides over, this one steps back into shade: an overlay fading in, not a filter, so the scroll stays smooth */
-.card-inner::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:#0C0D0E;opacity:var(--dim,0)}
-.card-photo{flex:1;min-height:0;display:flex;cursor:pointer}
-.card-photo .ph{flex:1;min-height:0}
-.card-info{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:16px 28px;padding:22px 2px 20px;border-bottom:1px solid var(--rule)}
-.card-info h3{font-size:var(--fs-h2-sm)}
-.card-info dl{margin:0}
-.card-info dt{font-size:0.8125rem;font-weight:500;color:var(--muted)}
-.card-info dd{margin:4px 0 0;font-weight:500}
-/* narrower screens: the title on its own line, then location, scope and the button on one line, so the photo keeps its height */
-@media (max-width:1100px){
-  .card-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;padding-top:18px}
-  .card-info h3{grid-column:1/-1}
-}
-@media (max-width:640px){
-  .card-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-  .card-info .btn{grid-column:1/-1;justify-self:start}
-}
-/* tablets and phones: the cards still stack, each one sliding up over the last and the last stepping back into shade.
-   The card sizes to its photo and caption, and sticks just under the nav */
+.pj{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.pj-side{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.pj-nav{display:flex;align-items:center;gap:8px;margin-top:6px}
+.pj-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--chalk);font-size:1rem;transition:background-color .2s ease-out,transform .15s ease-out}
+@media (hover:hover){ .pj-btn:hover{background:var(--ink);color:#FFFFFF} }
+.pj-btn:active{transform:scale(.94)}
+.pj-count{margin-left:8px;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pj-count b{font-weight:500;color:var(--ink)}
+.pj-card{background:var(--chalk);border-radius:24px;padding:10px}
+.pj-track{list-style:none;margin:0;padding:0;display:grid}
+.pj-slide{grid-area:1/1;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s linear .5s}
+.pj-slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .8s var(--ease),visibility 0s}
+.pj-slide.back{transform:translateX(-24px)}
+.pj-photo{position:relative;display:block;aspect-ratio:16/10.5;border-radius:16px;overflow:hidden}
+.pj-photo .ph{position:absolute;inset:0;border-radius:0}
+.pj-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,18,16,0) 45%,rgba(20,18,16,.72));pointer-events:none}
+.pj-over{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:clamp(18px,2.4vw,30px);color:#FFFFFF}
+.pj-tag{height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.75rem;margin-bottom:6px}
+.pj-t{font-size:clamp(1.5rem,2.4vw,2.25rem);line-height:1.1;letter-spacing:-.04em}
+.pj-s{font-size:.9375rem;color:rgba(255,255,255,.86)}
+.pj-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 10px 8px 14px}
+.pj-cap dl{margin:0}
+.pj-cap dt{font-size:.8125rem;color:var(--muted)}
+.pj-cap dd{margin:2px 0 0;font-weight:500}
+.pj-cap .btn{height:44px;background:var(--card);border-color:transparent}
 @media (max-width:900px){
-  .stack{gap:24px}
-  .card{top:calc(84px + env(safe-area-inset-top,0px));height:auto;min-height:0}
-  .card-photo{flex:none}
-  .card-photo .ph{flex:none;width:100%;aspect-ratio:4/3}
-  .card-info{padding:16px 2px 18px;gap:12px 20px}
+  .pj{grid-template-columns:minmax(0,1fr)}
+  /* stacked: heading first, then the photos, then the arrows and the All projects link under them */
+  .pj{gap:20px}
+  .pj-side{display:contents}
+  .pj-side .head,.pj-side .lead{order:1}
+  .pj-card{order:2;margin-top:6px}
+  .pj-nav{order:3;margin-top:4px}
+  .pj-side .link{order:4;justify-self:start}
 }
-@media (max-width:640px){
-  .card-info h3{font-size:1.75rem}
-  .card-info .btn{width:100%;justify-content:center}
-}
+@media (max-width:640px){ .pj-photo{aspect-ratio:4/3.6} .pj-cap{padding:14px 4px 4px 8px} }
 </style>
+<script>
+  /* step through the projects; swiping the photo on touch screens does the same */
+  const track = document.getElementById('pjTrack');
+  if (track) {
+    const slides = [...track.children]; const cur = document.getElementById('pjCur'); let i = 0;
+    const go = (n: number) => {
+      const dir = n > i || (i === slides.length - 1 && n === 0) ? 1 : -1;
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, j) => {
+        const on = j === i;
+        s.classList.toggle('on', on); s.classList.toggle('back', !on && dir > 0);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        s.querySelectorAll('a').forEach((a) => on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'));
+      });
+      if (cur) cur.textContent = String(i + 1);
+    };
+    document.getElementById('pjPrev')?.addEventListener('click', () => go(i - 1));
+    document.getElementById('pjNext')?.addEventListener('click', () => go(i + 1));
+    let x0: number | null = null;
+    track.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+</script>

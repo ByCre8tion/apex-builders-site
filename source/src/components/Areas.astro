@@ -103,7 +103,7 @@ const nudge = (c: string) => (c === 'Goodyear' ? 14 : c === 'Avondale' ? -6 : c 
 /* the two numbers are the point of this block: big, in the display face, with a short line under each */
 .areas-stats{display:flex;gap:clamp(28px,4vw,64px)}
 .areas-stats p{margin:0;display:flex;flex-direction:column;gap:10px}
-.areas-stats b{font-family:var(--display);font-weight:700;font-size:clamp(3.5rem,6.5vw,6rem);line-height:.82;letter-spacing:-.01em;color:var(--ink)}
+.areas-stats b{font-family:var(--num);font-weight:600;font-variant-numeric:lining-nums tabular-nums;font-size:clamp(3.5rem,6.5vw,6rem);line-height:1.05;letter-spacing:-.035em;color:var(--ink)}
 .areas-stats i{font-style:normal;color:var(--orange)}
 .areas-stats p>span{max-width:17ch;font-size:.9375rem;line-height:1.4;color:var(--muted)}
 .areas-all summary{list-style:none;cursor:pointer;width:max-content}
@@ -115,7 +115,7 @@ const nudge = (c: string) => (c === 'Goodyear' ? 14 : c === 'Avondale' ? -6 : c 
 .city-list li::before{content:"";flex:none;width:4px;height:4px;border-radius:50%;background:var(--orange)}
 /* the cities by region: each name is a link with a hairline under it, like the house plan legends */
 .areas-list{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.ar-group h4{margin:0 0 6px;font-family:var(--body);font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ar-group h4{margin:0 0 6px;font-family:var(--body);font-size:.8125rem;font-weight:500;letter-spacing:0;color:var(--muted)}
 .ar-group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 .ar-group a{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);font-size:.9375rem;color:var(--ink);transition:color .25s ease-out}
 .ar-group .arr{color:var(--muted);transition:transform .35s var(--ease),color .25s ease-out}
@@ -153,11 +153,11 @@ const nudge = (c: string) => (c === 'Goodyear' ? 14 : c === 'Avondale' ? -6 : c 
 @media (max-width:640px){
   .areas-list{display:none}
   .areas-plain{display:flex;flex-direction:column;gap:20px;order:3}
-  .ap-group h4{margin:0 0 6px;font-family:var(--body);font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .ap-group h4{margin:0 0 6px;font-family:var(--body);font-size:.8125rem;font-weight:500;letter-spacing:0;color:var(--muted)}
   .ap-group p{margin:0;font-size:1rem;line-height:1.55;color:var(--ink);text-wrap:pretty}
   .ap-cta{margin-top:4px;padding:22px 20px 20px;border-radius:var(--r-photo);background:var(--chalk);display:flex;flex-direction:column;gap:16px}
   .ap-cta p{margin:0;display:flex;flex-direction:column;gap:6px}
-  .ap-cta b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.5rem;line-height:1;letter-spacing:.01em}
+  .ap-cta b{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1;letter-spacing:-.035em}
   .ap-cta span{font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
   .ap-cta .btn{width:100%}
 }

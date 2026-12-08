@@ -6,6 +6,18 @@ export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function initInteractions() {
   if (!document.documentElement.lang) document.documentElement.lang = 'en';
 
+  /* Button labels roll on hover: wrap each button's words once, the CSS in site.css does the rest */
+  $$('.btn').forEach((b) => {
+    if ($('.roll', b)) return;
+    [...b.childNodes].forEach((n) => {
+      const t = n.nodeType === 3 ? n.textContent.trim() : '';
+      if (!t) return;
+      const r = document.createElement('span'); r.className = 'roll';
+      const i = document.createElement('span'); i.dataset.t = t; i.textContent = t;
+      r.appendChild(i); n.replaceWith(r);
+    });
+  });
+
   /* Theme switch: light by default, dark when the visitor turns it on (remembered on this device) */
   /* light or dark follows the visitor's device; see the inline script in Base.astro */
   /* Menu sheet */

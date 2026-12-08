@@ -1,65 +1,96 @@
 ---
 import Ph from './Ph.astro';
-import { contact } from '../data/site';
+import { contact, cities } from '../data/site';
+const { v = 'a', idx = 0 } = Astro.props as { v?: 'a' | 'b'; idx?: number };
 /* the first word of the headline cycles through what Apex builds; screen readers get one plain sentence */
 const words = ['Homes', 'Remodels', 'Kitchens', 'Additions', 'Offices'];
 ---
-<section class="hero on-dark" aria-labelledby="hero-h">
-  <div class="hero-frame" id="heroFrame">
+<section class:list={['hero', 'on-dark', `hero-${v}`]} aria-labelledby={`hero-h${idx}`}>
+  <div class="hero-frame" id={idx ? undefined : 'heroFrame'}>
     <Ph slot="hero" class="hero-ph" eager alt="" label="Bar with a black stone island, wine fridge and nickel pendants" spec="16:9, 10 to 15 sec, muted loop" />
     <div class="hero-scrim"></div>
-    <div class="hero-content wrap">
-      <h1 id="hero-h" class="hero-cap" data-intro><span class="sr-only">Homes, remodels, kitchens, additions and offices designed and built by one team</span><span aria-hidden="true"><span class="rot" id="heroRot">{words.map((w, i) => <span class:list={['rot-w', { on: i === 0 }]}>{w}</span>)}</span> designed<br />and built by one team</span><span class="hero-sub" data-edit="hero-sub">Custom homes, remodels and commercial spaces across the Phoenix Valley. One team, one written price, and you never have to chase us for an update.</span></h1>
-      <ul class="hero-cred" data-intro aria-label="Credentials">
-        <li data-edit="hero-cred-1">Since 2016</li>
-        <li data-edit="hero-cred-2">Licensed, bonded, insured</li>
-        <li data-edit="hero-cred-3">ROC #{contact.roc}</li>
-      </ul>
+    <div class="hero-content">
+      <p class="hero-tag" data-intro><span class="hero-dot" aria-hidden="true"></span><span><span data-edit="hero-cred-1">Since 2016</span> in the Phoenix Valley</span></p>
+      <h1 id={`hero-h${idx}`} class="hero-cap" data-intro><span class="sr-only">Homes, remodels, kitchens, additions and offices designed and built by one team</span><span aria-hidden="true"><span class="rot" id={idx ? undefined : 'heroRot'}>{words.map((w, i) => <span class:list={['rot-w', { on: i === 0 }]}>{w}</span>)}</span> designed<br />and built by one team</span></h1>
       <div class="hero-ctas" data-intro>
-        <a class="btn btn-primary" href="#contact">Start your project <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-light" href="#contact">Start your project <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#projects" data-sec="projects">View our work</a>
+      </div>
+      <div class="hero-foot" data-intro>
+        <p class="hero-sub" data-edit="hero-sub">Custom homes, remodels and commercial spaces across the Phoenix Valley. One team, one written price, and you never have to chase us for an update.</p>
+        <ul class="hero-cred" aria-label="Credentials">
+          <li data-edit="hero-cred-2">Licensed, bonded, insured</li>
+          <li>{cities.length} cities</li>
+          <li data-edit="hero-cred-3">ROC #{contact.roc}</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 <style is:global>
-.hero-frame{position:relative;min-height:max(620px,100svh);overflow:hidden;display:flex;align-items:flex-end;transform-origin:50% 0}
+/* the hero is a rounded photo card inset from the page edge, under the floating nav, like the reference */
+.hero{padding:calc(80px + env(safe-area-inset-top,0px)) max(8px,calc(var(--gut) - 24px)) 0}
+.hero-frame{position:relative;min-height:max(600px,calc(100svh - 90px));overflow:hidden;display:flex;align-items:stretch;border-radius:24px;isolation:isolate}
 .hero-ph{position:absolute;inset:0;border-radius:0}
 .hero-frame,.hero-ph,.hero-ph .ph-media{background:var(--night)}
 .motion:not(.motion-ready) #heroFrame .ph-media{opacity:0}
-.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(17,19,20,.55) 0%,rgba(17,19,20,.12) 22%,rgba(17,19,20,.5) 44%,rgba(17,19,20,.8) 64%,rgba(17,19,20,.9) 100%),linear-gradient(90deg,rgba(17,19,20,.35),rgba(17,19,20,0) 70%)}
-.hero-content{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,80px)}
-.hero-logo{margin:0 0 clamp(22px,2.4vw,32px);line-height:0}
-.hero-logo img{display:block;width:clamp(120px,11vw,160px);height:auto}
-/* one short line in the display face, sized like a section title; what Apex builds and where sits under it */
-.hero-cap{margin:0 0 20px;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2.25rem,4.4vw,4.25rem);line-height:.92;letter-spacing:-.005em;color:var(--plaster);text-wrap:balance}
-.hero-cap .hero-sub{display:block;max-width:40ch;margin-top:16px;font-family:var(--body);text-transform:none;font-weight:500;font-size:clamp(1rem,1.25vw,1.1875rem);line-height:1.45;letter-spacing:0;color:var(--plaster-2);text-wrap:pretty}
-/* every item carries its dot in front; the dot that would start a line sits in the clipped margin, so a wrapped line never opens with a dot */
-.hero-cred{list-style:none;margin:0 0 clamp(26px,3vw,36px) -32px;padding:0;clip-path:inset(-4px -4px -4px 32px);display:flex;flex-wrap:wrap;gap:6px 0;font-size:.9375rem;font-weight:500;color:var(--plaster-2)}
-.hero-cred li{display:flex;align-items:center;white-space:nowrap}
-.hero-cred li::before{content:"";flex:none;width:4px;height:4px;margin:0 14px;border-radius:50%;background:var(--orange)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
-/* Google rating pill above the logo: white, so the brand colours read on the dark photo */
-/* the first word changes: the old word lifts out, the next rises in, orange so it reads as the highlight */
-.rot{position:relative;display:inline-grid;vertical-align:bottom;overflow:hidden;color:var(--orange);padding-bottom:.06em;margin-bottom:-.06em}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(20,18,16,.5),rgba(20,18,16,.1) 60%,rgba(20,18,16,0)),linear-gradient(180deg,rgba(20,18,16,.25),rgba(20,18,16,0) 26%,rgba(20,18,16,.2) 55%,rgba(20,18,16,.78))}
+.hero-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(96px,14vh,160px) clamp(22px,3.2vw,48px) clamp(24px,3vw,40px)}
+.hero-tag{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:.875rem;color:rgba(255,255,255,.86)}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(253,96,2,.25)}
+.hero-cap{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.08;letter-spacing:-.045em;color:#FFFFFF;max-width:16ch;text-wrap:balance}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(26px,3vw,36px)}
+.hero-foot{padding-top:clamp(28px,4.5vh,48px);border-top:1px solid rgba(255,255,255,.16);margin-top:clamp(28px,4.5vh,48px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.hero-sub{max-width:46ch;font-size:clamp(.9375rem,1.1vw,1.0625rem);line-height:1.5;color:rgba(255,255,255,.88);text-wrap:pretty}
+.hero-cred{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hero-cred li{display:flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;font-size:.8125rem;color:#FFFFFF;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+/* option B: everything sits low on the left, the credentials ride in a white card on the right */
+.hero-b .hero-content{justify-content:flex-end}
+.hero-b .hero-foot{padding-top:clamp(28px,4vh,44px)}
+.hero-b .hero-cap{font-size:clamp(2.5rem,5.6vw,5.25rem);max-width:15ch}
+.hero-b .hero-cred{flex-direction:column;gap:0;padding:6px 18px;border-radius:16px;background:var(--card);min-width:220px}
+.hero-b .hero-cred li{height:auto;padding:12px 0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);font-size:.9375rem}
+.hero-b .hero-cred li+li{border-top:1px solid var(--rule)}
+/* the first word changes: the old word lifts out, the next rises in */
+.rot{position:relative;display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .rot{transition:width .7s var(--ease)}
-.rot-w{grid-area:1/1;justify-self:start;white-space:nowrap;transform:translateY(105%);transition:transform .7s var(--ease)}
+.rot-w{grid-area:1/1;justify-self:start;white-space:nowrap;transform:translateY(130%);transition:transform .7s var(--ease)}
 .rot-w.on{transform:none}
-.rot-w.out{transform:translateY(-105%)}
-/* a word that has left goes back below the slot instantly, never through it */
+.rot-w.out{transform:translateY(-130%)}
 .rot-w.reset{transition:none}
 @media (prefers-reduced-motion:reduce){ .rot-w{transition:none} }
-/* phones: the buttons sit above the round Text us button in the corner instead of running into it */
-@media (max-width:640px){ .hero-content{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))} }
+.cg-launch{transition:opacity .35s ease-out,transform .35s var(--ease),background-color .2s ease-out,padding .3s var(--cg-ease),width .3s var(--cg-ease)}
+.cg.cg-away:not(.open) .cg-launch{opacity:0;transform:translateY(12px);pointer-events:none}
+@media (max-width:640px){
+  .hero{padding-top:calc(72px + env(safe-area-inset-top,0px))}
+  /* on phones the card hugs its words instead of filling the whole screen */
+  .hero-frame{border-radius:20px;min-height:min(520px,calc(100svh - 140px))}
+  .hero-content{padding:56px 20px 22px}
+  .hero-tag{margin-bottom:14px}
+  .hero-cap{font-size:2.25rem}
+  .hero-ctas{margin-top:22px;flex-wrap:nowrap}
+  .hero-ctas .btn{flex:1 1 0;padding:0 14px}
+  .hero-foot{margin-top:22px;padding-top:18px;gap:14px}
+  .hero-sub{display:none}
+  .hero-foot{border-top:0;padding-top:0;margin-top:18px}
+  .hero-cred{gap:6px}
+  .hero-cred li{height:30px;padding:0 11px;font-size:.75rem}
+  .hero-b .hero-cred{min-width:0;width:100%}
+}
 </style>
 <script>
+  /* the Text us bubble waits until the hero is mostly scrolled past, so it never sits on the credentials */
+  const hf = document.getElementById('heroFrame'); const cg = document.getElementById('cg');
+  if (hf && cg && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => cg.classList.toggle('cg-away', e.intersectionRatio > 0.35), { threshold: [0, 0.35, 1] }).observe(hf);
+  }
   /* cycle the headline word every 2.6 seconds; paused while the tab is hidden or motion is reduced */
-  const rot = document.getElementById('heroRot');
-  if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.hero .rot').forEach((rot) => {
     const w = [...rot.children]; let i = 0;
     /* the slot is as wide as the word showing, so short words never leave a gap before "designed" */
     const fit = () => { rot.style.width = w[i].getBoundingClientRect().width + 'px'; };
     fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setInterval(() => {
       if (document.hidden) return;
       const cur = w[i]; i = (i + 1) % w.length; const nx = w[i];
@@ -67,5 +98,5 @@ const words = ['Homes', 'Remodels', 'Kitchens', 'Additions', 'Offices'];
       nx.classList.remove('out'); nx.classList.add('on'); fit();
       setTimeout(() => { cur.classList.add('reset'); cur.classList.remove('out'); cur.offsetWidth; cur.classList.remove('reset'); }, 750);
     }, 2600);
-  }
+  });
 </script>

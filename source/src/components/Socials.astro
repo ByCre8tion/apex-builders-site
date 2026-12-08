@@ -17,6 +17,7 @@ const { tone = 'light', label = 'Apex Builders on social media' } = Astro.props 
 .socials a svg{transition:transform .45s var(--ease)}
 .socials.dark a{--fill:var(--orange);--fill-ink:var(--ink)}
 .socials svg{width:18px;height:18px}
+@media (max-width:640px){ .socials{gap:6px;flex-wrap:nowrap} .socials a{width:40px;height:40px} .socials svg{width:16px;height:16px} }
 .socials.dark a{border-color:rgba(245,238,233,.18);color:var(--plaster)}
 @media (hover:hover){
   .socials a:hover{border-color:var(--fill);color:var(--fill-ink)}

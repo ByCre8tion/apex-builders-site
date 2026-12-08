@@ -1,0 +1,23 @@
+---
+import Ph from './Ph.astro';
+import Label from './Label.astro';
+/* Behind the walls: two different jobs side by side, a home in framing and rough in, and a finished detail. Not a
+   before and after of one room (we have no such pair), so each photo is labelled for what it is. */
+---
+<section class="craft section" id="craft" aria-labelledby="craft-h">
+  <div class="wrap">
+    <div class="head" data-reveal><Label n="" text="Behind the walls" /><h2 id="craft-h">Built right where you cannot see it.<br />Finished where you can.</h2><p class="lead">What is behind the walls matters as much as what you see. Framing, plumbing, wiring and waterproofing are done right before a single wall is closed.</p></div>
+    <div class="craft-pair" data-reveal>
+      <figure><Ph slot="why-open" alt="Open stud wall with new plumbing and wiring run before drywall" /><figcaption>During the build</figcaption></figure>
+      <figure><Ph slot="why-detail" alt="Finished floating vanity with a brass faucet" /><figcaption>The finish</figcaption></figure>
+    </div>
+  </div>
+</section>
+<style is:global>
+.craft .head{max-width:720px}
+.craft-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;border-radius:24px;background:var(--chalk)}
+.craft-pair figure{position:relative;margin:0}
+.craft-pair .ph{aspect-ratio:4/3.3;border-radius:16px}
+.craft-pair figcaption{position:absolute;left:14px;top:14px;z-index:3;height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(20,18,16,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-size:.8125rem}
+@media (max-width:640px){ .craft-pair{grid-template-columns:minmax(0,1fr)} }
+</style>

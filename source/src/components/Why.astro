@@ -59,7 +59,7 @@ import Drawing from './Drawing.astro';
 /* parts inside the About section */
 .about-part{position:relative;margin-top:clamp(88px,10vw,160px)}
 @media (max-width:640px){ .about-part{margin-top:64px} }
-.part-h{font-size:var(--fs-h2);line-height:.92;letter-spacing:-.01em}
+.part-h{font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.04em}
 .draw-why{top:clamp(0px,4vw,60px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 12%,transparent 30%);mask-image:linear-gradient(180deg,#000 0,#000 12%,transparent 30%)}
 .draw-why img{margin-inline:auto -6%}
 .why-head{margin-bottom:clamp(36px,4vw,56px)}
@@ -77,10 +77,10 @@ import Drawing from './Drawing.astro';
 .bt-m .ph-asset{object-position:94% 50%}
 .bt-n{font-size:.8125rem;font-weight:600;color:var(--ember)}
 .bt-a .bt-n{color:var(--orange)}
-.bt-k{font-size:.8125rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.bt-num{font-family:var(--display);font-weight:700;font-size:clamp(4rem,6vw,6rem);line-height:.8;letter-spacing:-.01em}
-.bt h4{margin:0;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.375rem,1.7vw,1.625rem);line-height:1;letter-spacing:.01em;max-width:16ch}
-.bt-a h4{font-size:clamp(2rem,3.2vw,3rem);line-height:.95;max-width:20ch}
+.bt-k{font-size:.8125rem;font-weight:500;letter-spacing:0;color:var(--muted)}
+.bt-num{font-family:var(--num);font-weight:600;font-variant-numeric:lining-nums tabular-nums;font-size:clamp(4rem,6vw,6rem);line-height:1.05;letter-spacing:-.035em}
+.bt h4{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.375rem,1.7vw,1.625rem);line-height:1;letter-spacing:-.035em;max-width:16ch}
+.bt-a h4{font-size:clamp(1.75rem,2.6vw,2.5rem);line-height:1.1;max-width:20ch}
 .bt-e h4{font-size:clamp(1.625rem,2.2vw,2.125rem)}
 .bt p{margin:auto 0 0;color:var(--ink-2);font-size:.9375rem;line-height:1.6;max-width:38ch}
 .bt-a p{padding-top:16px;border-top:1px solid rgba(245,238,233,.14);color:var(--plaster-2);font-size:1rem;max-width:none}
@@ -106,7 +106,7 @@ import Drawing from './Drawing.astro';
 .wb-stages{list-style:none;display:grid;gap:20px;margin:6px 0 0;padding:0}
 .wb-stages li{display:grid;grid-template-columns:clamp(44px,4vw,56px) minmax(0,1fr);gap:0 8px}
 .wb-n{font-size:.8125rem;font-weight:600;color:var(--ember);padding-top:.3em}
-.wb-stages h4{margin:0 0 8px;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.375rem,1.8vw,1.75rem);line-height:1;letter-spacing:.01em}
+.wb-stages h4{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:clamp(1.375rem,1.8vw,1.75rem);line-height:1;letter-spacing:-.035em}
 .wb-stages p{margin:0;max-width:46ch;color:var(--ink-2);text-wrap:pretty}
 /* with motion on, the three stages share one spot and swap as the house builds */
 .motion .wb-stages li{grid-area:1/1}

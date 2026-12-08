@@ -1,0 +1,28 @@
+---
+import Ph from './Ph.astro';
+/* the last word before the form: a dark rounded photo banner with one heading and one button */
+---
+<section class="ctab-wrap" aria-labelledby="ctab-h">
+  <div class="ctab" data-reveal>
+    <Ph slot="contact" alt="" />
+    <div class="ctab-in">
+      <span class="ctab-k">Let's build together</span>
+      <h2 id="ctab-h">Every job starts<br />with a site walk.</h2>
+      <p>Tell us what you are planning. We walk the site with you and give you a written number you can plan around.</p>
+      <a class="btn btn-light" href="#contact" data-sec="contact">Book a site walk <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<style is:global>
+.ctab-wrap{padding-inline:max(8px,calc(var(--gut) - 24px));margin-block:var(--sec)}
+.ctab{position:relative;isolation:isolate;overflow:hidden;max-width:calc(var(--max) - var(--gut) - var(--gut-r) + 48px);margin:0 auto;min-height:clamp(380px,50vh,520px);display:grid;place-items:center;border-radius:24px;background:var(--night);color:#FFFFFF;text-align:center}
+.ctab .ph{position:absolute;inset:0;z-index:-1;border-radius:0}
+/* show the lower part of the photo so the fireplace sits in the frame */
+.ctab .ph-asset{object-position:50% 82%}
+.ctab::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 50% 45%,rgba(20,18,16,.6),rgba(20,18,16,.42))}
+.ctab-in{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 24px;max-width:640px}
+.ctab-k{font-size:.875rem;color:rgba(255,255,255,.8)}
+.ctab h2{font-size:clamp(2rem,3.6vw,3.25rem)}
+.ctab p{color:rgba(255,255,255,.86);max-width:44ch}
+.ctab .btn{margin-top:8px}
+</style>

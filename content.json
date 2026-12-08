@@ -16,8 +16,8 @@
   "svc-custom": {
    "kind": "image",
    "slot": "svc-custom",
-   "file": "media/c86e513c275c59accca5e474ef439f6d-v2.webp",
-   "id": "642314f3325516cea6417987739c36cf"
+   "file": "media/f8104d50a96b1df4fd89e63d8d12c444-v2.webp",
+   "id": "f8104d50a96b1df4fd89e63d8d12c444"
   },
   "svc-reno": {
    "kind": "image",

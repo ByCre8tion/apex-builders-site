@@ -37,7 +37,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
 </Base>
 <style is:global>
 .post-head{padding-top:calc(72px + clamp(40px,6vw,96px));padding-bottom:clamp(28px,3vw,48px);display:flex;flex-direction:column;gap:20px;max-width:calc(900px + var(--gut) * 2)}
-.post-head h1{font-size:var(--fs-h2);line-height:.92;text-wrap:balance}
+.post-head h1{font-size:var(--fs-h2);line-height:1.1;text-wrap:balance}
 /* the cover lines up with the headline column, so photo, title and text read as one block */
 .post-cover-wrap{max-width:calc(900px + var(--gut) * 2)}
 .post-cover{aspect-ratio:16/9}
@@ -48,7 +48,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
 .post-body ul{margin:0 0 1em;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .post-body li{display:flex;gap:12px}
 .post-body li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;background:var(--orange)}
-.post-more{padding-bottom:var(--pad);border-top:1px solid var(--rule);padding-top:clamp(40px,5vw,72px)}
+.post-more{margin-bottom:var(--sec);border-top:1px solid var(--rule);padding-top:clamp(40px,5vw,72px)}
 .post-more h2{font-size:var(--fs-h2-sm);margin-bottom:clamp(24px,3vw,40px)}
 .pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .pm-grid h3{font-size:var(--fs-h3)}

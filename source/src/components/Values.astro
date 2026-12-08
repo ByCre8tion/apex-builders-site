@@ -1,0 +1,43 @@
+---
+import Ph from './Ph.astro';
+import Label from './Label.astro';
+import { values } from '../data/site';
+/* Why Apex: the three promises as three cards side by side, photo on top, nothing pins while you scroll */
+const ph = [
+  { slot: 'why-photo', alt: 'An Apex crew member carrying ductwork through a framed home' },
+  { slot: 'mosaic-detail', alt: 'Finished kitchen corner with a marble backsplash' },
+  { slot: 'step1', alt: 'Jason going over a project with a client in the Apex office' },
+];
+const tag = ['Quality', 'Accountability', 'Communication'];
+---
+<section class="values section" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="head" data-reveal><Label n="" text="Why Apex" /><h2 id="why-h" data-edit="why-title">Doing it once.<br />Properly.</h2></div>
+    <ol class="vl">
+      {values.map((v, i) => (
+        <li class="vl-card" data-reveal>
+          <Ph slot={ph[i].slot} alt={ph[i].alt} />
+          <div class="vl-copy"><span class="vl-k">{String(i + 1).padStart(2, '0')} / {tag[i]}</span><h3>{v.title}</h3><p>{v.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style is:global>
+.vl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vl-card{display:flex;flex-direction:column;gap:22px;padding:10px 10px 28px;border-radius:24px;background:var(--chalk)}
+.vl-copy{display:flex;flex-direction:column;gap:12px;padding-inline:clamp(12px,1.4vw,18px)}
+.vl-k{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.vl-card h3{font-size:clamp(1.375rem,1.9vw,1.75rem);font-weight:400;letter-spacing:-.04em;line-height:1.15}
+.vl-card p{color:var(--ink-2);max-width:42ch;font-size:.9375rem}
+.vl-card .ph{aspect-ratio:4/3.2;border-radius:16px}
+/* tablet and phone: the three cards become one swipe row, the next card peeks in so it reads as more */
+@media (max-width:900px){
+  .values .wrap{padding-inline:0}
+  .values .head{padding-left:var(--gut);padding-right:var(--gut-r)}
+  .vl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gut) var(--gut-r);scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+  .vl::-webkit-scrollbar{display:none}
+  .vl-card{flex:0 0 min(46%,340px);scroll-snap-align:start;padding:8px 8px 22px;gap:16px}
+}
+@media (max-width:640px){ .vl-card{flex-basis:80%} .vl-card .ph{aspect-ratio:4/3} }
+</style>

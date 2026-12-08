@@ -1,0 +1,13 @@
+---
+/* TEMPORARY: the two hero options for Ben to pick from. Delete once one is chosen. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+---
+<Base title="Hero options | Apex Builders" description="Two hero options for the redesign." current="index.html">
+  <p class="wrap opt-tag">Option A: words centered left, sub line and credentials along the bottom</p>
+  <Hero v="a" />
+  <p class="wrap opt-tag">Option B: everything low on the left, credentials in a white card</p>
+  <Hero v="b" idx={1} />
+  <div style="height:120px"></div>
+</Base>
+<style is:global>.opt-tag{padding-top:110px;margin-bottom:-70px;font-weight:500}</style>

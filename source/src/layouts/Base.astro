@@ -49,5 +49,6 @@ const site = 'https://bycre8tion.github.io/apex-builders-site/';
     initInteractions(); initMotion(); initChat();
     loadContent().then((c) => { applyContent(c); initEditor(); });
   </script>
+  {import.meta.env.DEV && <script is:inline src="http://127.0.0.1:4599/button.js" async></script>}
 </body>
 </html>

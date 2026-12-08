@@ -1,0 +1,83 @@
+---
+import Label from './Label.astro';
+import { steps, contact } from '../data/site';
+/* How a build goes: one clean timeline of the six steps. A single line runs through six markers; it fills with
+   Apex orange as the section comes into view. Side by side on wide screens, three by two on tablets, and a
+   vertical line down the left on phones. */
+---
+<section class="process section" id="process" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="head" data-reveal><Label n="" text="How a build goes" /><h2 id="pr-h">From the first call<br />to the final walkthrough.</h2></div>
+    <ol class="tl" id="prTl">
+      {steps.map((s, i) => (
+        <li class="tl-step" style={`--i:${i}`}>
+          <span class="tl-dot" aria-hidden="true"><span>{String(i + 1).padStart(2, '0')}</span></span>
+          <div class="tl-body">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="tl-cta" data-reveal>
+      <p>Step one is a phone call. We take it from there and book your site walk.</p>
+      <div class="tl-cta-b"><a class="btn btn-primary" href="#contact">Book a site walk <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href={`tel:${contact.tel}`}>Call {contact.phone}</a></div>
+    </div>
+  </div>
+</section>
+<style is:global>
+.tl{--dot:44px;--line:var(--rule-strong);list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));--gap:clamp(16px,2vw,28px);gap:0 var(--gap)}
+/* the line: a grey rule with an orange fill that grows across it */
+.tl::before,.tl::after{content:"";position:absolute;left:calc(var(--dot) / 2);right:calc((100% - 5 * var(--gap)) / 6 - var(--dot) / 2);top:calc(var(--dot) / 2);height:2px;margin-top:-1px;border-radius:2px;background:var(--line)}
+.tl::after{background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.2,0,0,1) .2s}
+.tl.in::after{transform:none}
+.tl-step{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(20px,2.2vw,30px)}
+.tl-dot{display:grid;place-items:center;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--num);font-weight:600;font-size:.8125rem;font-variant-numeric:lining-nums tabular-nums;color:var(--muted);transition:background-color .4s ease-out,color .4s ease-out,box-shadow .4s ease-out;transition-delay:calc(.25s + var(--i) * .26s)}
+.tl.in .tl-dot{background:var(--orange);color:#FFFFFF;box-shadow:none}
+.tl-body{flex:1;display:flex;flex-direction:column;padding-right:4px}
+.tl-body h3{font-size:clamp(1.125rem,1.35vw,1.375rem);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.tl-body p{margin:10px 0 0;font-size:.9375rem;line-height:1.55;color:var(--muted);max-width:34ch;text-wrap:pretty}
+.tl-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:clamp(40px,5vw,64px);padding:clamp(20px,2.4vw,28px) clamp(20px,2.4vw,32px);border-radius:20px;background:var(--chalk)}
+.tl-cta p{font-size:clamp(1rem,1.2vw,1.125rem);letter-spacing:-.01em;max-width:60ch;text-wrap:balance}
+.tl-cta-b{display:flex;flex-wrap:wrap;gap:8px}
+.tl-cta-b .btn-outline{font-family:var(--num);font-weight:600}
+.tl-step .tl-body{opacity:.001;transform:translateY(14px);transition:opacity .7s ease-out,transform .9s cubic-bezier(.2,0,0,1);transition-delay:calc(.3s + var(--i) * .12s)}
+.tl.in .tl-body,.no-js .tl-body{opacity:1;transform:none}
+@media (hover:hover){ .tl-step:hover .tl-dot{transform:scale(1.08)} .tl-dot{transition-property:background-color,color,box-shadow,transform} }
+/* tablets: three across, two rows, each row with its own line */
+@media (max-width:1100px){
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
+  .tl::before,.tl::after{display:none}
+  .tl-step{border-top:2px solid var(--line);padding-top:0}
+  .tl-dot{margin-top:calc(var(--dot) / -2 - 1px)}
+}
+/* phones: one vertical line down the left, the words beside each marker */
+@media (max-width:640px){
+  /* phones skip this section entirely; the FAQ and contact cover the same ground */
+  #process{display:none}
+  /* phones skip the label and title; screen readers still get the heading */
+  #process .head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tl{--dot:38px;grid-template-columns:minmax(0,1fr);gap:0}
+  .tl::before,.tl::after{display:none}
+  /* each step draws its own segment down to the next marker, so the line stops at step six */
+  .tl-step:not(:last-child)::before{content:"";position:absolute;left:calc(var(--dot) / 2 - 1px);top:var(--dot);bottom:0;width:2px;background:var(--line)}
+  .tl-step:not(:last-child)::after{content:"";position:absolute;left:calc(var(--dot) / 2 - 1px);top:var(--dot);bottom:0;width:2px;background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform .5s ease-out;transition-delay:calc(.3s + var(--i) * .26s)}
+  .tl.in .tl-step::after{transform:none}
+  .tl-step{flex-direction:row;align-items:flex-start;gap:18px;border:0;padding-bottom:30px}
+  .tl-step:last-child{padding-bottom:0}
+  .tl-dot{flex:none;margin:0}
+  .tl-body{padding-top:8px}
+  .tl-body p{margin:6px 0 10px}
+    .tl-step{padding-bottom:26px}
+  .tl-cta-b,.tl-cta-b .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){ .tl-step::after,.tl::after,.tl-dot,.tl-body{transition:none!important} }
+</style>
+<script>
+  /* light the line and the markers once the timeline is in view */
+  const tl = document.getElementById('prTl');
+  if (tl) {
+    if (!('IntersectionObserver' in window)) tl.classList.add('in');
+    else { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tl.classList.add('in'); io.disconnect(); } }, { threshold: 0.25 }); io.observe(tl); }
+  }
+</script>
