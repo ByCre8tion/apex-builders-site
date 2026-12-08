@@ -7,7 +7,7 @@ import { contact } from '../data/site';
 const send = icons.send;
 const x = icons.close;
 const chev = icons.next;
-const face = 'brand/jason.webp';
+const face = 'brand/sarah.webp';
 ---
 <div class="cg" id="cg" data-ai-endpoint="" data-sms-endpoint={leadEndpoint} data-tel={contact.tel} data-phone={contact.phone}>
   <div class="cg-scrim" id="cgScrim" aria-hidden="true"></div>
@@ -16,7 +16,7 @@ const face = 'brand/jason.webp';
     <div class="cg-grab" id="cgGrab" aria-hidden="true"><span></span></div>
     <header class="cg-head">
       <span class="cg-face-wrap"><img class="cg-face" src={face} alt="" width="44" height="44" /></span>
-      <div class="cg-who"><h2 id="cgTitle">Jason</h2><p>Owner, Apex Builders</p></div>
+      <div class="cg-who"><h2 id="cgTitle">Sarah</h2><p>Client Coordinator</p></div>
       <a class="cg-icon-btn" href={`tel:${contact.tel}`} aria-label={`Call ${contact.phone}`}><Fragment set:html={icons.call} /></a>
       <button type="button" class="cg-icon-btn" id="cgClose" aria-label="Close chat" set:html={x} />
     </header>
