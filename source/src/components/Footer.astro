@@ -7,10 +7,10 @@ const year = 2026;
 <footer class="footer on-dark">
   <div class="wrap foot-nl"><Newsletter tone="dark" where="footer" /></div>
   <div class="wrap foot-grid">
-    <div><a class="brand" href="index.html"><img src="brand/logo.svg" alt="" width="38" height="38" />Apex Builders</a><p class="foot-about">Custom homes, renovations, design build and commercial TI across the Valley since 2016.</p><Socials tone="dark" /></div>
-    <div><h2 class="foot-h">Services</h2><ul>{services.map((s) => <li><a href={`services.html#${s.slug}`}>{s.title}</a></li>)}</ul></div>
-    <div><h2 class="foot-h">Company</h2><ul>{footerCompany.map((l) => <li><a href={l.href} data-sec={l.sec} {...('ext' in l && l.ext ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}{'ext' in l && l.ext && <span class="sr-only"> (opens in a new tab)</span>}</a></li>)}</ul></div>
-    <div><h2 class="foot-h">Contact</h2><ul><li><a href={`tel:${contact.tel}`}>{contact.phone}</a></li><li><a href={`mailto:${contact.email}`}>{contact.email}</a></li><li>Chandler, AZ 85224</li></ul></div>
+    <div class="fd-brand"><a class="brand" href="index.html"><img src="brand/logo.svg" alt="" width="38" height="38" />Apex Builders</a><p class="foot-about">Custom homes, renovations, design build and commercial TI across the Valley since 2016.</p><Socials tone="dark" /></div>
+    <details class="fa-d fd-col fd-svc" open><summary class="foot-h">Services<span class="fa-pm" aria-hidden="true"></span></summary><ul>{services.map((s) => <li><a href={`services.html#${s.slug}`}>{s.title}</a></li>)}</ul></details>
+    <details class="fa-d fd-col fd-co" open><summary class="foot-h">Company<span class="fa-pm" aria-hidden="true"></span></summary><ul>{footerCompany.map((l) => <li><a href={l.href} data-sec={l.sec} {...('ext' in l && l.ext ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}{'ext' in l && l.ext && <span class="sr-only"> (opens in a new tab)</span>}</a></li>)}</ul></details>
+    <div class="fd-contact"><h2 class="foot-h">Contact</h2><ul><li><a href={`tel:${contact.tel}`}>{contact.phone}</a></li><li><a href={`mailto:${contact.email}`}>{contact.email}</a></li><li>Chandler, AZ 85224</li></ul></div>
   </div>
   <div class="wrap foot-areas"><details class="fa-d" open><summary class="foot-h">Service areas<span class="fa-pm" aria-hidden="true"></span></summary><ul>{cities.map((c) => <li><a href={areaHref(c)}>{c}</a></li>)}</ul></details></div>
   <div class="wrap"><div class="foot-base"><span>© {year} Apex Builders LLC. ROC #{contact.roc}</span><span>Licensed, bonded and insured</span></div></div>
@@ -49,13 +49,27 @@ const year = 2026;
 @media (max-width:1100px){ .foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))} .foot-grid>:first-child{grid-column:1/-1} }
 /* phones: two lists side by side, contact across the bottom */
 @media (max-width:640px){ .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .foot-grid>:last-child{grid-column:1/-1} .foot-base{flex-direction:column;gap:4px} }
-/* phones: a tighter footer, smaller link type, less air between the blocks */
+/* phones: a short footer. Contact stays open; Services, Company and Service areas fold into rows you tap open */
 @media (max-width:640px){
-  .footer{padding-top:40px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-  .foot-nl{padding-bottom:32px;margin-bottom:32px}
-  .foot-grid{gap:28px 20px;padding-bottom:20px}
-  .foot-about{margin:12px 0 18px}
-  .foot-h{margin-bottom:10px}
-  .foot-grid ul{gap:6px;font-size:.9375rem}
+  .footer{padding-top:32px;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .foot-nl{padding-bottom:28px;margin-bottom:24px}
+  .nl-dark .nl-h{font-size:1.375rem}
+  .footer .nl-row{flex-direction:row}
+  .footer .nl-row .btn{width:auto;padding-inline:18px}
+  .nl-note{font-size:.75rem}
+  .foot-grid{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:0}
+  .foot-grid>:last-child{grid-column:auto}
+  .fd-brand{order:1;padding-bottom:22px}
+  .foot-about{margin:10px 0 16px;font-size:.875rem;line-height:1.5}
+  .fd-contact{order:2;padding:20px 0;border-top:1px solid rgba(245,238,233,.12)}
+  .fd-contact .foot-h{margin-bottom:8px}
+  .fd-contact ul{gap:4px;font-size:.9375rem}
+  .fd-svc{order:3}.fd-co{order:4}
+  .fd-col,.foot-areas{border-top:1px solid rgba(245,238,233,.12)}
+  .foot-areas{padding-bottom:0}
+  .footer .fa-d summary{width:100%;justify-content:space-between;min-height:52px;font-size:.9375rem;margin:0}
+  .footer .fa-d ul{gap:8px;font-size:.9375rem;padding-bottom:18px}
+  .footer .fa-d[open] ul{padding-top:2px}
+  .foot-base{margin-top:4px;padding-block:16px 0;font-size:.75rem}
 }
 </style>
