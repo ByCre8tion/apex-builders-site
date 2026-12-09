@@ -102,7 +102,7 @@ export const galleryCovers = [
   { slot: 'cover-exteriors', cat: 'Exteriors', label: 'Stucco home with black framed folding doors' },
   { slot: 'cover-bathrooms', cat: 'Bathrooms', label: 'Powder room with a stone sink and white oak vanity' },
   { slot: 'cover-living', cat: 'Living spaces', label: 'Fireplace and built ins' },
-  { slot: 'cover-commercial', cat: 'Commercial', label: 'Office lobby with an oak reception desk' },
+  { slot: 'cover-commercial', cat: 'Commercial', label: 'Kids spa salon with pink styling chairs' },
 ];
 /* the full gallery: real project photos from Frame.io, sorted by room */
 export const gallery = [
