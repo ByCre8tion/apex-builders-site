@@ -8,14 +8,13 @@ import { contact, cities } from '../data/site';
 ---
 <section class="founder about-intro section" id="about" aria-labelledby="about-h">
   <div class="wrap founder-grid">
-    <!-- placeholder for now (Ben, 12-09): the slot has no media, so Ph draws its empty frame. Set slot back to "portrait" for Jason's photo -->
-    <Ph slot="portrait-pending" class="portrait" alt="" label="Portrait of Jason" spec="4:5" />
+    <Ph slot="portrait" class="portrait" alt="Jason, owner and founder of Apex Builders" label="Portrait of Jason" spec="4:5" />
     <div class="founder-copy">
       <Label n="03" text="About" />
       <h2 id="about-h" data-reveal data-edit="about-title">Built the way he was taught</h2>
       <p class="lead" data-reveal data-edit="about-lead">At eight years old, Jason was handing tools to his father and grandfather on job sites in Colorado. Neighbors would walk over, look at the work and hire them on the spot. That is still the test at Apex: would you send your friends, family and neighbors to us?</p>
       <!-- phones: the big portrait is replaced by a small square of Jason's face beside his quote -->
-      <div class="ai-quote" data-reveal><img class="ai-face" src="brand/jason.webp" alt="Jason, owner and founder of Apex Builders" width="104" height="104" loading="lazy" decoding="async" /><blockquote><span data-edit="about-quote">I was raised to always give 100% and go above and beyond.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote></div>
+      <div class="ai-quote" data-reveal><img class="ai-face" src="brand/jason-face.webp" alt="Jason, owner and founder of Apex Builders" width="104" height="104" loading="lazy" decoding="async" /><blockquote><span data-edit="about-quote">I was raised to always give 100% and go above and beyond.</span><cite data-edit="about-cite">Jason, owner and founder</cite></blockquote></div>
       <div class="ai-cta" data-reveal><a class="btn btn-dark" href="about.html">Read our story <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -29,6 +28,7 @@ import { contact, cities } from '../data/site';
 @media (min-width:901px){ .about-intro .founder-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)} }
 .about-intro .founder-copy{justify-content:center;gap:22px}
 .about-intro .portrait{min-height:520px;border-radius:24px}
+.about-intro .portrait .ph-asset,.founder .portrait .ph-asset{object-position:50% 28%}
 /* three facts in one panel: a small label, the fact itself set big, then one line on what it means */
 .ai-feats{list-style:none;padding:0;margin-top:clamp(40px,5vw,72px);margin-bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px;background:var(--chalk);overflow:hidden}
 .ai-feats li{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,2.6vw,40px)}
