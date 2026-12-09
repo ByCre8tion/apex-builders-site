@@ -119,17 +119,19 @@ export function initMotion() {
   ScrollTrigger.batch('[data-reveal]', { start: 'top 92%', once: true, onEnter: (els) => gsap.fromTo(els, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06, overwrite: true }) });
   document.documentElement.classList.add('motion-ready');
 
-  if (!small) {
-    /* Photos drift a little slower than the page */
-    $$('[data-parallax]').forEach((f) => { const m = $('.ph-media', f); if (m) gsap.fromTo(m, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  /* Photos drift a little slower than the page. Phones and tablets get the same drift over a shorter distance */
+  const drift = small ? 3 : 5;
+  $$('[data-parallax]').forEach((f) => { const m = $('.ph-media', f); if (m) gsap.fromTo(m, { yPercent: -drift }, { yPercent: drift, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
 
-    /* House drawings drift with the page */
-    $$('.bg-draw').forEach((d) => {
-      const sec = d.parentElement;
-      gsap.fromTo(d, { yPercent: -6 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
+  /* House drawings drift with the page (less on phones) */
+  $$('.bg-draw').forEach((d) => {
+    const sec = d.parentElement;
+    gsap.fromTo(d, { yPercent: small ? -3 : -6 }, { yPercent: small ? 4 : 8, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
 
-    /* The belief statement fills in word by word as it scrolls through the screen */
+  /* The belief statement fills in word by word as it scrolls through the screen, on every screen.
+     Phones start a little later and finish sooner, so it completes while the line is in view */
+  {
     const st = $('#statement');
     if (st) {
       let tw;
@@ -138,7 +140,7 @@ export function initMotion() {
         const tmp = document.createElement('div'); tmp.innerHTML = html;
         st.innerHTML = tmp.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
         if (tw) tw.scrollTrigger.kill(), tw.kill();
-        tw = gsap.fromTo($$('.w', st), { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: st, start: 'top 82%', end: 'bottom 45%', scrub: true } });
+        tw = gsap.fromTo($$('.w', st), { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: st, start: small ? 'top 88%' : 'top 82%', end: small ? 'bottom 55%' : 'bottom 45%', scrub: true } });
       };
       split(st.innerHTML); window.__resplitStatement = split;
     }

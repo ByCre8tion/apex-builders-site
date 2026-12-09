@@ -68,7 +68,11 @@ const ic: Record<string, string> = { 'custom-homes': icons.customHome, renovatio
   .sv-photos{display:none}
   .sv-ph-in{display:block;aspect-ratio:16/10;border-radius:var(--r-in)}
   .sv-a>div{padding-left:18px}
+  /* phones and tablets: the photo in the open row settles as it opens, like the desktop photo swap */
+  .sv-ph-in .ph-asset{transform:scale(1.06);opacity:.4;transition:transform 1.1s var(--ease),opacity .6s var(--ease)}
+  .sv-row.open .sv-ph-in .ph-asset{transform:none;opacity:1}
 }
+@media (max-width:900px) and (prefers-reduced-motion: reduce){ .sv-ph-in .ph-asset{transform:none;opacity:1;transition:none} }
 </style>
 <script>
   /* one row open at a time; the photo on the left follows the open row */
