@@ -78,8 +78,10 @@ export function initChat() {
   }
   const typing = () => say('bot', '<span class="cg-dots" aria-label="Typing"><i></i><i></i><i></i></span>');
   const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+  /* Sarah takes 8 seconds to answer, with the typing dots showing, so the chat feels like a person replying */
+  const REPLY_DELAY = 8000;
   async function botSays(text, chips) {
-    const t = typing(); await wait(550);
+    const t = typing(); await new Promise((r) => setTimeout(r, REPLY_DELAY));
     $('.cg-bub', t).innerHTML = render(text);
     if (chips) {
       const c = document.createElement('div'); c.className = 'cg-chips';
@@ -145,7 +147,7 @@ export function initChat() {
       const ep = root.dataset.aiEndpoint;
       if (ep) {
         const t = typing();
-        const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
+        const [r] = await Promise.all([fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) }), new Promise((ok) => setTimeout(ok, REPLY_DELAY))]);
         if (!r.ok) throw new Error('endpoint');
         reply = (await r.json()).text; $('.cg-bub', t).innerHTML = render(reply);
       } else if (sample) {
