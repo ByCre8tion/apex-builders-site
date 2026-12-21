@@ -1,13 +1,23 @@
 ---
 import Ph from './Ph.astro';
 import { contact, cities } from '../data/site';
-const { v = 'a', idx = 0 } = Astro.props as { v?: 'a' | 'b'; idx?: number };
+const { v = 'a', idx = 0 } = Astro.props as { v?: 'a' | 'b' | 'behind'; idx?: number };
+/* 'behind': a giant APEX sits between the photo and a cutout of the house, so the house stands in front of it */
+const hb = (n: string) => [800, 1400, 2400].map((w) => `media/${n}-${w}.webp ${w}w`).join(', ');
 /* the first word of the headline cycles through what Apex builds; screen readers get one plain sentence */
 const words = ['Homes', 'Remodels', 'Kitchens', 'Additions', 'Offices'];
 ---
 <section class:list={['hero', 'on-dark', `hero-${v}`]} aria-labelledby={`hero-h${idx}`}>
   <div class="hero-frame" id={idx ? undefined : 'heroFrame'}>
-    <Ph slot="hero" class="hero-ph" eager alt="" label="Bar with a black stone island, wine fridge and nickel pendants" spec="16:9, 10 to 15 sec, muted loop" />
+    {v === 'behind' ? (
+      <div class="hero-ph hb-stage ph-media" aria-hidden="true">
+        <img class="hb-bg" src="media/hero-house-1400.webp" srcset={hb('hero-house')} sizes="100vw" alt="" decoding="async" fetchpriority="high" />
+        <div class="hb-word"><span>A</span><span>P</span><span>E</span><span>X</span></div>
+        <img class="hb-front" src="media/hero-house-front-1400.webp" srcset={hb('hero-house-front')} sizes="100vw" alt="" decoding="async" />
+      </div>
+    ) : (
+      <Ph slot="hero" class="hero-ph" eager alt="" label="Bar with a black stone island, wine fridge and nickel pendants" spec="16:9, 10 to 15 sec, muted loop" />
+    )}
     <div class="hero-scrim"></div>
     <div class="hero-content">
       <p class="hero-tag" data-intro><span class="hero-dot" aria-hidden="true"></span><span><span data-edit="hero-cred-1">Since 2016</span> in the Phoenix Valley</span></p>
@@ -38,12 +48,31 @@ const words = ['Homes', 'Remodels', 'Kitchens', 'Additions', 'Offices'];
 .hero-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(96px,14vh,160px) clamp(22px,3.2vw,48px) clamp(24px,3vw,40px)}
 .hero-tag{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:.875rem;color:rgba(255,255,255,.86)}
 .hero-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(253,96,2,.25)}
-.hero-cap{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.08;letter-spacing:-.045em;color:#FFFFFF;max-width:16ch;text-wrap:balance}
+.hero-cap{margin:0;font-family:var(--display);font-weight:var(--w-big);font-size:clamp(2.75rem,5.4vw,5rem);line-height:1.02;letter-spacing:-.042em;color:#FFFFFF;max-width:16ch;text-wrap:balance}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(26px,3vw,36px)}
 .hero-foot{padding-top:clamp(28px,4.5vh,48px);border-top:1px solid rgba(255,255,255,.16);margin-top:clamp(28px,4.5vh,48px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
 .hero-sub{max-width:46ch;font-size:clamp(.9375rem,1.1vw,1.0625rem);line-height:1.5;color:rgba(255,255,255,.88);text-wrap:pretty}
 .hero-cred{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .hero-cred li{display:flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;font-size:.8125rem;color:#FFFFFF;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+/* option 'behind': photo, then the giant word, then the house cut out on top */
+.hero-behind .hero-frame{container-type:inline-size}
+.hb-stage{position:absolute;inset:0;overflow:hidden;will-change:transform;transform-origin:50% 100%}
+.hb-bg,.hb-front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.hb-front{z-index:2}
+.hb-word{position:absolute;z-index:1;left:0;right:0;top:var(--hb-top,4%);display:flex;justify-content:center;font-family:var(--display);font-weight:600;font-size:25cqw;line-height:.8;letter-spacing:-.07em;color:#FFF8F1;text-shadow:0 .02em .12em rgba(80,30,10,.18);user-select:none;will-change:transform}
+.hb-word span{display:inline-block;transform:translateY(105%);transition:transform 1.5s cubic-bezier(.16,1,.3,1)}
+.hb-word span:nth-child(2){transition-delay:.08s}.hb-word span:nth-child(3){transition-delay:.16s}.hb-word span:nth-child(4){transition-delay:.24s}
+.hb-up .hb-word span{transform:none}
+.hero-behind .hero-scrim{z-index:3;background:linear-gradient(180deg,rgba(20,18,16,0) 45%,rgba(20,18,16,.35) 62%,rgba(20,18,16,.82))}
+.hero-behind .hero-content{z-index:4}
+.hero-behind .hero-cap{font-size:clamp(2.25rem,4.2vw,3.75rem);max-width:18ch}
+@media (prefers-reduced-motion:reduce){ .hb-word span{transform:none;transition:none} }
+@media (max-width:640px){
+  .hero-behind .hero-frame{min-height:min(640px,calc(100svh - 120px))}
+  .hb-bg,.hb-front{object-position:36% 0%}
+  .hb-word{font-size:36cqw;--hb-top:15%}
+  .hero-behind .hero-scrim{background:linear-gradient(180deg,rgba(20,18,16,0) 40%,rgba(20,18,16,.55) 58%,rgba(20,18,16,.9))}
+}
 /* option B: everything sits low on the left, the credentials ride in a white card on the right */
 .hero-b .hero-content{justify-content:flex-end}
 .hero-b .hero-foot{padding-top:clamp(28px,4vh,44px)}
@@ -67,7 +96,7 @@ const words = ['Homes', 'Remodels', 'Kitchens', 'Additions', 'Offices'];
   .hero-frame{border-radius:20px;min-height:min(520px,calc(100svh - 140px))}
   .hero-content{padding:56px 20px 22px}
   .hero-tag{margin-bottom:14px}
-  .hero-cap{font-size:2.25rem}
+  .hero-cap{font-size:2.125rem;letter-spacing:-.035em;max-width:none}
   .hero-ctas{margin-top:22px;flex-wrap:nowrap}
   .hero-ctas .btn{flex:1 1 0;padding:0 14px}
   .hero-foot{margin-top:22px;padding-top:18px;gap:14px}
@@ -84,6 +113,17 @@ const words = ['Homes', 'Remodels', 'Kitchens', 'Additions', 'Offices'];
   if (hf && cg && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => cg.classList.toggle('cg-away', e.intersectionRatio > 0.35), { threshold: [0, 0.35, 1] }).observe(hf);
   }
+
+  /* option 'behind': the word rises out from behind the roof, then sinks back behind it as you scroll away */
+  document.querySelectorAll('.hero-behind').forEach((sec) => {
+    const st = sec.querySelector('.hb-stage'), wd = sec.querySelector('.hb-word');
+    requestAnimationFrame(() => setTimeout(() => sec.classList.add('hb-up'), 450));
+    if (!st || !wd || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const k = matchMedia('(max-width:640px)').matches ? 0.5 : 1; let raf = 0;
+    const tick = () => { raf = 0; const r = sec.getBoundingClientRect(); const p = Math.min(Math.max(-r.top / r.height, 0), 1);
+      st.style.transform = `scale(${1 + p * 0.08 * k})`; wd.style.transform = `translate3d(0,${p * 70 * k}%,0)`; };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true }); tick();
+  });
   /* cycle the headline word every 2.6 seconds; paused while the tab is hidden or motion is reduced */
   document.querySelectorAll('.hero .rot').forEach((rot) => {
     const w = [...rot.children]; let i = 0;

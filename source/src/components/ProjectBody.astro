@@ -70,11 +70,11 @@ html:not(.editing) .pr-grid:not(:has(.pr-story p:not(.blank))) .facts dd{text-al
 .pr-quote blockquote{max-width:28ch;font-size:var(--fs-h2-sm)}
 .pp-end{display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
 .pp-next{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:32px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.np-t{display:block;text-align:right;text-wrap:balance;font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.5rem);line-height:1;transition:color .3s ease-out,transform .6s var(--ease);letter-spacing:-.035em}
+.np-t{display:block;text-align:right;text-wrap:balance;font-family:var(--display);font-weight:var(--w-head);font-size:clamp(2rem,4vw,3.5rem);line-height:1;transition:color .3s ease-out,transform .6s var(--ease);letter-spacing:-.035em}
 .np-t .arr{margin-left:.3em}
 @media (hover:hover){ .pp-next:hover .np-t{color:var(--ember);transform:translateX(12px)} }
 .pp-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
-.pp-cta p{margin:0;font-family:var(--display);font-weight:400;font-size:var(--fs-h2-sm);line-height:1;letter-spacing:-.035em}
+.pp-cta p{margin:0;font-family:var(--display);font-weight:var(--w-head);font-size:var(--fs-h2-sm);line-height:1;letter-spacing:-.035em}
 .pp-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:900px){
   .pr-grid{grid-template-columns:minmax(0,1fr)}

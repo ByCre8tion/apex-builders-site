@@ -34,7 +34,7 @@ const site = 'https://apexbuildaz.com/';
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={site + 'brand/og.jpg'} />
-  {process.env.APEX_TARGET !== 'artifact' && current === 'index.html' && <link rel="preload" as="image" href={(media as Record<string, { file: string }>).hero.file} fetchpriority="high" />}
+  {process.env.APEX_TARGET !== 'artifact' && current === 'index.html' && <link rel="preload" as="image" href="media/hero-house-1400.webp" imagesrcset="media/hero-house-800.webp 800w, media/hero-house-1400.webp 1400w, media/hero-house-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" />}
 </head>
 <body>
   <Nav current={current} />

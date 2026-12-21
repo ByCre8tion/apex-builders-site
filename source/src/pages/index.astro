@@ -14,5 +14,5 @@ import CtaBanner from '../components/CtaBanner.astro';
 import { showReviews } from '../data/google';
 ---
 <Base title="Apex Builders | Custom Homes and Renovations in the Phoenix Valley" description="Custom homes, renovations, design build and commercial builds across the Valley. Call 480.392.1001." current="index.html">
-  <Hero /><TrustedBy /><Services /><Projects /><Values /><Process /><AboutIntro />{showReviews && <Reviews />}<HomeFaq /><CtaBanner /><Contact n={showReviews ? '05' : '04'} />
+  <Hero v="behind" /><TrustedBy /><Services /><Projects /><Values /><Process /><AboutIntro />{showReviews && <Reviews />}<HomeFaq /><CtaBanner /><Contact n={showReviews ? '05' : '04'} />
 </Base>

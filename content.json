@@ -22,14 +22,14 @@
   "svc-reno": {
    "kind": "image",
    "slot": "svc-reno",
-   "file": "media/5e21f2d276359fa80999e744a84933d1-v2.webp",
-   "id": "5009ce5164487da45565b2cd10f484e2"
+   "file": "media/unsplash-1781344334947-60c704bafd51-v2.webp",
+   "id": "unsplash-1781344334947-60c704bafd51"
   },
   "svc-design": {
    "kind": "image",
    "slot": "svc-design",
-   "file": "media/e4264c8b606e5bc26b2b8850ceb8318d-v2.webp",
-   "id": "8ea8336d1e1d0d2f4f77c1ab79866e0c"
+   "file": "media/unsplash-1737898378296-94dc316cd443-v2.webp",
+   "id": "unsplash-1737898378296-94dc316cd443"
   },
   "svc-commercial": {
    "kind": "image",
